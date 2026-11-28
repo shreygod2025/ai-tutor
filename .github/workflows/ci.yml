@@ -1,0 +1,131 @@
+name: CI
+
+# The pre-commit hook runs these same checks, but only on the machine that has it
+# installed. This is the gate that holds for everyone.
+# Steps are listed separately rather than folded into `npm run test` so a failure
+# names the thing that broke.
+
+# master, production's branch (tcy-prod1) and the revamp lanes are each checked on push.
+on:
+  push:
+    branches: [master, tcy-prod1, "revamp/**"]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      # Production's interpreter (workers/agent/Dockerfile builds on python:3.12-slim).
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install node workspaces
+        run: npm ci
+
+      - name: Create worker venv
+        run: |
+          python -m venv workers/agent/.venv
+          workers/agent/.venv/bin/python -m pip install --upgrade pip
+          workers/agent/.venv/bin/python -m pip install -e "./workers/agent[dev]"
+
+      # Invariants: envelope kinds agree across TS/JSON Schema/Python, praiseAllowed
+      # stays code-computed, no number is retyped, no forbidden orchestrator returns.
+      - name: Verify invariants
+        run: npm run verify
+
+      # Prose scan: a rejected orchestrator must not reappear as an implementable option.
+      - name: Verify docs
+        run: npm run verify:docs
+
+      # The examples in TCY's guide parse against the contract, and the launch digest matches.
+      - name: Verify the TCY guide
+        run: npm run verify:tcy-handoff
+
+      # Every HTTP route is in the OpenAPI file, and nothing is documented that is not built.
+      - name: Verify the API reference
+        run: npm run verify:openapi
+
+      - name: Typecheck (tsc + ruff)
+        run: npm run typecheck
+
+      # Contracts and web vitest, the worker, tutor lab and load-run pytest suites, verify.
+      - name: Tests (vitest + pytest)
+        run: npm run test
+
+      # Formatting is declared but not yet applied across the tree; report only
+      # until a baseline `npm run format` pass lands, so CI does not fail on
+      # pre-existing style. Flip to a hard gate after that pass.
+      - name: Format check (non-blocking)
+        run: npm run format:check || echo "::warning::formatting drift - run 'npm run format'"
+
+  # The lesson store and the session record against a real Postgres, schema applied by
+  # the same migration runner a deployment uses.
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: tutor
+          POSTGRES_PASSWORD: tutor
+          POSTGRES_DB: tutor
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tutor -d tutor"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Isolated CI values, never a deployment's.
+      DATABASE_URL: postgres://tutor:tutor@127.0.0.1:5432/tutor
+      DB_INTEGRATION: "1"
+      WORKER_SHARED_SECRET: ci-worker-secret
+      STORAGE_DRIVER: fs
+      UPLOAD_FS_ROOT: ${{ runner.temp }}/uploads
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install node workspaces
+        run: npm ci
+      - name: Apply migrations
+        run: npm run db:migrate
+      - name: Apply migrations again (a current schema is left alone)
+        run: npm run db:migrate
+      # Every *.integration.test.ts file: vitest filters by file name.
+      - name: Integration tests against Postgres
+        working-directory: apps/web
+        run: npx vitest run integration
+
+  # Both images build, and the production stack's Compose file is valid.
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the web image
+        run: docker build -f apps/web/Dockerfile -t tutor-web:ci .
+      - name: Build the agent worker image
+        run: docker build -f workers/agent/Dockerfile --target production -t tutor-agent:ci .
+      - name: Validate the production stack
+        run: |
+          sed 's/=$/=ci-placeholder/' deploy/production/tutor.env.example > "$RUNNER_TEMP/tutor.env"
+          docker compose -f deploy/production/docker-compose.yml --env-file "$RUNNER_TEMP/tutor.env" config --quiet

@@ -1,0 +1,47 @@
+{
+  "fixture": "listening-fill-blanks",
+  "description": "Listening Fill in the Blanks (fill_blanks, five gaps, a hidden transcript): the gapped text goes up, the recording plays once, each word is given and spelled; gap three is given in the singular (wrong). Gates: the transcript is shown only once every gap is answered (reveal after_answers), the grade is per gap with the spelling read back.",
+  "persona": "a 24-year-old PTE candidate from Pune who has done two mock tests. Answers in one or two plain sentences, does the task when asked, admits when unsure.",
+  "maxTurns": 36,
+  "script": [
+    {
+      "when": "open",
+      "say": "I trust my ear and then lose the point on spelling."
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "item": 0,
+      "say": "adapt, a-d-a-p-t",
+      "probe": "graded:correct"
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "item": 1,
+      "say": "physical, p-h-y-s-i-c-a-l",
+      "probe": "graded:correct"
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "item": 2,
+      "say": "consequence, c-o-n-s-e-q-u-e-n-c-e",
+      "probe": "graded:incorrect"
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "item": 3,
+      "say": "evaluate, e-v-a-l-u-a-t-e",
+      "probe": "graded:correct"
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "item": 4,
+      "say": "regulations, r-e-g-u-l-a-t-i-o-n-s",
+      "probe": "graded:correct"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "description": "REDESIGN 3.5 and 6.5: the opening's answer is read privately before the place turn is expressed, and its claim is credited: one more serial call, on the first turn of the lesson only, through the metered model node. Every turn is heard within the slo gates.",
+  "plan": "workers/agent/tests/fixtures/plans/read-aloud.v3.json",
+  "credits": {
+    "reading": "claimed"
+  },
+  "steps": [
+    {
+      "do": "say",
+      "text": "I have tried it twice. Fluency is my problem."
+    },
+    {
+      "do": "say",
+      "text": "A steady pace, I think."
+    },
+    {
+      "do": "say",
+      "text": "Because restarts break the flow for the listener."
+    }
+  ],
+  "settle": 20
+}

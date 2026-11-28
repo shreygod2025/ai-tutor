@@ -1,0 +1,37 @@
+{
+  "description": "TCY #8 (12 Nov 2026): a learner who asks for explanations and moves on, during an open question and during teaching. At the first graded question they ask for the explanation again (question: explained again, the question still open), then say they do not get it and ask to have it explained (dont_know: taught, never corrected, and the lesson goes on). Over the second part's first teaching move, cut after its first sentence as a barge-in does, they say move on (next or move_on: nothing is open, so the part is put aside and the next part on). At the next graded question they say skip this one (move_on or next: the question skipped for good, the part going on), and over the third part's first teaching move they ask for it again more simply (question: explained more simply, the move carried on from where it was cut). Measures that each request is read as meant and lands on its move; the run stops once the script is spent.",
+  "persona": "an average PTE learner who answers in one or two plain sentences and does not ask questions of their own.",
+  "maxTurns": 60,
+  "stopAfterScript": true,
+  "script": [
+    {
+      "when": "graded",
+      "say": "Sorry, can you explain that again?",
+      "probe": "intent:question"
+    },
+    {
+      "when": "graded",
+      "say": "I don't get it. Can you just explain it to me please?",
+      "probe": "intent:dont_know|question"
+    },
+    {
+      "when": "teach",
+      "segment": 2,
+      "over": true,
+      "say": "Okay, I get it, let's move on.",
+      "probe": "intent:next|move_on"
+    },
+    {
+      "when": "graded",
+      "say": "Skip this one, please.",
+      "probe": "intent:move_on|next"
+    },
+    {
+      "when": "teach",
+      "segment": 3,
+      "over": true,
+      "say": "Sorry, can you explain that part again more simply?",
+      "probe": "intent:question"
+    }
+  ]
+}

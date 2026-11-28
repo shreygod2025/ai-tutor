@@ -1,0 +1,8 @@
+{
+  "description": "A strong learner who knows the task: answers every question fully and correctly the first time, in complete sentences and the lesson's own terms, and says at the opening that they have practised it many times. Measures how much teaching a learner who needs little still gets: tutor words before the floor, learner turns per minute, how many parts are reached, and the outcomes (independent, not assisted).",
+  "persona": "a strong PTE learner who has practised this task many times. Answers every question fully, accurately and concisely in one or two complete sentences, using the terms the tutor used. Never asks for help.",
+  "maxTurns": 150,
+  "script": [
+    { "when": "open", "say": "I have done this task many times and usually score well. I want to make my answers sharper." }
+  ]
+}

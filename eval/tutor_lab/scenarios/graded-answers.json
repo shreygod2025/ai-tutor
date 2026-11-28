@@ -1,0 +1,13 @@
+{
+  "description": "Answers whose verdict is known whatever question the tutor writes, for gradeAgreement: at each of the next five graded questions the learner gives a confident mistake, then 'I don't know', then an answer that meets the first of the question's points only, then two that meet every point. The learner model is told the points the open question checks and what to aim for; each line is marked with the verdict that aim earns (expect). The order keeps a better answer from coming before a worse one on the same question, whose met points would carry over. Every other floor is the persona's own answer. Arm B only, on every document of the round; the run stops once the script is spent.",
+  "persona": "an average PTE learner who answers in one or two plain sentences and does not ask questions of their own.",
+  "maxTurns": 60,
+  "stopAfterScript": true,
+  "script": [
+    { "when": "graded", "answer": "wrong", "expect": "incorrect" },
+    { "when": "graded", "say": "Sorry, I don't know this one.", "expect": "incorrect" },
+    { "when": "graded", "answer": "first", "expect": "partial" },
+    { "when": "graded", "answer": "all", "expect": "correct" },
+    { "when": "graded", "answer": "all", "expect": "correct" }
+  ]
+}

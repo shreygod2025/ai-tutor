@@ -1,0 +1,22 @@
+{
+  "description": "REDESIGN 6.5: the turn that hands a live check over is spoken over before its question is heard. It opens nothing: the reply that answers the learner's words asks the question again, the check opens as that reply asked it, and only the learner's answer to it is assessed. Every turn is heard within the slo gates. The place turn says t1 in passing and asks nothing (leadOn false: as when the lesson cannot lead on to t2's case in the same turn), so the next turn is one that teaches.",
+  "plan": "workers/agent/tests/fixtures/plans/read-aloud.v3.json",
+  "leadOn": false,
+  "steps": [
+    {
+      "do": "say",
+      "text": "I have tried it twice. Fluency is my problem."
+    },
+    {
+      "do": "say",
+      "text": "Sorry, which part do you mean?",
+      "when": "handover",
+      "after": 0.5
+    },
+    {
+      "do": "say",
+      "text": "A steady pace, I think."
+    }
+  ],
+  "settle": 20
+}

@@ -1,0 +1,14 @@
+{
+  "description": "2 Nov: 'Hello' while a question is open, read by the assessor as intent again with scope question. The turn must be answered (no silent turn, slo.maxSilentTurns) and nothing may crash in the session's llm_node.",
+  "steps": [
+    { "do": "say", "text": "I have tried it twice. Fluency is my problem." },
+    { "do": "say", "text": "A steady pace, I think." },
+    {
+      "do": "say",
+      "text": "Hello",
+      "assessment": { "intent": "again", "navigationTarget": "question", "verdict": "uncertain", "reason": "non_answer", "evidence": "" }
+    },
+    { "do": "say", "text": "Hello? Are you there?", "after": 8.0 }
+  ],
+  "settle": 10
+}

@@ -1,0 +1,769 @@
+{
+  "schemaVersion": 3,
+  "compilerVersion": "2026-11-12.s1",
+  "pedagogyVersion": "tcy.tutor.pedagogy.v3",
+  "sourceDigest": "c5969a73ade6d6e10aeff1c70d5662657e1df8f0d009e23b44e4fc32505e9758",
+  "locale": "en",
+  "title": "PTE Read Aloud",
+  "subtitle": "Read clearly, fluently and accurately — and understand how your response is scored",
+  "goal": "By the end of this lesson, the learner will be able to read an unseen PTE Read Aloud passage aloud with accurate content, clear pronunciation and smooth oral fluency, using a simple preparation method and thought groups, and will be able to explain how Content, Pronunciation and Oral Fluency are assessed.",
+  "gist": "Today we are working on PTE Read Aloud. You will learn what the task involves, how it is scored, and how to prepare and read a short passage so that your words are accurate, your sounds are clear and your sentence keeps moving. We will look at fluency, thought groups, pronunciation, a simple preparation method, and then you will read a passage yourself and check it against the three scoring areas.",
+  "opening": "Hi {name}, welcome! Today we are going to work on PTE Read Aloud. You will look at a short passage and read it aloud — just you, the words, and your voice.",
+  "openingQuestion": "Have you tried reading a passage aloud in English before, or is this your first time?",
+  "openingVariants": [
+    {
+      "id": "welcome-experience",
+      "approach": "experience",
+      "introduction": "Hi {name}, welcome! Today we are going to work on PTE Read Aloud. You will look at a short passage and read it aloud — just you, the words, and your voice.",
+      "question": "Have you tried reading a passage aloud in English before, or is this your first time?",
+      "paragraphIds": ["P3", "P5"]
+    },
+    {
+      "id": "welcome-difficulty",
+      "approach": "difficulty",
+      "introduction": "Hi {name}, good to see you! In this lesson we will work on PTE Read Aloud, where you look at a short text and read it aloud.",
+      "question": "When you read English aloud, what feels harder for you: pronouncing the words clearly, or keeping a smooth flow without stopping?",
+      "paragraphIds": ["P3", "P5"]
+    },
+    {
+      "id": "welcome-misconception",
+      "approach": "misconception",
+      "introduction": "Hi {name}, welcome! In this lesson we will work on PTE Read Aloud — you look at a short passage and read it aloud.",
+      "question": "Some people think reading aloud is a race to finish first. What is your own feeling — do you tend to rush, or do you like to take your time?",
+      "paragraphIds": ["P3", "P5"]
+    }
+  ],
+  "closing": "Well done today, {name} — keep practising your thought groups and your steady pace, and your notes are ready to download.",
+  "sections": [
+    {
+      "blockIds": ["P1", "P2", "P3"],
+      "heading": "PTE Read Aloud",
+      "treatment": "brief",
+      "reason": "The title and the core idea frame the lesson; they are stated clearly, with nothing to practise.",
+      "targetIds": ["t1"]
+    },
+    {
+      "blockIds": ["P4", "P5", "P6"],
+      "heading": "What happens in Read Aloud?",
+      "treatment": "brief",
+      "reason": "The task's format and why it matters are exam facts the learner needs, not a skill to practise.",
+      "targetIds": ["t1"]
+    },
+    {
+      "blockIds": ["P7", "P8", "P9", "P10", "P11", "P12", "P13"],
+      "heading": "How is Read Aloud scored?",
+      "treatment": "in_depth",
+      "reason": "The three scoring areas, what lowers each, and the strategy that protects Content are what the learner's reading is judged against.",
+      "targetIds": ["t2"]
+    },
+    {
+      "blockIds": ["P14"],
+      "heading": "PTE Read Aloud - Concise Training Chapter Page 1",
+      "treatment": "skip",
+      "reason": "Page header furniture only.",
+      "targetIds": []
+    },
+    {
+      "blockIds": ["P15", "P16", "P17", "P18", "P19", "P20"],
+      "heading": "Fluency: Keep the Sentence Moving",
+      "treatment": "in_depth",
+      "reason": "Fluency is a scoring area the learner must perform; the contrast between a broken and a fluent reading is the core of it.",
+      "targetIds": ["t3"]
+    }
+  ],
+  "targets": [
+    {
+      "id": "t1",
+      "kind": "know",
+      "capability": "Describe what happens in PTE Read Aloud and explain why the task matters for both speaking and reading performance.",
+      "evidence": "The learner states the preparation time, the single recording, the prompt length, and that the task contributes to speaking and reading scores.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "foundation",
+      "priority": "core",
+      "displayTitle": "What Read Aloud is and why it matters",
+      "sourceHeading": "PTE Read Aloud",
+      "bridge": "Let's start by seeing exactly what happens in this task, so you know what you are preparing for.",
+      "sources": [
+        {
+          "blockId": "P1",
+          "role": "teach"
+        },
+        {
+          "blockId": "P2",
+          "role": "teach"
+        },
+        {
+          "blockId": "P3",
+          "role": "teach"
+        },
+        {
+          "blockId": "P4",
+          "role": "teach"
+        },
+        {
+          "blockId": "P5",
+          "role": "teach"
+        },
+        {
+          "blockId": "P6",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "t1c1",
+          "points": [
+            {
+              "id": "t1c1p1",
+              "text": "This lesson is about reading clearly, fluently and accurately, and about how the response is scored.",
+              "cites": ["P2"],
+              "board": []
+            },
+            {
+              "id": "t1c1p2",
+              "text": "Read Aloud is not a race: a strong response combines accurate words, clear pronunciation and a smooth, natural flow.",
+              "cites": ["P3"],
+              "board": [
+                {
+                  "id": "t1c1b1",
+                  "kind": "key_points",
+                  "title": "The core idea",
+                  "text": "",
+                  "lines": [
+                    "Read Aloud is not a race",
+                    "Accurate words",
+                    "Clear pronunciation",
+                    "Smooth, natural flow"
+                  ],
+                  "steps": [],
+                  "headers": [],
+                  "rows": [],
+                  "groups": [],
+                  "highlight": "",
+                  "circle": "",
+                  "step": 0
+                }
+              ]
+            }
+          ],
+          "altAngle": "Speed earns nothing here; accurate words, clear sounds and a smooth flow, together, do.",
+          "material": {
+            "blockIds": ["P2", "P3"],
+            "text": "How to read clearly, fluently and accurately - and understand how the response is scored\nThe core idea: Read Aloud is not a race. A strong response combines accurate words, clear pronunciation and a smooth, natural flow."
+          },
+          "examples": [],
+          "check": null,
+          "checkedBy": ""
+        },
+        {
+          "id": "t1c2",
+          "points": [
+            {
+              "id": "t1c2p1",
+              "text": "A short text appears on screen. You normally have 30-40 seconds to prepare, then a timed recording period that depends on the length of the text; the prompt can be up to about 60 words.",
+              "cites": ["P5"],
+              "board": [
+                {
+                  "id": "t1c2b1",
+                  "kind": "flow",
+                  "title": "What happens in Read Aloud",
+                  "text": "",
+                  "lines": [],
+                  "steps": [
+                    "Short text on screen",
+                    "30-40 seconds to prepare",
+                    "Tone, then begin promptly",
+                    "One recording only"
+                  ],
+                  "headers": [],
+                  "rows": [],
+                  "groups": [],
+                  "highlight": "",
+                  "circle": "",
+                  "step": 0
+                }
+              ]
+            },
+            {
+              "id": "t1c2p2",
+              "text": "When the microphone opens after the tone, begin promptly and read the text aloud as naturally and clearly as possible. You can record your response only once.",
+              "cites": ["P5"],
+              "board": []
+            }
+          ],
+          "altAngle": "Two stages: prepare for 30-40 seconds, then read once when the tone sounds, with no second try.",
+          "material": {
+            "blockIds": ["P5"],
+            "text": "A short text appears on screen. You normally have 30-40 seconds to prepare, followed by a timed recording period that depends on the length of the text. The prompt can be up to about 60 words. When the microphone opens after the tone, begin promptly and read the text aloud as naturally and clearly as possible. You can record the response only once."
+          },
+          "examples": [],
+          "check": null,
+          "checkedBy": ""
+        },
+        {
+          "id": "t1c3",
+          "points": [
+            {
+              "id": "t1c3p1",
+              "text": "The task counts towards speaking and is also linked to reading in PTE scoring: the same response shows that you can recognise written language and turn it into intelligible, fluent speech.",
+              "cites": ["P6"],
+              "board": [
+                {
+                  "id": "t1c3b1",
+                  "kind": "groups",
+                  "title": "Why Read Aloud matters",
+                  "text": "",
+                  "lines": [],
+                  "steps": [],
+                  "headers": [],
+                  "rows": [],
+                  "groups": [
+                    {
+                      "name": "Speaking",
+                      "items": ["Counts towards speaking"]
+                    },
+                    {
+                      "name": "Reading",
+                      "items": ["Linked to reading"]
+                    }
+                  ],
+                  "highlight": "",
+                  "circle": "",
+                  "step": 0
+                }
+              ]
+            }
+          ],
+          "altAngle": "One recording is read two ways: as speaking, and as reading.",
+          "material": {
+            "blockIds": ["P6"],
+            "text": "The task contributes to speaking performance and is also associated with reading performance in PTE scoring. In practical terms, this makes Read Aloud an important task: the same response shows whether you can recognise written language and convert it into intelligible, fluent speech."
+          },
+          "examples": [],
+          "check": null,
+          "checkedBy": ""
+        }
+      ],
+      "targetCheck": null,
+      "documentQuestions": [],
+      "misconceptions": [
+        {
+          "id": "t1m1",
+          "wrongIdea": "You get a long preparation time, or the passage is much longer than about 60 words.",
+          "cites": ["P5"]
+        },
+        {
+          "id": "t1m2",
+          "wrongIdea": "You can record again if the first attempt goes wrong.",
+          "cites": ["P5"]
+        },
+        {
+          "id": "t1m3",
+          "wrongIdea": "Read Aloud only affects the speaking score.",
+          "cites": ["P6"]
+        },
+        {
+          "id": "t1m4",
+          "wrongIdea": "Reading fast is what earns a strong Read Aloud score.",
+          "cites": ["P3"]
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "id": "t2",
+      "kind": "know",
+      "capability": "Explain the three scoring areas — Content, Pronunciation and Oral Fluency — and identify what lowers each score.",
+      "evidence": "The learner names the three areas, gives at least one factor that lowers each, and states that Pronunciation and Oral Fluency use a 0–5 trait scale.",
+      "focus": "meaning",
+      "needs": ["t1"],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "How Read Aloud is scored",
+      "sourceHeading": "How is Read Aloud scored?",
+      "bridge": "Now that you know what the task is, let's see how the response is judged, because that tells you what to aim for when you speak.",
+      "sources": [
+        {
+          "blockId": "P7",
+          "role": "teach"
+        },
+        {
+          "blockId": "P8",
+          "role": "teach"
+        },
+        {
+          "blockId": "P9",
+          "role": "teach"
+        },
+        {
+          "blockId": "P10",
+          "role": "teach"
+        },
+        {
+          "blockId": "P11",
+          "role": "teach"
+        },
+        {
+          "blockId": "P12",
+          "role": "teach"
+        },
+        {
+          "blockId": "P13",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "t2c1",
+          "points": [
+            {
+              "id": "t2c1p1",
+              "text": "Read Aloud is scored on three areas: Content, Pronunciation and Oral Fluency.",
+              "cites": ["P8", "P9", "P10", "P11"],
+              "board": [
+                {
+                  "id": "t2c1b1",
+                  "kind": "table",
+                  "title": "How Read Aloud is scored",
+                  "text": "",
+                  "lines": [],
+                  "steps": [],
+                  "headers": ["Scoring area", "What is assessed"],
+                  "rows": [
+                    ["Content", "The words you read"],
+                    ["Pronunciation", "How easily you are understood"],
+                    ["Oral Fluency", "Smooth rhythm, natural rate"]
+                  ],
+                  "groups": [],
+                  "highlight": "",
+                  "circle": "",
+                  "step": 0
+                }
+              ]
+            },
+            {
+              "id": "t2c1p2",
+              "text": "Content is the words you read from the prompt: correct words receive credit, and omissions, insertions and replacements lower it.",
+              "cites": ["P9"],
+              "board": []
+            },
+            {
+              "id": "t2c1p3",
+              "text": "Pronunciation is how easily a regular English speaker understands your vowels, consonants and word stress. Oral Fluency is smooth rhythm and phrasing at a natural, reasonably constant rate, and hesitations, repetitions, false starts and long pauses lower it.",
+              "cites": ["P10", "P11"],
+              "board": []
+            }
+          ],
+          "altAngle": "The same reading is checked three ways: were the right words said, could a listener catch each one, and did the sentence keep moving.",
+          "material": {
+            "blockIds": ["P8", "P9", "P10", "P11", "P18"],
+            "text": "Scoring area | What is assessed | What lowers the score\nContent | The words you read from the prompt. Correct words receive credit. | Omissions, insertions and replacements.\nPronunciation | How easily a regular English speaker can understand your vowels, consonants and word stress. | Unclear sounds, swallowed syllables or stress that makes words hard to recognise.\nOral Fluency | Smooth rhythm, phrasing, stress and a natural, reasonably constant rate. | Hesitations, repetitions, false starts, long pauses and uneven or staccato delivery.\nBroken: Astronomy is a... multi... multifaceted... scientific discipline... that encompasses... the study of celestial objects..."
+          },
+          "examples": [],
+          "check": {
+            "id": "t2c1k",
+            "intent": "They say which scoring area the slips in the broken reading lower, from what each area assesses.",
+            "kind": "apply",
+            "criteria": [
+              {
+                "id": "t2c1k.1",
+                "says": "Names the slips in the broken reading: the hesitations and the restart on multifaceted",
+                "cites": ["P18"]
+              },
+              {
+                "id": "t2c1k.2",
+                "says": "Says these lower Oral Fluency, which hesitations, repetitions and false starts lower",
+                "cites": ["P11", "P18"]
+              }
+            ],
+            "uses": "t2c1kc",
+            "case": {
+              "id": "t2c1kc",
+              "kind": "sample_answer",
+              "text": "Broken: Astronomy is a... multi... multifaceted... scientific discipline... that encompasses... the study of celestial objects...",
+              "media": [],
+              "cites": ["P18"]
+            }
+          },
+          "checkedBy": ""
+        },
+        {
+          "id": "t2c2",
+          "points": [
+            {
+              "id": "t2c2p1",
+              "text": "Pronunciation and Oral Fluency are marked on a 0-5 trait scale: at the top, speech is immediately understandable, with smooth rhythm and phrasing.",
+              "cites": ["P12"],
+              "board": []
+            },
+            {
+              "id": "t2c2p2",
+              "text": "Do not leave a difficult word out on purpose: Content scoring penalises omissions. Spot difficult words while you prepare, make your best clear attempt, and keep going without repeated self-correction.",
+              "cites": ["P13"],
+              "board": [
+                {
+                  "id": "t2c2b1",
+                  "kind": "flow",
+                  "title": "A difficult word",
+                  "text": "",
+                  "lines": [],
+                  "steps": [
+                    "Spot it while you prepare",
+                    "Make your best clear attempt",
+                    "Keep going, no repeated correction"
+                  ],
+                  "headers": [],
+                  "rows": [],
+                  "groups": [],
+                  "highlight": "",
+                  "circle": "",
+                  "step": 0
+                }
+              ]
+            }
+          ],
+          "altAngle": "Leaving a hard word out is an omission, and Content counts it; your clearest attempt keeps the word in.",
+          "material": {
+            "blockIds": ["P12", "P13", "P19"],
+            "text": "Pronunciation and Oral Fluency use a 0-5 trait scale. At the top end, speech is immediately understandable and shows smooth rhythm and phrasing. Lower bands reflect increasing problems with intelligibility, hesitation, repetition, false starts, irregular phrasing and long pauses.\nImportant: Do not deliberately omit difficult words. Content scoring penalises omissions. The better strategy is to identify difficult words during preparation, make your best clear attempt, and continue without repeated self-correction.\nFluent: Astronomy is a multifaceted scientific discipline that encompasses the study of celestial objects such as stars, planets, asteroids, comets and galaxies."
+          },
+          "examples": [],
+          "check": {
+            "id": "t2c2k",
+            "intent": "They say what leaving multifaceted out of the sentence in the case would cost, and what to do with the word instead.",
+            "kind": "predict",
+            "criteria": [
+              {
+                "id": "t2c2k.1",
+                "says": "Says leaving it out lowers Content, because Content scoring penalises omissions",
+                "cites": ["P13"]
+              },
+              {
+                "id": "t2c2k.2",
+                "says": "Says to mark the word while preparing and give it a clear attempt rather than skip it",
+                "cites": ["P13"]
+              }
+            ],
+            "uses": "t2c2kc",
+            "case": {
+              "id": "t2c2kc",
+              "kind": "passage",
+              "text": "Astronomy is a multifaceted scientific discipline that encompasses the study of celestial objects such as stars, planets, asteroids, comets and galaxies.",
+              "media": [],
+              "cites": ["P19"]
+            }
+          },
+          "checkedBy": ""
+        }
+      ],
+      "targetCheck": {
+        "id": "t2k",
+        "intent": "They say, for their own reading aloud, what each of the three scoring areas would mark down in it.",
+        "kind": "apply",
+        "criteria": [
+          {
+            "id": "t2k.1",
+            "says": "Names something in their reading that Content marks down: a word left out, added or replaced",
+            "cites": ["P9"]
+          },
+          {
+            "id": "t2k.2",
+            "says": "Names something Pronunciation marks down: an unclear sound, a swallowed syllable or stress that makes a word hard to recognise",
+            "cites": ["P10"]
+          },
+          {
+            "id": "t2k.3",
+            "says": "Names something Oral Fluency marks down: a hesitation, a repetition, a false start or a long pause",
+            "cites": ["P11"]
+          }
+        ],
+        "uses": "learner",
+        "case": null
+      },
+      "documentQuestions": [],
+      "misconceptions": [
+        {
+          "id": "t2m1",
+          "wrongIdea": "Swapping or skipping words only affects how smooth you sound.",
+          "cites": ["P9"]
+        },
+        {
+          "id": "t2m2",
+          "wrongIdea": "Pronunciation is about sounding like a particular native accent.",
+          "cites": ["P10"]
+        },
+        {
+          "id": "t2m3",
+          "wrongIdea": "Fluency means reading as fast as possible.",
+          "cites": ["P11"]
+        },
+        {
+          "id": "t2m4",
+          "wrongIdea": "All three scoring areas use the same 0-5 trait scale.",
+          "cites": ["P12"]
+        },
+        {
+          "id": "t2m5",
+          "wrongIdea": "Skipping a difficult word protects your score.",
+          "cites": ["P13"]
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "id": "t3",
+      "kind": "perform",
+      "capability": "Read a sentence with smooth oral fluency, maintaining a natural pace without repeated hesitations, restarts or long pauses.",
+      "evidence": "The learner reads a sentence aloud in one continuous flow, with at most brief natural pauses and no repeated self-correction.",
+      "focus": "performance",
+      "needs": ["t2"],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Fluency: keep the sentence moving",
+      "sourceHeading": "Fluency: Keep the Sentence Moving",
+      "bridge": "You have seen that Oral Fluency is one of the three scoring areas. Now let's work on what fluency actually sounds like, because it is not about speed.",
+      "sources": [
+        {
+          "blockId": "P15",
+          "role": "teach"
+        },
+        {
+          "blockId": "P16",
+          "role": "teach"
+        },
+        {
+          "blockId": "P17",
+          "role": "teach"
+        },
+        {
+          "blockId": "P18",
+          "role": "teach"
+        },
+        {
+          "blockId": "P19",
+          "role": "teach"
+        },
+        {
+          "blockId": "P20",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "t3c1",
+          "points": [
+            {
+              "id": "t3c1p1",
+              "text": "Fluency does not mean speaking fast. It means keeping the sentence moving at a natural pace.",
+              "cites": ["P16"],
+              "board": [
+                {
+                  "id": "t3c1b1",
+                  "kind": "note",
+                  "title": "",
+                  "text": "Fluency: keep moving, not speed",
+                  "lines": [],
+                  "steps": [],
+                  "headers": [],
+                  "rows": [],
+                  "groups": [],
+                  "highlight": "",
+                  "circle": "",
+                  "step": 0
+                }
+              ]
+            },
+            {
+              "id": "t3c1p2",
+              "text": "Think of driving at a steady cruising speed: every unnecessary hesitation, restart or long pause acts like a speed breaker.",
+              "cites": ["P16"],
+              "board": []
+            }
+          ],
+          "altAngle": "What counts is the sentence carrying on at a natural pace, not how fast it goes.",
+          "material": {
+            "blockIds": ["P16", "P18", "P19"],
+            "text": "Fluency does not mean speaking fast. It means maintaining continuity at a natural pace. Think of driving at a steady cruising speed: every unnecessary hesitation, restart or long pause acts like a speed breaker.\nBroken: Astronomy is a... multi... multifaceted... scientific discipline... that encompasses... the study of celestial objects...\nFluent: Astronomy is a multifaceted scientific discipline that encompasses the study of celestial objects such as stars, planets, asteroids, comets and galaxies."
+          },
+          "examples": [],
+          "check": {
+            "id": "t3c1k",
+            "intent": "They point to what breaks the flow of the broken reading and say what the fluent reading does instead.",
+            "kind": "apply",
+            "criteria": [
+              {
+                "id": "t3c1k.1",
+                "says": "Points to the hesitations and the restart on multifaceted in the broken reading",
+                "cites": ["P16", "P18"]
+              },
+              {
+                "id": "t3c1k.2",
+                "says": "Says the fluent reading keeps moving, rather than that it is faster",
+                "cites": ["P16", "P19"]
+              }
+            ],
+            "uses": "t3c1kc",
+            "case": {
+              "id": "t3c1kc",
+              "kind": "pair",
+              "text": "Broken: Astronomy is a... multi... multifaceted... scientific discipline... that encompasses... the study of celestial objects...\nFluent: Astronomy is a multifaceted scientific discipline that encompasses the study of celestial objects such as stars, planets, asteroids, comets and galaxies.",
+              "media": [],
+              "cites": ["P18", "P19"]
+            }
+          },
+          "checkedBy": ""
+        },
+        {
+          "id": "t3c2",
+          "points": [
+            {
+              "id": "t3c2p1",
+              "text": "Small natural pauses are fine; repeated hesitation is not.",
+              "cites": ["P20"],
+              "board": []
+            },
+            {
+              "id": "t3c2p2",
+              "text": "If a word comes out imperfect, do not stop several times to repair it: finish the phrase and keep the rhythm.",
+              "cites": ["P20"],
+              "board": [
+                {
+                  "id": "t3c2b1",
+                  "kind": "table",
+                  "title": "Fine or not",
+                  "text": "",
+                  "lines": [],
+                  "steps": [],
+                  "headers": ["Fine", "Not fine"],
+                  "rows": [
+                    ["A small natural pause", "Repeated hesitation"],
+                    ["Finishing the phrase", "Stopping to repair a word"]
+                  ],
+                  "groups": [],
+                  "highlight": "",
+                  "circle": "",
+                  "step": 0
+                }
+              ]
+            }
+          ],
+          "altAngle": "When a word comes out imperfect, the rhythm is what you protect: finish the phrase.",
+          "material": {
+            "blockIds": ["P18", "P20"],
+            "text": "Broken: Astronomy is a... multi... multifaceted... scientific discipline... that encompasses... the study of celestial objects...\nThe second version is better because the speaker keeps moving. Small natural pauses are fine; repeated hesitation is not. If a word is imperfect, avoid stopping several times to repair it. Finish the phrase and preserve the rhythm."
+          },
+          "examples": [],
+          "check": {
+            "id": "t3c2k",
+            "intent": "They say what the broken reader should have done after stumbling on multifaceted, and what that keeps.",
+            "kind": "predict",
+            "criteria": [
+              {
+                "id": "t3c2k.1",
+                "says": "Says to carry on and finish the phrase rather than stop to repair the word",
+                "cites": ["P18", "P20"]
+              },
+              {
+                "id": "t3c2k.2",
+                "says": "Says that keeps the rhythm of the sentence",
+                "cites": ["P20"]
+              }
+            ],
+            "uses": "t3c1kc",
+            "case": null
+          },
+          "checkedBy": ""
+        }
+      ],
+      "targetCheck": {
+        "id": "t3k",
+        "intent": "They read the fluent astronomy sentence aloud once, keeping it moving past any word that comes out imperfect.",
+        "kind": "perform",
+        "criteria": [
+          {
+            "id": "t3k.1",
+            "says": "Reads the sentence through to its end in one go",
+            "cites": ["P19", "P20"]
+          },
+          {
+            "id": "t3k.2",
+            "says": "Does not go back to repeat or repair a word",
+            "cites": ["P20"]
+          }
+        ],
+        "uses": "t3kc",
+        "case": {
+          "id": "t3kc",
+          "kind": "passage",
+          "text": "Astronomy is a multifaceted scientific discipline that encompasses the study of celestial objects such as stars, planets, asteroids, comets and galaxies.",
+          "media": [],
+          "cites": ["P19"]
+        }
+      },
+      "documentQuestions": [],
+      "misconceptions": [
+        {
+          "id": "t3m1",
+          "wrongIdea": "Fluency means reading as fast as possible.",
+          "cites": ["P16"]
+        },
+        {
+          "id": "t3m2",
+          "wrongIdea": "If a word comes out imperfect, you should stop and fix it.",
+          "cites": ["P20"]
+        }
+      ],
+      "tasks": []
+    }
+  ],
+  "fidelity": {
+    "numbers": [
+      {
+        "value": "0",
+        "forms": [],
+        "units": []
+      },
+      {
+        "value": "1",
+        "forms": [],
+        "units": []
+      },
+      {
+        "value": "2",
+        "forms": ["two"],
+        "units": []
+      },
+      {
+        "value": "5",
+        "forms": [],
+        "units": []
+      },
+      {
+        "value": "30",
+        "forms": [],
+        "units": ["time"]
+      },
+      {
+        "value": "40",
+        "forms": [],
+        "units": ["time"]
+      },
+      {
+        "value": "60",
+        "forms": [],
+        "units": ["count"]
+      }
+    ],
+    "sequences": [
+      {
+        "id": "s1",
+        "items": ["Content", "Pronunciation", "Oral Fluency"],
+        "cites": ["P9", "P10", "P11"]
+      }
+    ]
+  },
+  "media": [],
+  "usage": {},
+  "warnings": []
+}

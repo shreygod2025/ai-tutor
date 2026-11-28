@@ -1,0 +1,15 @@
+{
+  "iss": "https://tcyonline.com",
+  "aud": "ai-language-tutor",
+  "org": "tcy",
+  "role": "student",
+  "mode": "teach",
+  "sub": "482913",
+  "sid": "planner-2026-10-07-482913-17",
+  "topicId": "688557",
+  "locale": "en",
+  "launchSha256": "fe43a60501227ac8b8efe033da650cb1454041e37aac9a5afc902a2bd62f3593",
+  "iat": 1791360000,
+  "exp": 1791360090,
+  "jti": "b0f6c3a2-5d0e-4c59-9f0c-7a1f0c2e9d41"
+}

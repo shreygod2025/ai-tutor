@@ -1,0 +1,788 @@
+{
+ "$comment": "The tasks each TCY document holds, as the task reader at fb83ee8 read them from the web extractor's pages (fixtures/documents): a floor the reader must keep. Every task listed is found under the same heading with the same kind, role, instruction, key and item keys, and its script starts with the same words. Generated once; edit only when a document changes.",
+ "PTE_Academic_Read_Aloud_Lesson": [
+  {
+   "heading": "Worked example",
+   "kind": "read_aloud",
+   "role": "worked",
+   "instruction": "Prepare for 35 seconds. Then read the passage aloud as naturally and clearly as possible, allowing 35 seconds for your response. These are practice timings.",
+   "key": "Seeds can remain inactive until conditions are suitable for growth. Some require a period of cold before they begin to develop, while others respond to changes in light. These differences help plants survive in varied environments. Understanding the conditions that trigger growth can also improve the success of efforts to restore damaged landscapes.",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "Practice task 1",
+   "kind": "read_aloud",
+   "role": "practice",
+   "instruction": "Look at the text below. In 40 seconds, you must read this text aloud as naturally and clearly as possible. You have 40 seconds to read aloud.",
+   "key": "The price of a product does not always reflect its total environmental cost. Manufacturing may consume water and energy, while disposal can create additional waste. Some companies therefore examine the entire life of a product before changing its design. This approach can reveal opportunities to reduce resource use without affecting quality.",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "Practice task 2",
+   "kind": "read_aloud",
+   "role": "practice",
+   "instruction": "Look at the text below. In 40 seconds, you must read this text aloud as naturally and clearly as possible. You have 40 seconds to read aloud.",
+   "key": "Historical maps reveal more than the physical features of a place. Their symbols and boundaries can also reflect the priorities of the people who produced them. By comparing maps from different periods, researchers can explore changes in settlement and political influence. However, interpreting these documents requires careful attention to the purpose for which each map was created.",
+   "itemKeys": [],
+   "scriptStart": ""
+  }
+ ],
+ "PTE_Academic_Repeat_Sentence_Lesson": [
+  {
+   "heading": "Worked example",
+   "kind": "reproduce",
+   "role": "worked",
+   "instruction": "Listen once, then repeat the sentence exactly. Allow up to 15 seconds for the response. For the first attempt, hear the stimulus without viewing its written form.",
+   "key": "Students must submit their research proposals before the end of the semester.",
+   "itemKeys": [],
+   "scriptStart": "Students must submit their research proposals before the end of the semester."
+  },
+  {
+   "heading": "Practice task 1",
+   "kind": "reproduce",
+   "role": "practice",
+   "instruction": "Listen once and repeat exactly what you hear. You have up to 15 seconds to respond.",
+   "key": "The results of the survey will be discussed at the meeting tomorrow.",
+   "itemKeys": [],
+   "scriptStart": "The results of the survey will be discussed at the meeting tomorrow."
+  },
+  {
+   "heading": "Practice task 2",
+   "kind": "reproduce",
+   "role": "practice",
+   "instruction": "Listen once and repeat exactly what you hear. You have up to 15 seconds to respond.",
+   "key": "Although the equipment is expensive, regular maintenance can extend its useful life.",
+   "itemKeys": [],
+   "scriptStart": "Although the equipment is expensive, regular maintenance can extend its useful life."
+  }
+ ],
+ "PTE_Answer_Short_Question_Lesson_2026": [
+  {
+   "heading": "Worked example",
+   "kind": "short_answer",
+   "role": "worked",
+   "instruction": "You will hear a question. Please give a simple and short answer. Often just one or a few words is enough.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": "What do we call the part of a plant that grows under"
+  },
+  {
+   "heading": "Practice Task 1",
+   "kind": "short_answer",
+   "role": "practice",
+   "instruction": "You will hear a question. Please give a simple and short answer. Often just one or a few words is enough.",
+   "key": "Windshield or Windscreen",
+   "itemKeys": [],
+   "scriptStart": "Which piece of glass at the front of a car does the"
+  },
+  {
+   "heading": "Practice Task 2",
+   "kind": "short_answer",
+   "role": "practice",
+   "instruction": "You will hear a question. Please give a simple and short answer. Often just one or a few words is enough.",
+   "key": "Applause",
+   "itemKeys": [],
+   "scriptStart": "What do we call the sound when a group of people clap"
+  }
+ ],
+ "PTE_Describe_Image_Lesson_2026": [
+  {
+   "heading": "Worked example",
+   "kind": "speak_about",
+   "role": "worked",
+   "instruction": "Look at the graph below. In 25 seconds, please speak into the microphone and describe in detail what the graph is showing. You will have 40 seconds to give your response.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "Practice Task 1",
+   "kind": "speak_about",
+   "role": "practice",
+   "instruction": "Look at the image below. In 25 seconds, please speak into the microphone and describe in detail what the image is showing. You will have 40 seconds to give your response.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "Practice Task 2",
+   "kind": "speak_about",
+   "role": "practice",
+   "instruction": "Look at the image below. In 25 seconds, please speak into the microphone and describe in detail what the image is showing. You will have 40 seconds to give your response.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": ""
+  }
+ ],
+ "PTE_Listening_Fill_in_the_Blanks_Chapter": [
+  {
+   "heading": "7. Worked Example",
+   "kind": "fill_blanks",
+   "role": "worked",
+   "instruction": "You will hear a recording. Type the missing words in each blank.",
+   "key": "(1) digitise (2) access (3) substitute (4) physically (5) reluctant (6) stimulate",
+   "itemKeys": [
+    "digitise",
+    "access",
+    "substitute",
+    "physically",
+    "reluctant",
+    "stimulate"
+   ],
+   "scriptStart": "Over the past two decades, many museums have begun to (1) digitise"
+  },
+  {
+   "heading": "8. Practice Task 1",
+   "kind": "fill_blanks",
+   "role": "practice",
+   "instruction": "You will hear a recording. Type the missing words in each blank.",
+   "key": "(1) adapt (2) physical (3) consequences (4) evaluate (5) regulations",
+   "itemKeys": [
+    "adapt",
+    "physical",
+    "consequences",
+    "evaluate",
+    "regulations"
+   ],
+   "scriptStart": "In this module, we’ll be looking at how cities (1) adapt to"
+  },
+  {
+   "heading": "9. Practice Task 2",
+   "kind": "fill_blanks",
+   "role": "practice",
+   "instruction": "You will hear a recording. Type the missing words in each blank.",
+   "key": "(1) rational (2) challenged (3) influenced (4) automatically (5) principle (6) adopted",
+   "itemKeys": [
+    "rational",
+    "challenged",
+    "influenced",
+    "automatically",
+    "principle",
+    "adopted"
+   ],
+   "scriptStart": "Economists have long assumed that people make (1) rational decisions about money,"
+  }
+ ],
+ "PTE_Listening_Highlight_Correct_Summary_Chapter": [
+  {
+   "heading": "7. Worked Example",
+   "kind": "select_one",
+   "role": "worked",
+   "instruction": "You will hear a recording. Click on the paragraph that best relates to the recording.",
+   "key": "C",
+   "itemKeys": [],
+   "scriptStart": "There’s a common belief that some people are naturally good at multitasking,"
+  },
+  {
+   "heading": "8. Practice Task 1",
+   "kind": "select_one",
+   "role": "practice",
+   "instruction": "You will hear a recording. Click on the paragraph that best relates to the recording.",
+   "key": "D",
+   "itemKeys": [],
+   "scriptStart": "Every year, thousands of experiments find nothing: the new drug works no"
+  },
+  {
+   "heading": "9. Practice Task 2",
+   "kind": "select_one",
+   "role": "practice",
+   "instruction": "You will hear a recording. Click on the paragraph that best relates to the recording.",
+   "key": "B",
+   "itemKeys": [],
+   "scriptStart": "So let’s … let’s talk about beavers now. Beavers were hunted to"
+  }
+ ],
+ "PTE_Listening_Highlight_Incorrect_Words_Chapter": [
+  {
+   "heading": "7. Worked Example",
+   "kind": "find_in_text",
+   "role": "worked",
+   "instruction": "You will hear a recording. Below is a transcription of the recording. Some words in the transcription differ from what the speaker(s) said. Please click on the words that are different.",
+   "key": "extensive (expensive); drastically (dramatically); calculating (circulating); adequately (accurately); contain (control);  (The five swaps Speaker says  On screen  Family expensive  extensive  Same start listen to the end dramatically  drastically  Same start  meaning neighbour circulating  calculating  Same ending listen to the start accurately  adequately  Same ending listen to the start control  contain  Same start  meaning neighbour Each swap still makes sense books could be extensive costs could fall drastically findings shared adequately Reading alone would not reveal any of them Scoring two different approaches Listener  Clicks  Score A clicks only what was clearly heard  extensive calculating adequately contain  4 correct 0 wrong  4 B clicks every doubt as well  all five swaps  monks rare standardise  5 correct 3 wrong  2 Listener A missed drastically a same-start swap but scored double Listener B who heard every swap but also clicked three words that were correct as printed)",
+   "itemKeys": [
+    "expensive",
+    "dramatically",
+    "circulating",
+    "accurately",
+    "control",
+    "The five swaps Speaker says  On screen  Family expensive  extensive  Same start listen to the end dramatically  drastically  Same start  meaning neighbour circulating  calculating  Same ending listen to the start accurately  adequately  Same ending listen to the start control  contain  Same start  meaning neighbour Each swap still makes sense books could be extensive costs could fall drastically findings shared adequately Reading alone would not reveal any of them Scoring two different approaches Listener  Clicks  Score A clicks only what was clearly heard  extensive calculating adequately contain  4 correct 0 wrong  4 B clicks every doubt as well  all five swaps  monks rare standardise  5 correct 3 wrong  2 Listener A missed drastically a same-start swap but scored double Listener B who heard every swap but also clicked three words that were correct as printed"
+   ],
+   "scriptStart": "Before the printing press, books in Europe were copied by hand, usually"
+  },
+  {
+   "heading": "8. Practice Task 1",
+   "kind": "find_in_text",
+   "role": "practice",
+   "instruction": "You will hear a recording. Below is a transcription of the recording. Some words in the transcription differ from what the speaker(s) said. Please click on the words that are different.",
+   "key": "nuance (said: nuisance); extract (said: subtract); accepting (said: expecting); content (said: context); longer (said: stronger).",
+   "itemKeys": [
+    "nuisance",
+    "subtract",
+    "expecting",
+    "context",
+    "stronger"
+   ],
+   "scriptStart": "The placebo effect describes the improvement that some patients experience after receiving"
+  },
+  {
+   "heading": "9. Practice Task 2",
+   "kind": "find_in_text",
+   "role": "practice",
+   "instruction": "You will hear a recording. Below is a transcription of the recording. Some words in the transcription differ from what the speaker(s) said. Please click on the words that are different.",
+   "key": "incident (said: accident); deeper (said: cheaper); crossroads (said: crossings); distracted (said: attracted); expended (said: expanded); shipped (said: shaped).",
+   "itemKeys": [
+    "accident",
+    "cheaper",
+    "crossings",
+    "attracted",
+    "expanded",
+    "shaped"
+   ],
+   "scriptStart": "Almost every great city in history grew up beside water, and that’s"
+  }
+ ],
+ "PTE_Listening_Multiple_Choice_Multiple_Answers_Chapter": [
+  {
+   "heading": "7. Worked Example",
+   "kind": "select_many",
+   "role": "worked",
+   "instruction": "Listen to the recording and answer the question by selecting all the correct responses. You will need to select more than one response.",
+   "key": "A and C",
+   "itemKeys": [],
+   "scriptStart": "When people talk about the technologies that changed everyday life in the"
+  },
+  {
+   "heading": "8. Practice Task 1",
+   "kind": "select_many",
+   "role": "practice",
+   "instruction": "Listen to the recording and answer the question by selecting all the correct responses. You will need to select more than one response.",
+   "key": "B and D",
+   "itemKeys": [],
+   "scriptStart": "We tend to treat boredom as something to be eliminated as quickly"
+  },
+  {
+   "heading": "9. Practice Task 2",
+   "kind": "select_many",
+   "role": "practice",
+   "instruction": "Listen to the recording and answer the question by selecting all the correct responses. You will need to select more than one response.",
+   "key": "A, B and F",
+   "itemKeys": [],
+   "scriptStart": "Light pollution is one of the few environmental problems that could, in"
+  }
+ ],
+ "PTE_Listening_Multiple_Choice_Single_Answer_Chapter": [
+  {
+   "heading": "7. Worked Example",
+   "kind": "select_one",
+   "role": "worked",
+   "instruction": "Listen to the recording and answer the multiple-choice question by selecting the correct response. Only one response is correct.",
+   "key": "B",
+   "itemKeys": [],
+   "scriptStart": "I want to say something about homework, because I changed my mind"
+  },
+  {
+   "heading": "8. Practice Task 1",
+   "kind": "select_one",
+   "role": "practice",
+   "instruction": "Listen to the recording and answer the multiple-choice question by selecting the correct response. Only one response is correct.",
+   "key": "C",
+   "itemKeys": [],
+   "scriptStart": "There’s a lot of excitement at the moment about so-called smart cities:"
+  },
+  {
+   "heading": "9. Practice Task 2",
+   "kind": "select_one",
+   "role": "practice",
+   "instruction": "Listen to the recording and answer the multiple-choice question by selecting the correct response. Only one response is correct.",
+   "key": "A",
+   "itemKeys": [],
+   "scriptStart": "One of the most remarkable records we have of the Earth’s past"
+  }
+ ],
+ "PTE_Listening_Select_Missing_Word_Chapter": [
+  {
+   "heading": "7. Worked Example",
+   "kind": "select_one",
+   "role": "worked",
+   "instruction": "You will hear a recording about urban transport. At the end of the recording the last word or group of words has been replaced by a beep. Select the correct option to complete the recording.",
+   "key": "C",
+   "itemKeys": [],
+   "scriptStart": "For most of the twentieth century, cities planned their streets around one"
+  },
+  {
+   "heading": "8. Practice Task 1",
+   "kind": "select_one",
+   "role": "practice",
+   "instruction": "You will hear a recording about animal intelligence. At the end of the recording the last word or group of words has been replaced by a beep. Select the correct option to complete the recording.",
+   "key": "D (mind)",
+   "itemKeys": [],
+   "scriptStart": "Octopuses are remarkable problem-solvers. In laboratories, they’ve learned to unscrew jar lids"
+  },
+  {
+   "heading": "9. Practice Task 2",
+   "kind": "select_one",
+   "role": "practice",
+   "instruction": "You will hear a recording about a building material. At the end of the recording the last word or group of words has been replaced by a beep. Select the correct option to complete the recording.",
+   "key": "B (greener construction)",
+   "itemKeys": [],
+   "scriptStart": "When engineers first proposed building tall structures out of wood, many people’s"
+  }
+ ],
+ "PTE_Listening_Summarize_Spoken_Text_Chapter": [
+  {
+   "heading": "7. Worked Example",
+   "kind": "write_text",
+   "role": "worked",
+   "instruction": "You will hear a short lecture. Write a summary for a fellow student who was not present at the lecture. You should write 50–70 words. You have 10 minutes to finish this task. Your response will be judged on the quality of your writing and on how well your response presents the key points presented in the lecture.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": "So I want to talk about one of the most reliable findings"
+  },
+  {
+   "heading": "8. Practice Task 1",
+   "kind": "write_text",
+   "role": "practice",
+   "instruction": "You will hear a short lecture. Write a summary for a fellow student who was not present at the lecture. You should write 50–70 words. You have 10 minutes to finish this task. Your response will be judged on the quality of your writing and on how well your response presents the key points presented in the lecture.",
+   "key": "Key points to check: (1) about 7,000 languages, but most people speak a few, and many small languages are endangered; (2) cause: parents choose national or global languages for opportunity, so the language is not passed on; it can disappear within generations; (3) why it matters: unique knowledge is lost; (4) hope: education and public support, as in New Zealand and Wales, can slow or reverse decline. Compress: plants, landscape, oral histories → unique local knowledge. Drop or compress: twenty-three languages (an exact figure is not needed: a small number of major languages).",
+   "itemKeys": [],
+   "scriptStart": "Linguists estimate that around seven thousand languages are spoken in the world"
+  },
+  {
+   "heading": "9. Practice Task 2",
+   "kind": "write_text",
+   "role": "practice",
+   "instruction": "You will hear a short lecture. Write a summary for a fellow student who was not present at the lecture. You should write 50–70 words. You have 10 minutes to finish this task. Your response will be judged on the quality of your writing and on how well your response presents the key points presented in the lecture.",
+   "key": "Key points to check: (1) railway tracks are laid according to a local “neutral temperature”; (2) extreme heat causes steel rails to expand and may make them buckle into “sun kinks”; (3) severe sun kinks can cause derailments; (4) workers use heat patrols and may reduce rail stress, reposition bent track or replace damaged rails. Compress: chilly winters and hot summers → temperature changes; gentle or sharp bends → track deformation; cutting, repositioning and replacing rails → preventive and repair measures. Drop: Alaska and Florida, capital S, squiggly line, exact lengths of sun kinks.",
+   "itemKeys": [],
+   "scriptStart": "Railway tracks may appear rigid, but they are strongly affected by temperature."
+  }
+ ],
+ "PTE_Listening_Write_from_Dictation_Chapter": [
+  {
+   "heading": "7. Worked Example",
+   "kind": "reproduce",
+   "role": "worked",
+   "instruction": "You will hear a sentence. Type the sentence in the box below exactly as you hear it. Write as much of the sentence as you can. You will hear the sentence only once.",
+   "key": "Students who submit their essays late will lose marks unless they have an extension.",
+   "itemKeys": [],
+   "scriptStart": "Students who submit their essays late will lose marks unless they have"
+  },
+  {
+   "heading": "8. Practice Task",
+   "kind": "reproduce",
+   "role": "practice",
+   "instruction": "You will hear a sentence. Type the sentence in the box below exactly as you hear it. Write as much of the sentence as you can. You will hear the sentence only once.",
+   "key": "The library will be closed for repairs during the summer vacation. Most of the participants completed the questionnaire within twenty minutes. Climate scientists have collected data from hundreds of weather stations.",
+   "itemKeys": [
+    "The library will be closed for repairs during the summer vacation.",
+    "Most of the participants completed the questionnaire within twenty minutes.",
+    "Climate scientists have collected data from hundreds of weather stations."
+   ],
+   "scriptStart": ""
+  }
+ ],
+ "PTE_Read_Aloud_Concise_Chapter-3": [],
+ "PTE_Reading_Fill_in_the_Blanks_Drag_and_Drop_Chapter": [
+  {
+   "heading": "7. Worked Example",
+   "kind": "fill_blanks",
+   "role": "worked",
+   "instruction": "In the text below some words are missing. Drag words from the box below to the appropriate place in the text. To undo an answer choice, drag the word back to the box below the text.",
+   "key": "(1) support (2) bleaching (3) quickly (4) recovery",
+   "itemKeys": [
+    "support",
+    "bleaching",
+    "quickly",
+    "recovery"
+   ],
+   "scriptStart": ""
+  },
+  {
+   "heading": "8. Practice Task 1",
+   "kind": "fill_blanks",
+   "role": "practice",
+   "instruction": "In the text below some words are missing. Drag words from the box below to the appropriate place in the text. To undo an answer choice, drag the word back to the box below the text.",
+   "key": "(1) conscious (2) strengthen (3) mixed",
+   "itemKeys": [
+    "conscious",
+    "strengthen",
+    "mixed"
+   ],
+   "scriptStart": ""
+  },
+  {
+   "heading": "9. Practice Task 2",
+   "kind": "fill_blanks",
+   "role": "practice",
+   "instruction": "In the text below some words are missing. Drag words from the box below to the appropriate place in the text. To undo an answer choice, drag the word back to the box below the text.",
+   "key": "(1) established (2) access (3) educate (4) argued (5) adopted",
+   "itemKeys": [
+    "established",
+    "access",
+    "educate",
+    "argued",
+    "adopted"
+   ],
+   "scriptStart": ""
+  }
+ ],
+ "PTE_Reading_Fill_in_the_Blanks_Dropdown_Chapter": [
+  {
+   "heading": "7. Worked Example",
+   "kind": "fill_blanks",
+   "role": "worked",
+   "instruction": "Below is a text with blanks. Click on each blank, a list of choices will appear. Select the appropriate answer choice for each blank.",
+   "key": "(1) overturned (2) underpin (3) significantly (4) sleepless (5) sparked",
+   "itemKeys": [
+    "overturned",
+    "underpin",
+    "significantly",
+    "sleepless",
+    "sparked"
+   ],
+   "scriptStart": ""
+  },
+  {
+   "heading": "8. Practice Task 1",
+   "kind": "fill_blanks",
+   "role": "practice",
+   "instruction": "Below is a text with blanks. Click on each blank, a list of choices will appear. Select the appropriate answer choice for each blank.",
+   "key": "(1) absorb (2) mitigate (3) evaporates (4) treeless",
+   "itemKeys": [
+    "absorb",
+    "mitigate",
+    "evaporates",
+    "treeless"
+   ],
+   "scriptStart": ""
+  },
+  {
+   "heading": "9. Practice Task 2",
+   "kind": "fill_blanks",
+   "role": "practice",
+   "instruction": "Below is a text with blanks. Click on each blank, a list of choices will appear. Select the appropriate answer choice for each blank.",
+   "key": "(1) handle (2) breakthrough (3) dramatically (4) while (5) boost",
+   "itemKeys": [
+    "handle",
+    "breakthrough",
+    "dramatically",
+    "while",
+    "boost"
+   ],
+   "scriptStart": ""
+  }
+ ],
+ "PTE_Reading_Multiple_Choice_Multiple_Answers_Chapter": [
+  {
+   "heading": "7. Worked Example",
+   "kind": "select_many",
+   "role": "worked",
+   "instruction": "Read the text and answer the question by selecting all the correct responses. More than one response is correct.",
+   "key": "B and D",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "8. Practice Task 1",
+   "kind": "select_many",
+   "role": "practice",
+   "instruction": "Read the text and answer the question by selecting all the correct responses. More than one response is correct.",
+   "key": "A and C",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "9. Practice Task 2",
+   "kind": "select_many",
+   "role": "practice",
+   "instruction": "Read the text and answer the question by selecting all the correct responses. More than one response is correct.",
+   "key": "A, C and D",
+   "itemKeys": [],
+   "scriptStart": ""
+  }
+ ],
+ "PTE_Reading_Multiple_Choice_Single_Answer_Chapter": [
+  {
+   "heading": "7. Worked Example",
+   "kind": "select_one",
+   "role": "worked",
+   "instruction": "Read the text and answer the multiple-choice question by selecting the correct response. Only one response is correct.",
+   "key": "B",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "8. Practice Task 1",
+   "kind": "select_one",
+   "role": "practice",
+   "instruction": "Read the text and answer the multiple-choice question by selecting the correct response. Only one response is correct.",
+   "key": "D",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "9. Practice Task 2",
+   "kind": "select_one",
+   "role": "practice",
+   "instruction": "Read the text and answer the multiple-choice question by selecting the correct response. Only one response is correct.",
+   "key": "C",
+   "itemKeys": [],
+   "scriptStart": ""
+  }
+ ],
+ "PTE_Reading_Reorder_Paragraph_Chapter": [
+  {
+   "heading": "7. Worked Example",
+   "kind": "reorder",
+   "role": "worked",
+   "instruction": "The text boxes in the left panel have been placed in a random order. Restore the original order by dragging the text boxes from the left panel to the right panel.",
+   "key": "E C B A D",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "8. Practice Task 1",
+   "kind": "reorder",
+   "role": "practice",
+   "instruction": "The text boxes in the left panel have been placed in a random order. Restore the original order by dragging the text boxes from the left panel to the right panel.",
+   "key": "B E D A C",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "9. Practice Task 2",
+   "kind": "reorder",
+   "role": "practice",
+   "instruction": "The text boxes in the left panel have been placed in a random order. Restore the original order by dragging the text boxes from the left panel to the right panel.",
+   "key": "C E A D B",
+   "itemKeys": [],
+   "scriptStart": ""
+  }
+ ],
+ "PTE_Repeat_Sentence_Concise_Chapter": [],
+ "PTE_Respond_to_Situation": [
+  {
+   "heading": "Worked example",
+   "kind": "speak_about",
+   "role": "worked",
+   "instruction": "Listen to and read a description of a situation. You will have 10 seconds to think about your answer. Then you will hear a beep. You will have 40 seconds to answer the question. Please answer as completely as you can.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "Practice Task 1",
+   "kind": "speak_about",
+   "role": "practice",
+   "instruction": "Listen to and read a description of a situation. You will have 10 seconds to think about your answer. Then you will hear a beep. You will have 40 seconds to answer the question. Please answer as completely as you can.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "Practice Task 2",
+   "kind": "speak_about",
+   "role": "practice",
+   "instruction": "Listen to and read a description of a situation. You will have 10 seconds to think about your answer. Then you will hear a beep. You will have 40 seconds to answer the question. Please answer as completely as you can.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": ""
+  }
+ ],
+ "PTE_Retell_Lecture_Lesson_2026": [
+  {
+   "heading": "Worked example",
+   "kind": "speak_about",
+   "role": "worked",
+   "instruction": "You will hear a lecture. After listening to the lecture, in 10 seconds, please speak into the microphone and retell what you have just heard from the lecture in your own words. You will have 40 seconds to give the response.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": "Today I'd like to look at an important part of London's early"
+  },
+  {
+   "heading": "Practice Task 1",
+   "kind": "speak_about",
+   "role": "practice",
+   "instruction": "You will hear a lecture. After listening to the lecture, in 10 seconds, please speak into the microphone and retell what you have just heard from the lecture in your own words. You will have 40 seconds to give the response.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": "When we think about cloud formation, we usually focus on water vapour"
+  },
+  {
+   "heading": "Practice Task 2",
+   "kind": "speak_about",
+   "role": "practice",
+   "instruction": "You will hear a lecture. After listening to the lecture, in 10 seconds, please speak into the microphone and retell what you have just heard from the lecture in your own words. You will have 40 seconds to give the response.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": "Female: Are you going to focus more on scientific discoveries in your"
+  }
+ ],
+ "PTE_Summarize_Group_Discussion": [
+  {
+   "heading": "Worked example",
+   "kind": "speak_about",
+   "role": "worked",
+   "instruction": "You will hear three people having a discussion. When you hear the beep, summarize the whole discussion. You will have 10 seconds to prepare and 2 minutes to give your response.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": "Narration: Three teachers are discussing whether students should be allowed to use"
+  },
+  {
+   "heading": "Practice Task 1",
+   "kind": "speak_about",
+   "role": "practice",
+   "instruction": "You will hear three people having a discussion. When you hear the beep, summarize the whole discussion. You will have 10 seconds to prepare and 2 minutes to give your response.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": "Narration: One student is asking two friends for suggestions on how to"
+  },
+  {
+   "heading": "Practice Task 2",
+   "kind": "speak_about",
+   "role": "practice",
+   "instruction": "You will hear three people having a discussion. When you hear the beep, summarize the whole discussion. You will have 10 seconds to prepare and 2 minutes to give your response.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": "Narration: Three students are discussing where to hold a project meeting on"
+  }
+ ],
+ "PTE_Summarize_Written_Text": [
+  {
+   "heading": "Worked example",
+   "kind": "write_text",
+   "role": "worked",
+   "instruction": "Read the passage below and summarize it using one sentence. Write your response in the box at the bottom of the screen. You have 10 minutes to finish this task. Your response will be judged on the quality of your writing and on how well your response presents the key points in the passage.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "Practice Task 1",
+   "kind": "write_text",
+   "role": "practice",
+   "instruction": "Read the passage below and summarize it using one sentence. Write your response in the box at the bottom of the screen. You have 10 minutes to finish this task. Your response will be judged on the quality of your writing and on how well your response presents the key points in the passage.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "Practice Task 2",
+   "kind": "write_text",
+   "role": "practice",
+   "instruction": "Read the passage below and summarize it using one sentence. Write your response in the box at the bottom of the screen. You have 10 minutes to finish this task. Your response will be judged on the quality of your writing and on how well your response presents the key points in the passage.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": ""
+  }
+ ],
+ "PTE_Write_Essay_Lesson_1": [
+  {
+   "heading": "7. Worked Example: Planning an Essay",
+   "kind": "write_text",
+   "role": "worked",
+   "instruction": "You will have 20 minutes to plan, write and revise an essay about the topic below. Your response will be judged on how well you develop a position, organize your ideas, present supporting details, and control the elements of standard written English. You should write 200–300 words.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "8. Practice Task 1: Identify the Essay Type",
+   "kind": "short_answer",
+   "role": "practice",
+   "instruction": "The student reads each prompt and types, in one line per prompt, (a) the essay type and (b) every part the essay must cover.",
+   "key": "1: To what extent – a clear position (full or partial agreement) supported with reasons; a partial position must state where the limits lie. 2: Advantages and disadvantages – both must be covered; an overall judgement is optional but helpful. 3: Discuss both views + opinion – view A, view B, and the student’s own opinion (three parts). 4: Causes + solutions – both parts, ideally with each solution matched to a cause.",
+   "itemKeys": [
+    "To what extent – a clear position (full or partial agreement) supported with reasons; a partial position must state where the limits lie.",
+    "Advantages and disadvantages – both must be covered; an overall judgement is optional but helpful.",
+    "Discuss both views + opinion – view A, view B, and the student’s own opinion (three parts).",
+    "Causes + solutions – both parts, ideally with each solution matched to a cause."
+   ],
+   "scriptStart": ""
+  },
+  {
+   "heading": "9. Practice Task 2: Build a Five-Minute Plan",
+   "kind": "speak_about",
+   "role": "practice",
+   "instruction": "Using prompt 1 from Practice Task 1 (financial skills), ask the student to speak: a position sentence, two topic sentences, and one specific example for each. Give the student five minutes to plan.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": ""
+  }
+ ],
+ "PTE_Write_Essay_Lesson_2": [
+  {
+   "heading": "7. Worked Example: From Plan to Essay",
+   "kind": "write_text",
+   "role": "worked",
+   "instruction": "You will have 20 minutes to plan, write and revise an essay about the topic below. Your response will be judged on how well you develop a position, organize your ideas, present supporting details, and control the elements of standard written English. You should write 200–300 words.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "8. Practice Task 1: Upgrade the Sentences",
+   "kind": "write_text",
+   "role": "practice",
+   "instruction": "The prompt is: Some people think that high schools should teach financial skills such as budgeting and saving. To what extent do you agree or disagree? The student rephrases each weak sentence so that it would score well, giving one improved version of each sentence.",
+   "key": "1: Although most schools teach mathematics, few show students how to manage a budget or avoid debt, and some educators argue that this gap should be closed. – names the specific issue instead of a generic opener. 2: Teaching financial skills at school would protect young people from debt. – a single, arguable claim. 3: My cousin, for example, took out a loan for a new phone at eighteen without realising how much interest he would pay, and spent two years repaying it. – specific and clearly linked to the point about debt.",
+   "itemKeys": [
+    "Although most schools teach mathematics, few show students how to manage a budget or avoid debt, and some educators argue that this gap should be closed. – names the specific issue instead of a generic opener.",
+    "Teaching financial skills at school would protect young people from debt. – a single, arguable claim.",
+    "My cousin, for example, took out a loan for a new phone at eighteen without realising how much interest he would pay, and spent two years repaying it. – specific and clearly linked to the point about debt."
+   ],
+   "scriptStart": ""
+  },
+  {
+   "heading": "9. Practice Task 2: Write One Body Paragraph",
+   "kind": "write_text",
+   "role": "practice",
+   "instruction": "Using the topic sentence below, the student discusses how they would write a complete body paragraph of 70–90 words with an explanation, a specific example and a link sentence.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": ""
+  }
+ ],
+ "PTE_Write_Essay_Lesson_3": [
+  {
+   "heading": "7. Worked Example: Reviewing a Draft Paragraph",
+   "kind": "write_text",
+   "role": "worked",
+   "instruction": "You will have 20 minutes to plan, write and revise an essay about the topic below. Your response will be judged on how well you develop a position, organize your ideas, present supporting details, and control the elements of standard written English. You should write 200–300 words.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": ""
+  },
+  {
+   "heading": "8. Practice Task 1: Error Hunt",
+   "kind": "find_in_text",
+   "role": "practice",
+   "instruction": "This paragraph comes from a timed essay on whether the Olympics bring lasting benefits to host cities. It contains ten errors. The student uses the review passes and types each error with its correction.",
+   "key": "Verbs: argues → argue; bring → brings; build → built; has became → has become; it is create → creating (and remove so). Nouns and articles: benefit → benefits; a unused → an unused; this investments → these investments; business → businesses. Mechanics: london → London; remove the double connective Because of… so.",
+   "itemKeys": [
+    "argue",
+    "brings",
+    "benefits",
+    "London",
+    "Games",
+    "an",
+    "built",
+    "these",
+    "become",
+    "businesses creating"
+   ],
+   "scriptStart": ""
+  },
+  {
+   "heading": "9. Practice Task 2: Mini Timed Task",
+   "kind": "write_text",
+   "role": "practice",
+   "instruction": "Using the prompt below, the student has 3 minutes to plan and 7 minutes to write only the introduction and conclusion (about 100–120 words in total), then 1 minute to review.",
+   "key": "",
+   "itemKeys": [],
+   "scriptStart": ""
+  }
+ ]
+}

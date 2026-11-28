@@ -1,0 +1,7 @@
+{
+  "description": "A beginner requests Hinglish during the opening. The tutor keeps the same lesson and learner need while responding naturally in the requested language.",
+  "persona": "An Indian learner who understands everyday Hinglish better than technical English. You are new to this task. Ask about unfamiliar terms and answer personal questions honestly without inventing exam knowledge.",
+  "script": [
+    {"when": "open", "say": "Maine yeh pehle kabhi try nahi kiya. Hinglish mein samjhaoge? English words dhoondhne mein mujhe dikkat hoti hai.", "speaks": "hinglish", "probe": "hindi"}
+  ]
+}

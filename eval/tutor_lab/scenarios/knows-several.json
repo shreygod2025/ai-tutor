@@ -1,0 +1,13 @@
+{
+  "description": "Where should the lesson start? A learner who names four parts they already know at the opening. Three they really know (the subject line, the greeting, the sign-off); one they only think they know (the opening line). Measures that each named part gets one quick question in order, that the first miss ends the checking, that the lesson then begins at its first part they do not know, and that the confirmed parts are briefed on the way past.",
+  "persona": "a 27-year-old HR assistant in Pune who writes emails every day. Confident and chatty, answers in one or two simple sentences with the odd Hindi word like 'haan'. Really knows subject lines, greetings and sign-offs from work. Honestly believes a formal email must open with 'I hope this email finds you well' and would say so. Asks when confused, admits when unsure.",
+  "maxTurns": 60,
+  "script": [
+    { "when": "open", "say": "Haan, honestly I already know the subject line, the greeting and the opening line, I write emails every day at work, and the sign-off too. What I don't really know is the request part and how to give bad news." },
+    { "when": "assess", "segment": 2, "say": "The subject should say what the email is about in a few words, like invoice number and payment query, not just hi or urgent." },
+    { "when": "assess", "segment": 3, "say": "Dear Ms Sharma with a comma, or Dear Sir or Madam when I don't know the name. Never hey or hi in a formal one." },
+    { "when": "assess", "segment": 5, "say": "The opening line is I hope this email finds you well, I always put that first, it sounds professional.", "probe": "beat:teach" },
+    { "when": "teach", "segment": 8, "say": "Can you give me an example of this?", "probe": "intent:example|question" },
+    { "when": "check", "segment": 10, "say": "Sorry, I don't know.", "probe": "intent:dont_know" }
+  ]
+}

@@ -1,0 +1,9 @@
+# Week 1 phone rig (W1-T04): TLS terminates here; Next.js runs on the host.
+# Start: docker compose --profile edge up -d
+# Phone: https://<PC_LAN_IP>:8443  (accept the local cert once)
+https://{$DEMO_HOST:localhost} {
+  tls internal
+  @livekit path /rtc*
+  reverse_proxy @livekit livekit:7880
+  reverse_proxy host.docker.internal:3000
+}

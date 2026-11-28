@@ -1,0 +1,32 @@
+{
+  "description": "REDESIGN 3.5 and 6.5: the learner speaks over the tutor's teaching (a reply no private call reads); its evidence reading is slow and comes back only after their next turn. Its credit still applies, once, for the turn it read, the reply and the turns after it are heard as soon as they are without a reader, and every slo gate holds. The place turn says t1 in passing and asks nothing (leadOn false: as when the lesson cannot lead on to t2's case in the same turn), so the next turn is one that teaches.",
+  "plan": "workers/agent/tests/fixtures/plans/read-aloud.v3.json",
+  "leadOn": false,
+  "credits": {
+    "evidence": "shown"
+  },
+  "latency": {
+    "evidence_first_token": 60.0
+  },
+  "steps": [
+    {
+      "do": "say",
+      "text": "I have tried it twice. Fluency is my problem."
+    },
+    {
+      "do": "say",
+      "text": "Is it about keeping a steady pace?",
+      "when": "next",
+      "after": 1.0
+    },
+    {
+      "do": "say",
+      "text": "A steady pace, I think."
+    },
+    {
+      "do": "say",
+      "text": "Because restarts break the flow for the listener."
+    }
+  ],
+  "settle": 60
+}

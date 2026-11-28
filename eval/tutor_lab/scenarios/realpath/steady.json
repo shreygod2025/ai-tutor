@@ -1,0 +1,9 @@
+{
+  "description": "A learner who answers each question in one go: every turn is heard, nothing waits behind the saves long enough to break an SLO. The control for the other runs.",
+  "steps": [
+    { "do": "say", "text": "I have tried it twice. Fluency is my problem." },
+    { "do": "say", "text": "A steady pace, I think." },
+    { "do": "say", "text": "Because restarts break the flow for the listener." }
+  ],
+  "settle": 20
+}

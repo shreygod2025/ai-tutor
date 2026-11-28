@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 3,
+  "compilerVersion": "2026-11-04.1",
+  "pedagogyVersion": "tcy.tutor.pedagogy.v3",
+  "sourceDigest": "fixture-tasks-listening-mcma",
+  "title": "Listening: Multiple Choice, Multiple Answers",
+  "subtitle": "",
+  "goal": "Give a verdict on every option after one hearing and select the ones the speaker meant",
+  "gist": "An option earns a tick when the speaker means it, not when the speaker says a word from it; each option gets a verdict: same idea, dismissed, or unsure.",
+  "opening": "",
+  "openingQuestion": "When a recording mentions a word from an option, do you tick it at once or wait for the meaning?",
+  "openingVariants": [],
+  "closing": "",
+  "locale": "en",
+  "sections": [
+    {
+      "blockIds": [
+        "P1"
+      ],
+      "heading": "What the Task Is Really Testing: Hearing Meaning, Not Words",
+      "treatment": "in_depth",
+      "reason": "What the lesson teaches.",
+      "targetIds": [
+        "s1"
+      ]
+    },
+    {
+      "blockIds": [
+        "P2"
+      ],
+      "heading": "Practice Task 1",
+      "treatment": "through_practice",
+      "reason": "The document's practice tasks.",
+      "targetIds": [
+        "s2"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "s1",
+      "kind": "know",
+      "capability": "Give a verdict on each option rather than hunting for words",
+      "evidence": "An option earns a tick when the speaker means it, not when the speaker says a word from it; each option gets a verdict: same idea, dismissed, or unsure.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "What the Task Is Really Testing: Hearing Meaning, Not Words",
+      "sourceHeading": "What the Task Is Really Testing: Hearing Meaning, Not Words",
+      "bridge": "Mentioned is not meant.",
+      "sources": [
+        {
+          "blockId": "P1",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s1c1",
+          "points": [
+            {
+              "id": "s1c1p1",
+              "text": "Before the recording, read the options as ideas, not words; during it, mark each one as the same idea, dismissed or unsure; afterwards tick only the same-idea ones, because a wrong tick costs a point.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s1c1b1",
+                  "kind": "key_points",
+                  "title": "Three verdicts",
+                  "lines": [
+                    "Same idea: tick",
+                    "Dismissed: leave",
+                    "Unsure: leave"
+                  ]
+                }
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "Before the recording, read the options as ideas, not words; during it, mark each one as the same idea, dismissed or unsure; afterwards tick only the same-idea ones, because a wrong tick costs a point."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": {
+        "id": "s1k",
+        "intent": "They name the three verdicts given to each option.",
+        "kind": "explain",
+        "uses": "",
+        "criteria": [
+          {
+            "id": "s1k.1",
+            "says": "Names the three verdicts",
+            "cites": [
+              "P1"
+            ]
+          }
+        ]
+      },
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": []
+    },
+    {
+      "id": "s2",
+      "kind": "perform",
+      "capability": "Select the options the speaker meant after one hearing",
+      "evidence": "One recording, five options, a verdict on each, then the selection.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Practice Task 1",
+      "sourceHeading": "Practice Task 1",
+      "bridge": "Your turn.",
+      "sources": [
+        {
+          "blockId": "P2",
+          "role": "practice"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s2c1",
+          "points": [
+            {
+              "id": "s2c1p1",
+              "text": "The question and options go up first; the recording plays once; then a verdict per option and the selection.",
+              "cites": [
+                "P2"
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P2"
+            ],
+            "text": "The question and options go up first; the recording plays once; then a verdict per option and the selection."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": null,
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": [
+        {
+          "id": "s2k1",
+          "kind": "select_many",
+          "role": "practice",
+          "heading": "8. Practice Task 1",
+          "instruction": "Listen to the recording and answer the question by selecting all the correct responses. You will need to select more than one response.",
+          "procedure": "Tutor: Show the question and options first and ask the student which families of option they will listen for. Then play audio 2; the student listens to the audio once and makes notes. Ask for a verdict (same idea, dismissed or contradicted idea, or unsure) against each option and the final selections. Then share the transcript with the student for them to confirm.",
+          "stimulus": {
+            "kind": "recording",
+            "media": [
+              "mcma-audio-2"
+            ],
+            "hiddenText": "Good morning. I want to talk about why our campus bike scheme has not grown as we hoped. It is not the price: the first hour is free and most trips are shorter than that. The real reasons are the docking stations, which are all on the south side so northern halls have a ten-minute walk to reach one, and the lack of covered parking, which means bikes are left out in the rain and riders stop using them in winter. We looked at helmets and found that almost nobody cited them. So the plan for next year is simple: six new stations in the north, and a roof over every rack."
+          },
+          "items": [
+            {
+              "id": "s2k1i1",
+              "prompt": "According to the speaker, why has the bike scheme not grown?",
+              "options": [
+                "A. The first hour costs too much.",
+                "B. The docking stations are all on one side of the campus.",
+                "C. Riders are worried about helmets.",
+                "D. The bikes have no cover from the rain.",
+                "E. Most trips are longer than an hour."
+              ],
+              "key": "B and D"
+            }
+          ],
+          "timing": {
+            "respondSeconds": 90
+          },
+          "responseMode": "selection",
+          "reveal": "after_attempt",
+          "key": "B and D",
+          "focus": [
+            "A verdict on every option, not only the ones you tick",
+            "A wrong tick costs a point: leave unsure options alone"
+          ],
+          "scoring": "Plus one for each correct option, minus one for each wrong one, floor zero.",
+          "feedbackHint": "Feedback move: if the student ticked A, ask what the speaker said about the price.",
+          "paragraphIds": [
+            "P2"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": [
+    {
+      "id": "mcma-audio-2",
+      "kind": "audio",
+      "assetId": "fixture-mcma-2",
+      "title": "Play Audio 2",
+      "about": "A short talk about why a campus bike scheme has not grown: not the price, but docking stations all on the south side and no covered parking; helmets were not a reason; next year brings six new stations in the north and a roof over every rack."
+    }
+  ]
+}

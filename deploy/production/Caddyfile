@@ -1,0 +1,17 @@
+# The one public address. TLS terminates here: a certificate is obtained for TUTOR_DOMAIN
+# automatically, which needs the name to resolve to this host and ports 80 and 443 open.
+# TUTOR_TLS="tls internal" serves a self-signed certificate for a rehearsal with no public DNS.
+{$TUTOR_DOMAIN} {
+	{$TUTOR_TLS}
+	encode gzip
+
+	# LiveKit signalling: the browser dials wss://<this host>/rtc.
+	@livekit path /rtc*
+	reverse_proxy @livekit livekit:7880
+
+	# The worker's internal routes are for the Compose network only.
+	@internal path /api/internal/* /api/session/*/end
+	respond @internal 404
+
+	reverse_proxy web:3000
+}

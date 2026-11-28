@@ -1,0 +1,23 @@
+{
+  "description": "TCY, 23 Oct 2026 (C3, C5, C9): the learner names a difficulty at the opening, answers a check while asking a question in the same breath, and later asks what a word on the board means. Read the transcript for: the named difficulty met with a concrete question about it, never a scoring test, and the part it is about opening by saying so ([[need:]]); the side question answered first, never put off for later; the board holding the answers' notes, never the learner's question or a note written twice.",
+  "persona": "an average PTE learner. Usually gets the main idea in simple words, and asks when a word is new.",
+  "maxTurns": 40,
+  "script": [
+    {
+      "when": "open",
+      "say": "Content is the hardest part for me. I never know what to say about the picture."
+    },
+    {
+      "when": "check",
+      "segment": 1,
+      "say": "I think steady reading is better because restarts break the flow. And what is chunking exactly?",
+      "probe": "intent:answer"
+    },
+    {
+      "when": "teach",
+      "segment": 2,
+      "say": "Sorry, what does that word on the board mean?",
+      "probe": "intent:question"
+    }
+  ]
+}

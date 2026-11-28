@@ -1,0 +1,38 @@
+[
+  {
+    "id": "newtons-second-law",
+    "title": "Newton's Second Law of Motion",
+    "subject": "Physics",
+    "level": "Class 11 · JEE and NEET",
+    "minutes": 30,
+    "summary": "Use F = m a to find force, mass or acceleration, see why a heavier object is harder to speed up, and handle friction with a worked example and exam-style questions.",
+    "file": "newtons-second-law.pdf"
+  },
+  {
+    "id": "photosynthesis",
+    "title": "Photosynthesis",
+    "subject": "Biology",
+    "level": "Class 10 and 11 · CBSE and NEET",
+    "minutes": 30,
+    "summary": "How a leaf turns light, water and carbon dioxide into food, with a labelled cross-section of a leaf, the starch test and a chart of how light intensity limits the rate.",
+    "file": "photosynthesis.pdf"
+  },
+  {
+    "id": "precision-and-recall",
+    "title": "Precision and Recall",
+    "subject": "Data Science",
+    "level": "Working professionals · Data science",
+    "minutes": 30,
+    "summary": "Why accuracy misleads and the two better questions to ask of any yes-or-no model, with the confusion matrix, the threshold trade-off and spam, fraud and screening examples.",
+    "file": "precision-and-recall.pdf"
+  },
+  {
+    "id": "compound-interest",
+    "title": "Compound Interest",
+    "subject": "Maths and Finance",
+    "level": "Class 8 to young professionals",
+    "minutes": 30,
+    "summary": "Interest on interest in rupees: A = P (1 + r/100)^n, a year-by-year table and chart against simple interest, fixed deposits, half-yearly compounding and the rule of 72.",
+    "file": "compound-interest.pdf"
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "irVersion": "tutor.document-ir.v1",
+  "pages": 3,
+  "types": {
+    "callout": 2,
+    "heading": 20,
+    "label": 1,
+    "list": 7,
+    "paragraph": 18,
+    "table": 4
+  },
+  "roles": {
+    "answer": 2,
+    "example": 9,
+    "furniture": 1,
+    "instruction": 3,
+    "question": 2,
+    "script": 3,
+    "teach": 32
+  },
+  "headings": [
+    "1 282a7db1",
+    "2 062ada1d",
+    "2 170691c3",
+    "2 5b5532a7",
+    "3 542674e2",
+    "3 d029f87e",
+    "2 49b10c88",
+    "2 a8626127",
+    "3 a9469d7e",
+    "3 2192a267",
+    "3 11741dcf",
+    "2 46173a0e",
+    "3 f072dcff",
+    "2 560b54b9",
+    "3 1559a233",
+    "3 acec99ed",
+    "3 743637f9",
+    "3 91c544b1",
+    "2 1bd4890b",
+    "3 84625d86"
+  ],
+  "lists": [3, 3, 4, 1, 5, 3, 1],
+  "tables": ["1x2/0", "3x3/0", "6x2/1", "4x3/1"],
+  "emphasis": {
+    "bold": 40,
+    "italic": 65,
+    "strike": 0,
+    "colour": 1
+  },
+  "pictures": 0,
+  "figures": [],
+  "unlinked": ["2 Play Audio 1"],
+  "problems": 1
+}

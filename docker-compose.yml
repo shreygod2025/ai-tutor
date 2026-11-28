@@ -1,0 +1,470 @@
+# =============================================================================
+# W2-T05 — observability containers, and the count that changed
+# =============================================================================
+# BP6 section 1 lists `otel-collector`, `langfuse` and `langfuse-db`, and
+# docs/contributing/tasks/week-2/tasks.md W2-T05 reads "docker compose up -d brings all eight
+# services healthy". Neither number survives contact with the current software,
+# and the discrepancy is recorded here rather than quietly absorbed:
+#
+#   * BP6 pins `langfuse/langfuse:2.x`. Langfuse v2 is Postgres-only and its
+#     security updates ended at the end of Q1 2025. Copying BP6 verbatim would
+#     satisfy the letter of the task and ship an unpatched trace store holding
+#     session metadata.
+#   * Every supported Langfuse line since v3 is a multi-service deployment:
+#     a web container, a worker container, ClickHouse, Postgres, Redis and an
+#     S3-compatible blob store are all REQUIRED, not optional.
+#   * BP6's `nextjs` service has never existed in this repo (the web app runs
+#     via `npm run web`), and `agent` sits behind `profiles: [agent]`, so a bare
+#     `docker compose up -d` started FOUR services before this change, not five.
+#
+# The observability cluster is REAL but NOT YET WIRED: no code in apps/web,
+# workers/ or packages/ emits a span or a trace to it. Booting eleven containers
+# to receive nothing is a cost with no reader, so as of the 2026-09-15 cleanup the
+# whole cluster sits behind `--profile observability` and the DEFAULT SET IS FOUR:
+#
+#   livekit . redis . postgres . minio
+#
+#   docker compose up -d                            -> the four above
+#   docker compose --profile observability up -d    -> + otel-collector, langfuse-*
+#   (also: --profile agent, --profile test, --profile edge)
+#
+# Turning the profile on is one flag. Delete it once instrumentation actually
+# emits; until then the flag is the honest signal that nothing is being traced.
+#
+# ROUTED TO THE PROJECT LEAD, not decided here: docs/contributing/tasks/allocation.md I2 and
+# docs/contributing/tasks/week-2/tasks.md W2-T05 both still say three containers / eight
+# services, and BP6 section 1's inventory table still pins the EOL image. Those
+# are plan documents in another lane. The switch between the two worlds is the
+# image tag plus the ClickHouse/Redis/S3 env block below — one value, one block.
+#
+# Two reuse decisions that look like waste and are not:
+#   * `langfuse-redis` is separate from `redis`. Langfuse's Redis is a BullMQ
+#     ingestion queue that must never evict; W2-T03's `jti` replay guard on the
+#     shared `redis` is a TTL cache. One `maxmemory` set later for the cache
+#     starts silently dropping trace jobs, and BP6 section 1 has already
+#     assigned the shared instance to the LiveKit Agents job queue.
+#   * `langfuse-minio` is separate from `minio`. The repo's MinIO holds student
+#     uploads under LIMITS.upload.storagePathTemplate, which must never be
+#     served as a public URL, and it exposes ROOT credentials only. A separate
+#     bucket is not isolation when the credential is root.
+#
+# Cost of the modern stack, stated up front: ClickHouse plus two Node services
+# is well past BP6 section 8.1's "~2 GB for OTel + Langfuse combined", which was
+# budgeted against the single-container v2. Expect ~4-5 GB on the 8 vCPU / 32 GB
+# VM, and note it before Week 4 rather than discovering it there.
+#
+# SECRETS: every value below is either a `${VAR:-dev-default}` or a visibly fake
+# local placeholder, following the existing `postgres` / `minio` services. NONE
+# of them is a real secret and none may reach a Client VM unchanged. `.env*` is
+# denied to agents, so the list of variables a human must set lives in
+# docs/contributing/tasks/week-2/BP2A-CHECKLIST.md and in the W2 handoff.
+# =============================================================================
+
+# Shared by langfuse-web and langfuse-worker. An anchor rather than two copies:
+# the two containers MUST agree on DATABASE_URL, SALT, ENCRYPTION_KEY and the
+# blob-store settings, and a drifted copy shows up as rows written by one that
+# the other cannot decrypt.
+x-langfuse-env: &langfuse-env
+  DATABASE_URL: postgres://langfuse:langfuse@langfuse-db:5432/langfuse
+  DIRECT_URL: postgres://langfuse:langfuse@langfuse-db:5432/langfuse
+  CLICKHOUSE_URL: http://langfuse-clickhouse:8123
+  # The migration runner speaks ClickHouse's native protocol, not HTTP. Two
+  # different URLs for one server is upstream's design, not a typo.
+  CLICKHOUSE_MIGRATION_URL: clickhouse://langfuse-clickhouse:9000
+  CLICKHOUSE_USER: clickhouse
+  CLICKHOUSE_PASSWORD: ${LANGFUSE_CLICKHOUSE_PASSWORD:-langfuse-dev-clickhouse}
+  CLICKHOUSE_CLUSTER_ENABLED: "false"
+  REDIS_CONNECTION_STRING: redis://langfuse-redis:6379
+  # SALT hashes the API keys and ENCRYPTION_KEY encrypts secrets at rest. Both
+  # are one-way doors after first boot: rotating SALT invalidates every pk-lf /
+  # sk-lf pair already issued (including the one the collector's Basic auth
+  # header carries), and rotating ENCRYPTION_KEY makes existing rows
+  # undecryptable. Regenerate before first boot, never after:
+  #   SALT              -> openssl rand -base64 32
+  #   ENCRYPTION_KEY    -> openssl rand -hex 32      (64 HEX CHARS, not base64)
+  SALT: ${LANGFUSE_SALT:-langfuse-dev-salt-not-a-secret}
+  ENCRYPTION_KEY: ${LANGFUSE_ENCRYPTION_KEY:-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+  # Off by default: this is a Client-owned deployment and it does not phone home.
+  TELEMETRY_ENABLED: ${LANGFUSE_TELEMETRY_ENABLED:-false}
+  # Blob storage. The event-upload bucket is mandatory; media and batch export
+  # share it under distinct prefixes (each must end with "/").
+  # FORCE_PATH_STYLE is required for MinIO.
+  LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
+  LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://langfuse-minio:9000
+  LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: ${LANGFUSE_MINIO_ROOT_USER:-langfuse}
+  LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: ${LANGFUSE_MINIO_ROOT_PASSWORD:-langfuse-dev-minio}
+  LANGFUSE_S3_EVENT_UPLOAD_PREFIX: "events/"
+  LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
+  LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
+  LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://langfuse-minio:9000
+  LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: "true"
+  LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: ${LANGFUSE_MINIO_ROOT_USER:-langfuse}
+  LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: ${LANGFUSE_MINIO_ROOT_PASSWORD:-langfuse-dev-minio}
+  LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: "media/"
+
+services:
+  livekit:
+    image: livekit/livekit-server:v1.12.0
+    command: --dev --bind 0.0.0.0
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"
+    healthcheck:
+      # BP6 section 5.1. The image ships busybox wget and no curl.
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:7880"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  agent:
+    profiles: ["agent"]
+    build:
+      context: .
+      dockerfile: workers/agent/Dockerfile
+    command: ["python", "-m", "tutor_agent", "start"]
+    init: true
+    depends_on:
+      livekit:
+        condition: service_started
+    environment:
+      # Containers cannot use the host-facing ws://127.0.0.1 URL. Credentials
+      # and provider settings come from the operator's environment/.env.
+      LIVEKIT_URL: ws://livekit:7880
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-}
+      # The stack is packages/contracts/limits.json session.providers; one key each.
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      RUMIK_API_KEY: ${RUMIK_API_KEY:-}
+      SARVAM_STT_LANGUAGE: ${SARVAM_STT_LANGUAGE:-auto}
+      SARVAM_STT_MODE: ${SARVAM_STT_MODE:-codemix}
+      SARVAM_STT_STREAM_TYPE: ${SARVAM_STT_STREAM_TYPE:-fast}
+      DATABASE_URL: postgres://tutor:tutor@postgres:5432/tutor
+      WORKER_SHARED_SECRET: ${WORKER_SHARED_SECRET:-}
+      TUTOR_WEB_INTERNAL_URL: ${TUTOR_WEB_INTERNAL_URL:-http://host.docker.internal:3000}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      # The image is package-focused; mount the canonical shared authorities at
+      # the paths the worker's repository-root discovery expects.
+      - ./AGENTS.md:/app/AGENTS.md:ro
+      - ./packages/contracts/limits.json:/app/packages/contracts/limits.json:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      # LiveKit Agents' own production health endpoint checks its inference
+      # process and SFU connection. Reaching the SFU alone is not worker health.
+      # Docker's default retry window permits inference startup before unhealthy.
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/').close()",
+        ]
+    restart: on-failure
+
+  # Isolated API-only SFU for service integration. Do not register a voice agent here.
+  livekit-test:
+    profiles: ["test"]
+    image: livekit/livekit-server:v1.12.0
+    command: ["--dev", "--bind", "0.0.0.0"]
+    ports:
+      - "17880:7880"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tutor
+      POSTGRES_PASSWORD: tutor
+      POSTGRES_DB: tutor
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - tutor_pg:/var/lib/postgresql/data
+    healthcheck:
+      # BP6 section 5.1, with the repo's own role and database rather than the
+      # blueprint's placeholder. `-d` matters: pg_isready with only `-U` can
+      # report ready against a database that does not exist yet.
+      test: ["CMD-SHELL", "pg_isready -U tutor -d tutor"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: tutor
+      MINIO_ROOT_PASSWORD: tutor-minio-dev
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - tutor_minio:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  # Creates the bucket once, as deploy/production does; the web app never creates one.
+  # Without it a PDF with a picture is refused on a fresh stack (NoSuchBucket).
+  storage-init:
+    image: minio/minio:latest
+    entrypoint: sh
+    command:
+      - -c
+      - mc alias set store http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" && mc mb --ignore-existing "store/$$STORAGE_BUCKET"
+    environment:
+      MINIO_ROOT_USER: tutor
+      MINIO_ROOT_PASSWORD: tutor-minio-dev
+      STORAGE_BUCKET: ${STORAGE_BUCKET:-tutor-uploads}
+    depends_on:
+      minio:
+        condition: service_healthy
+    restart: "no"
+
+  # ---------------------------------------------------------------------------
+  # Observability (W2-T05). See the header block for why the service count moved
+  # from BP6's three to the eight below. Nothing sends to any of this yet:
+  # W3-T01..T04 owns the instrumentation, and this task stands up the containers
+  # so that gate has something to run against.
+  # ---------------------------------------------------------------------------
+
+  otel-collector:
+    profiles: ["observability"]
+    # Built rather than pulled, and the reason is in deploy/otel-collector.Dockerfile:
+    # the upstream image is FROM scratch and cannot answer any Docker healthcheck.
+    build:
+      context: deploy
+      dockerfile: otel-collector.Dockerfile
+      args:
+        OTELCOL_VERSION: "0.160.0"
+    environment:
+      # otlphttp appends /v1/traces itself. Do NOT put the signal path here.
+      LANGFUSE_OTLP_ENDPOINT: ${LANGFUSE_OTLP_ENDPOINT:-http://langfuse-web:3000/api/public/otel}
+      # HTTP Basic: base64 of "<public key>:<secret key>". Regenerate whenever
+      # LANGFUSE_INIT_PROJECT_PUBLIC_KEY / _SECRET_KEY change, or the exporter
+      # silently 401s into its own log:
+      #   printf '%s:%s' "$PK" "$SK" | base64
+      # The default below decodes to the dev pair set on langfuse-web.
+      LANGFUSE_OTLP_AUTH: ${LANGFUSE_OTLP_AUTH:-Basic cGstbGYtc2hpZnRvcmEtZGV2OnNrLWxmLXNoaWZ0b3JhLWRldg==}
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+      - "13133:13133"
+    volumes:
+      - ./deploy/otel-collector-config.yaml:/etc/otelcol/config.yaml:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:13133/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    depends_on:
+      langfuse-web:
+        condition: service_started
+    restart: unless-stopped
+
+  langfuse-web:
+    profiles: ["observability"]
+    image: langfuse/langfuse:4
+    environment:
+      <<: *langfuse-env
+      # 3000 belongs to `npm run web`. Langfuse takes 3001 on the host.
+      NEXTAUTH_URL: ${LANGFUSE_NEXTAUTH_URL:-http://localhost:3001}
+      NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET:-langfuse-dev-nextauth-not-a-secret}
+      # Headless bootstrap, so `docker compose up -d` is turnkey and the
+      # collector's Basic auth header can carry a FIXED, known key pair instead
+      # of one a human has to click out of the UI on every fresh volume.
+      LANGFUSE_INIT_ORG_ID: ${LANGFUSE_INIT_ORG_ID:-shiftora}
+      LANGFUSE_INIT_ORG_NAME: ${LANGFUSE_INIT_ORG_NAME:-Shiftora}
+      LANGFUSE_INIT_PROJECT_ID: ${LANGFUSE_INIT_PROJECT_ID:-ai-language-tutor}
+      LANGFUSE_INIT_PROJECT_NAME: ${LANGFUSE_INIT_PROJECT_NAME:-AI Language Tutor}
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_INIT_PROJECT_PUBLIC_KEY:-pk-lf-shiftora-dev}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_INIT_PROJECT_SECRET_KEY:-sk-lf-shiftora-dev}
+      LANGFUSE_INIT_USER_EMAIL: ${LANGFUSE_INIT_USER_EMAIL:-tutor@localhost}
+      LANGFUSE_INIT_USER_NAME: ${LANGFUSE_INIT_USER_NAME:-Tutor Dev}
+      LANGFUSE_INIT_USER_PASSWORD: ${LANGFUSE_INIT_USER_PASSWORD:-langfuse-dev-password}
+    ports:
+      - "3001:3000"
+    depends_on:
+      langfuse-db:
+        condition: service_healthy
+      langfuse-clickhouse:
+        condition: service_healthy
+      langfuse-redis:
+        condition: service_healthy
+      langfuse-minio:
+        condition: service_healthy
+    healthcheck:
+      # Neither official Langfuse image ships a healthcheck, so this is ours.
+      # Both are Node images, so `node -e fetch(...)` needs no curl or wget.
+      # /api/public/ready is the accepting-traffic probe; /api/public/health
+      # with ?failIfDatabaseUnavailable=true is the deeper one.
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:3000/api/public/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      # Generous on purpose: this container runs BOTH the Postgres and the
+      # ClickHouse migrations on a fresh volume. A short start_period makes the
+      # very first `docker compose up -d` look like a failure.
+      start_period: 180s
+    restart: unless-stopped
+
+  langfuse-worker:
+    profiles: ["observability"]
+    image: langfuse/langfuse-worker:4
+    environment:
+      <<: *langfuse-env
+    depends_on:
+      langfuse-db:
+        condition: service_healthy
+      langfuse-clickhouse:
+        condition: service_healthy
+      langfuse-redis:
+        condition: service_healthy
+      langfuse-minio:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:3030/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+    restart: unless-stopped
+
+  langfuse-db:
+    profiles: ["observability"]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_PASSWORD: langfuse
+      POSTGRES_DB: langfuse
+    volumes:
+      - langfuse_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U langfuse -d langfuse"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  langfuse-clickhouse:
+    profiles: ["observability"]
+    image: clickhouse/clickhouse-server:25.12
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: clickhouse
+      CLICKHOUSE_PASSWORD: ${LANGFUSE_CLICKHOUSE_PASSWORD:-langfuse-dev-clickhouse}
+    volumes:
+      - langfuse_clickhouse_data:/var/lib/clickhouse
+      - langfuse_clickhouse_logs:/var/log/clickhouse-server
+    # ClickHouse opens a very large number of files; the container default is
+    # far below what it wants and it logs a warning on every start without this.
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test:
+        ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8123/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  langfuse-redis:
+    profiles: ["observability"]
+    image: redis:7-alpine
+    # noeviction is pinned on the command line, not left to the image default,
+    # precisely so it cannot drift: this Redis is a BullMQ ingestion queue and an
+    # eviction here is a lost trace, not a cache miss.
+    command: redis-server --maxmemory-policy noeviction
+    volumes:
+      - langfuse_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+  langfuse-minio:
+    profiles: ["observability"]
+    image: minio/minio:latest
+    # The event-upload bucket must EXIST before langfuse-worker starts. Creating
+    # the directory before `minio server` is upstream's own trick and avoids a
+    # one-shot init container.
+    entrypoint: sh
+    command: -c 'mkdir -p /data/langfuse && minio server /data --address ":9000" --console-address ":9001"'
+    environment:
+      MINIO_ROOT_USER: ${LANGFUSE_MINIO_ROOT_USER:-langfuse}
+      MINIO_ROOT_PASSWORD: ${LANGFUSE_MINIO_ROOT_PASSWORD:-langfuse-dev-minio}
+    volumes:
+      - langfuse_minio:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: ["edge"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      DEMO_HOST: ${DEMO_HOST:-localhost}
+    ports:
+      - "8443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+    restart: unless-stopped
+
+volumes:
+  tutor_pg:
+  tutor_minio:
+  langfuse_pg:
+  langfuse_clickhouse_data:
+  langfuse_clickhouse_logs:
+  langfuse_redis:
+  langfuse_minio:

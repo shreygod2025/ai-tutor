@@ -1,0 +1,26 @@
+{
+  "categoryId": "100140",
+  "categoryName": "pte",
+  "topicId": "688557",
+  "topicName": "Read Aloud",
+  "version": "4ea40dc28c89bf3b7083e302022bbf6435cc4556804c1d99ece03bcc6abc78bf",
+  "status": "ready",
+  "state": "approved",
+  "report": {
+    "blocks": 52,
+    "headings": 12,
+    "tables": 3,
+    "lists": 4,
+    "pictures": 0,
+    "recordings": { "linked": 2, "unlinked": [{ "page": 3, "label": "Play Audio 3" }] },
+    "tasks": [],
+    "problems": [
+      {
+        "page": 3,
+        "quote": "Play Audio 3",
+        "problem": "this reads as a play button but has no link behind it, so there is no recording to play",
+        "severity": "warning"
+      }
+    ]
+  }
+}

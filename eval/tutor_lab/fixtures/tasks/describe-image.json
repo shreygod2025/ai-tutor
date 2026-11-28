@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 3,
+  "compilerVersion": "2026-11-04.1",
+  "pedagogyVersion": "tcy.tutor.pedagogy.v3",
+  "sourceDigest": "fixture-tasks-describe-image",
+  "title": "Describe Image",
+  "subtitle": "",
+  "goal": "Describe an image in forty seconds with its main features and the relationships between them",
+  "gist": "Identify what the image shows, select the two or three points that matter, organise them in the order you will say them.",
+  "opening": "",
+  "openingQuestion": "Have you tried a describe image task before, and what did you find hardest about it?",
+  "openingVariants": [],
+  "closing": "",
+  "locale": "en",
+  "sections": [
+    {
+      "blockIds": [
+        "P1"
+      ],
+      "heading": "Step-by-step method",
+      "treatment": "in_depth",
+      "reason": "What the lesson teaches.",
+      "targetIds": [
+        "s1"
+      ]
+    },
+    {
+      "blockIds": [
+        "P2",
+        "P3"
+      ],
+      "heading": "Practice tasks",
+      "treatment": "through_practice",
+      "reason": "The document's practice tasks.",
+      "targetIds": [
+        "s2"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "s1",
+      "kind": "know",
+      "capability": "Plan a description in three moves before speaking",
+      "evidence": "Identify what the image shows, select the two or three points that matter, organise them in the order you will say them.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Step-by-step method",
+      "sourceHeading": "Step-by-step method",
+      "bridge": "Three moves before you speak.",
+      "sources": [
+        {
+          "blockId": "P1",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s1c1",
+          "points": [
+            {
+              "id": "s1c1p1",
+              "text": "First identify what the image shows, then select the two or three points that matter most, then organise them in the order you will say them.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s1c1b1",
+                  "kind": "key_points",
+                  "title": "Three moves",
+                  "lines": [
+                    "Identify what it shows",
+                    "Select two or three points",
+                    "Organise the order"
+                  ]
+                }
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "First identify what the image shows, then select the two or three points that matter most, then organise them in the order you will say them."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": {
+        "id": "s1k",
+        "intent": "They name the three moves made before speaking, in order.",
+        "kind": "explain",
+        "uses": "",
+        "criteria": [
+          {
+            "id": "s1k.1",
+            "says": "Names the three moves",
+            "cites": [
+              "P1"
+            ]
+          }
+        ]
+      },
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": []
+    },
+    {
+      "id": "s2",
+      "kind": "perform",
+      "capability": "Describe a process diagram and a pair of maps within the clock",
+      "evidence": "Two images to describe, each in forty seconds after twenty-five seconds to look.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Practice tasks",
+      "sourceHeading": "Practice tasks",
+      "bridge": "Your turn.",
+      "sources": [
+        {
+          "blockId": "P2",
+          "role": "practice"
+        },
+        {
+          "blockId": "P3",
+          "role": "practice"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s2c1",
+          "points": [
+            {
+              "id": "s2c1p1",
+              "text": "Two images follow. For each one you get twenty-five seconds to look and forty seconds to speak.",
+              "cites": [
+                "P2"
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P2"
+            ],
+            "text": "Two images follow. For each one you get twenty-five seconds to look and forty seconds to speak."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": null,
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": [
+        {
+          "id": "s2k1",
+          "kind": "speak_about",
+          "role": "practice",
+          "heading": "Practice Task 1",
+          "instruction": "Look at the image below. In 25 seconds, please speak into the microphone and describe in detail what the image is showing. You will have 40 seconds to give your response.",
+          "stimulus": {
+            "kind": "image",
+            "media": [
+              "glass-bottle"
+            ]
+          },
+          "timing": {
+            "prepareSeconds": 25,
+            "respondSeconds": 40
+          },
+          "responseMode": "spoken_monologue",
+          "reveal": "never",
+          "focus": [
+            "Identify the raw materials and the final product",
+            "Group the middle stages instead of listing every one",
+            "Close with what the process produces"
+          ],
+          "checklist": [
+            "Did I describe the main features and relationships?",
+            "Did I use the full forty seconds without stopping early?",
+            "Did I finish with a clear closing sentence?"
+          ],
+          "paragraphIds": [
+            "P2"
+          ]
+        },
+        {
+          "id": "s2k2",
+          "kind": "speak_about",
+          "role": "practice",
+          "heading": "Practice Task 2",
+          "instruction": "Look at the image below. In 25 seconds, please speak into the microphone and describe in detail what the image is showing. You will have 40 seconds to give your response.",
+          "stimulus": {
+            "kind": "image",
+            "media": [
+              "stokeford"
+            ]
+          },
+          "timing": {
+            "prepareSeconds": 25,
+            "respondSeconds": 40
+          },
+          "responseMode": "spoken_monologue",
+          "reveal": "never",
+          "focus": [
+            "Name the two years and the biggest change between them",
+            "Compare what stayed and what was replaced",
+            "Close with the overall direction of the change"
+          ],
+          "checklist": [
+            "Did I describe the main features and relationships?",
+            "Did I use the full forty seconds without stopping early?",
+            "Did I finish with a clear closing sentence?"
+          ],
+          "paragraphIds": [
+            "P3"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": [
+    {
+      "id": "glass-bottle",
+      "kind": "image",
+      "assetId": "fixture-glass-bottle",
+      "title": "The Glass Bottle Manufacturing Process",
+      "about": "A process diagram in seven boxes joined by arrows. Sand, soda ash and limestone go into a furnace; the molten glass is cut into gobs; a mould shapes a parison; a second mould blows the bottle to its final shape; the bottle cools slowly in an annealing lehr; it is inspected; the finished bottles are packed in crates."
+    },
+    {
+      "id": "stokeford",
+      "kind": "image",
+      "assetId": "fixture-stokeford",
+      "title": "Stokeford 1930 and Stokeford 2010",
+      "about": "Two maps of the same village. In the earlier map a river runs through farmland with a few houses along one road, a bridge and a small shop. In the later map the farmland on the east bank is housing, the shop is a supermarket, a second bridge and a bypass road cross the river, and a care home stands where the orchard was."
+    }
+  ]
+}

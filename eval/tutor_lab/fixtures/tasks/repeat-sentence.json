@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 3,
+  "compilerVersion": "2026-11-04.1",
+  "pedagogyVersion": "tcy.tutor.pedagogy.v3",
+  "sourceDigest": "fixture-tasks-repeat-sentence",
+  "title": "Repeat Sentence",
+  "subtitle": "",
+  "goal": "Hear a sentence once and repeat it exactly within fifteen seconds",
+  "gist": "Hold the meaning, not the sounds: catch the subject, the verb and the ending, and let the rhythm carry the rest.",
+  "opening": "",
+  "openingQuestion": "When you repeat a sentence you heard once, which part do you usually lose: the start, the middle or the end?",
+  "openingVariants": [],
+  "closing": "",
+  "locale": "en",
+  "sections": [
+    {
+      "blockIds": [
+        "P1"
+      ],
+      "heading": "Your listening and response routine",
+      "treatment": "in_depth",
+      "reason": "What the lesson teaches.",
+      "targetIds": [
+        "s1"
+      ]
+    },
+    {
+      "blockIds": [
+        "P2"
+      ],
+      "heading": "Practice task 1",
+      "treatment": "through_practice",
+      "reason": "The document's practice tasks.",
+      "targetIds": [
+        "s2"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "s1",
+      "kind": "know",
+      "capability": "Catch the three anchors of a sentence on one hearing",
+      "evidence": "Hold the meaning, not the sounds: catch the subject, the verb and the ending, and let the rhythm carry the rest.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Your listening and response routine",
+      "sourceHeading": "Your listening and response routine",
+      "bridge": "Meaning first, then words.",
+      "sources": [
+        {
+          "blockId": "P1",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s1c1",
+          "points": [
+            {
+              "id": "s1c1p1",
+              "text": "On the one hearing, catch the subject, the main verb and how the sentence ends; those three anchors hold the sentence, and the rhythm brings back the words between them.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s1c1b1",
+                  "kind": "key_points",
+                  "title": "Three anchors",
+                  "lines": [
+                    "The subject",
+                    "The main verb",
+                    "How it ends"
+                  ]
+                }
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "On the one hearing, catch the subject, the main verb and how the sentence ends; those three anchors hold the sentence, and the rhythm brings back the words between them."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": {
+        "id": "s1k",
+        "intent": "They name the three anchors caught on one hearing.",
+        "kind": "explain",
+        "uses": "",
+        "criteria": [
+          {
+            "id": "s1k.1",
+            "says": "Names the three anchors",
+            "cites": [
+              "P1"
+            ]
+          }
+        ]
+      },
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": []
+    },
+    {
+      "id": "s2",
+      "kind": "perform",
+      "capability": "Repeat three sentences exactly after one hearing",
+      "evidence": "Three sentences, each heard once and repeated exactly.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Practice task 1",
+      "sourceHeading": "Practice task 1",
+      "bridge": "Your turn.",
+      "sources": [
+        {
+          "blockId": "P2",
+          "role": "practice"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s2c1",
+          "points": [
+            {
+              "id": "s2c1p1",
+              "text": "Three recordings follow. Each plays once, and you repeat it exactly.",
+              "cites": [
+                "P2"
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P2"
+            ],
+            "text": "Three recordings follow. Each plays once, and you repeat it exactly."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": null,
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": [
+        {
+          "id": "s2k1",
+          "kind": "reproduce",
+          "role": "practice",
+          "heading": "Practice task 1",
+          "instruction": "Task: Listen once and repeat exactly what you hear. You have up to 15 seconds to respond.",
+          "procedure": "Presentation: At each Play Audio cue, the tutor plays the corresponding sentence once while the learner cannot see the script. Reveal the text only after the response. Apply the same procedure to Practice task 2.",
+          "stimulus": {
+            "kind": "recording",
+            "media": [
+              "rs-audio-2",
+              "rs-audio-3",
+              "rs-audio-4"
+            ]
+          },
+          "items": [
+            {
+              "id": "s2k1i1",
+              "key": "The laboratory will be closed for maintenance until the end of the week.",
+              "media": [
+                "rs-audio-2"
+              ]
+            },
+            {
+              "id": "s2k1i2",
+              "key": "Students who miss the deadline must contact the department office in person.",
+              "media": [
+                "rs-audio-3"
+              ]
+            },
+            {
+              "id": "s2k1i3",
+              "key": "The new timetable gives every seminar a longer break in the afternoon.",
+              "media": [
+                "rs-audio-4"
+              ]
+            }
+          ],
+          "timing": {
+            "respondSeconds": 15
+          },
+          "responseMode": "spoken_items",
+          "reveal": "after_each_item",
+          "focus": [
+            "Keep the subject and the verb together",
+            "Hold the ending, where the sentence usually slips",
+            "Say it once, without a restart"
+          ],
+          "reflection": "Which anchor did you lose, if any, and what brought the sentence back?",
+          "paragraphIds": [
+            "P2"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": [
+    {
+      "id": "rs-audio-2",
+      "kind": "audio",
+      "assetId": "fixture-rs-2",
+      "title": "Play Audio 2",
+      "about": "The laboratory will be closed for maintenance until the end of the week."
+    },
+    {
+      "id": "rs-audio-3",
+      "kind": "audio",
+      "assetId": "fixture-rs-3",
+      "title": "Play Audio 3",
+      "about": "Students who miss the deadline must contact the department office in person."
+    },
+    {
+      "id": "rs-audio-4",
+      "kind": "audio",
+      "assetId": "fixture-rs-4",
+      "title": "Play Audio 4",
+      "about": "The new timetable gives every seminar a longer break in the afternoon."
+    }
+  ]
+}

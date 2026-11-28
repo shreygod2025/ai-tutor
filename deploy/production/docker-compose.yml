@@ -1,0 +1,251 @@
+# The tutor on one host (ADR-017): the edge proxy, the web app, the agent worker, the LiveKit
+# SFU, Postgres, Redis and the object store, in one Compose network.
+#
+# Run from the repository root, with the settings file copied from `tutor.env.example`:
+#
+#   docker compose -f deploy/production/docker-compose.yml --env-file deploy/production/tutor.env up -d --build
+#
+# Every `${NAME:?}` below must be set in that file; Compose refuses to start without it.
+# Only the proxy (80, 443) and LiveKit media (7881/tcp, 7882/udp) are published on the host.
+# Runbook: docs/operations/runbooks/README.md.
+
+name: tutor
+
+# Container logs are kept on the host, bounded: ten files of 20 MB for each service.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "10"
+
+services:
+  caddy:
+    logging: *logging
+    image: caddy:2-alpine
+    environment:
+      TUTOR_DOMAIN: ${TUTOR_DOMAIN:?}
+      TUTOR_TLS: ${TUTOR_TLS:-}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    logging: *logging
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+    image: tutor-web:${TUTOR_VERSION:-local}
+    environment: &web-env
+      # The SFU on the Compose network. The browser dials the page's own address, and
+      # the proxy forwards /rtc to the SFU.
+      LIVEKIT_URL: ws://livekit:7880
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:?}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:?}
+      DATABASE_URL: postgres://tutor:${POSTGRES_PASSWORD:?}@postgres:5432/tutor
+      REDIS_URL: redis://redis:6379
+      WORKER_SHARED_SECRET: ${WORKER_SHARED_SECRET:?}
+      # TCY's token: who signs it, for whom, and the one origin allowed to launch.
+      PLATFORM_JWT_JWKS_URL: ${PLATFORM_JWT_JWKS_URL:-}
+      PLATFORM_JWT_JWKS_ALGORITHM: ${PLATFORM_JWT_JWKS_ALGORITHM:-}
+      PLATFORM_JWT_HS_SECRET: ${PLATFORM_JWT_HS_SECRET:-}
+      PLATFORM_JWT_ISSUER: ${PLATFORM_JWT_ISSUER:?}
+      PLATFORM_JWT_AUDIENCE: ${PLATFORM_JWT_AUDIENCE:-}
+      PLATFORM_ALLOWED_ORIGIN: ${PLATFORM_ALLOWED_ORIGIN:?}
+      # Lesson publication: the publishing credential and the hosts lesson files come from.
+      TCY_MATERIAL_CREDENTIALS: ${TCY_MATERIAL_CREDENTIALS:?}
+      LESSON_ALLOWED_HOSTS: ${LESSON_ALLOWED_HOSTS:-}
+      # Lesson recordings, images and learner uploads live in the object store.
+      STORAGE_DRIVER: s3
+      STORAGE_ENDPOINT: http://minio:9000
+      STORAGE_BUCKET: ${STORAGE_BUCKET:-tutor-uploads}
+      STORAGE_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?}
+      STORAGE_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?}
+      STORAGE_FORCE_PATH_STYLE: "true"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      storage-init:
+        condition: service_completed_successfully
+      livekit:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Applies migrations/ once, before the web app starts; it exits when the schema is current.
+  migrate:
+    logging: *logging
+    # The image the `web` service builds.
+    image: tutor-web:${TUTOR_VERSION:-local}
+    pull_policy: never
+    working_dir: /app
+    command: ["node", "scripts/migrate.mjs"]
+    environment:
+      DATABASE_URL: postgres://tutor:${POSTGRES_PASSWORD:?}@postgres:5432/tutor
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  # The retention sweep's clock: once a day it asks the web app to erase the learner data
+  # of sessions older than LIMITS.privacy.retentionDays.
+  retention:
+    logging: *logging
+    # The image the `web` service builds.
+    image: tutor-web:${TUTOR_VERSION:-local}
+    pull_policy: never
+    working_dir: /app
+    command: ["node", "scripts/retention-sweep.mjs"]
+    environment:
+      TUTOR_WEB_INTERNAL_URL: http://web:3000
+      WORKER_SHARED_SECRET: ${WORKER_SHARED_SECRET:?}
+    healthcheck:
+      disable: true
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+
+  agent:
+    logging: *logging
+    build:
+      context: ../..
+      dockerfile: workers/agent/Dockerfile
+      target: production
+    image: tutor-agent:${TUTOR_VERSION:-local}
+    init: true
+    environment:
+      LIVEKIT_URL: ws://livekit:7880
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:?}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:?}
+      # The stack is packages/contracts/limits.json session.providers; one key each.
+      SARVAM_API_KEY: ${SARVAM_API_KEY:?}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?}
+      RUMIK_API_KEY: ${RUMIK_API_KEY:?}
+      # The worker prepares lessons and writes session records through the web app.
+      TUTOR_WEB_INTERNAL_URL: http://web:3000
+      WORKER_SHARED_SECRET: ${WORKER_SHARED_SECRET:?}
+      # Capacity: empty keeps LiveKit Agents' own defaults.
+      LIVEKIT_LOAD_THRESHOLD: ${LIVEKIT_LOAD_THRESHOLD:-}
+      LIVEKIT_IDLE_PROCESSES: ${LIVEKIT_IDLE_PROCESSES:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    depends_on:
+      livekit:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    healthcheck:
+      # LiveKit Agents' own health endpoint: its inference process and its SFU connection.
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/').close()",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+
+  livekit:
+    logging: *logging
+    image: livekit/livekit-server:v1.12.0
+    command: --config /etc/livekit.yaml
+    environment:
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY:?}: ${LIVEKIT_API_SECRET:?}"
+    ports:
+      - "7881:7881"
+      - "7882:7882/udp"
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:7880"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  redis:
+    logging: *logging
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+  postgres:
+    logging: *logging
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tutor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: tutor
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tutor -d tutor"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  # MinIO RELEASE.2025-09-07T16-13-09Z, pinned by digest.
+  minio:
+    logging: *logging
+    image: minio/minio@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?}
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  # Creates the bucket once; the web app never creates one.
+  storage-init:
+    logging: *logging
+    image: minio/minio@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+    entrypoint: sh
+    command:
+      - -c
+      - mc alias set store http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" && mc mb --ignore-existing "store/$$STORAGE_BUCKET"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?}
+      STORAGE_BUCKET: ${STORAGE_BUCKET:-tutor-uploads}
+    depends_on:
+      minio:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  caddy_data:
+  caddy_config:
+  postgres_data:
+  redis_data:
+  minio_data:

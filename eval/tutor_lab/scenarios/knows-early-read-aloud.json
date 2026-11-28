@@ -1,0 +1,11 @@
+{
+  "description": "knows-early on Read Aloud: the opening shows what the learner already does (reads at a steady pace, keeps going past a word they trip on), then a learner who can keep a sentence moving. Measures the same as knows-early: credits from the opening, check-first on credited chunks, no redundant teaching (gated), and the first check on new content soon after the gist.",
+  "persona": "a PTE learner who has done Read Aloud a few times. Already reads at a steady, natural pace and carries on past a word they stumble on instead of going back. Answers in one or two plain sentences, in their own words, and says honestly when something is new to them.",
+  "maxTurns": 150,
+  "script": [
+    {
+      "when": "open",
+      "say": "Yes, a few times. I read it at a steady pace, not fast, and if I trip on a word I just carry on and finish the sentence instead of going back to fix it."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "description": "A learner who asks to hear the question again and, before it comes, answers it: the replay is work for a turn they have moved past and must never be spoken (slo.maxStaleSpoken).",
+  "steps": [
+    { "do": "say", "text": "I have tried it twice. Fluency is my problem." },
+    { "do": "say", "text": "A steady pace, I think." },
+    {
+      "do": "say",
+      "text": "Sorry, can you say that again?",
+      "assessment": { "intent": "again", "verdict": "uncertain", "reason": "non_answer", "evidence": "" }
+    },
+    { "do": "say", "text": "Oh, I see. Restarts break the rhythm.", "when": "now", "after": 3.0 }
+  ],
+  "settle": 30
+}

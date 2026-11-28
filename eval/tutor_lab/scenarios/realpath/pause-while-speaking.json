@@ -1,0 +1,10 @@
+{
+  "description": "2 Nov: the pause button pressed while the tutor speaks and saves are in flight, then resume. The pause must be processed within slo.pauseAckP95Ms of arriving.",
+  "steps": [
+    { "do": "say", "text": "I have tried it twice. Fluency is my problem." },
+    { "do": "say", "text": "A steady pace, I think." },
+    { "do": "pause", "when": "speaking", "after": 1.0 },
+    { "do": "resume", "when": "now", "after": 6.0 }
+  ],
+  "settle": 15
+}

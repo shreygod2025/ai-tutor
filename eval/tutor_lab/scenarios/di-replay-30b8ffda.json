@@ -1,0 +1,32 @@
+{
+  "description": "The owner's own learner turns from session 30b8ffda on Describe Image, in order and as speech-to-text delivered them (the answers in two and in three fragments), each taken at the next floor whatever it is ('next'). The same session through the redesign, read side by side with the journal (fixtures/session-30b8ffda). Nothing is marked for gradeAgreement: each line answered the question the session asked then, and the redesign asks other questions at those floors ('Um, it's in front of us.' answered 'the image stays on screen ___' and lands on 'is that learner selecting and relating main features?'); graded-answers marks its answers by what they meet. Describe Image only, arm B only; the run stops once the script is spent.",
+  "persona": "the owner of the product, trying a Describe Image lesson as a learner.",
+  "maxTurns": 20,
+  "stopAfterScript": true,
+  "script": [
+    {
+      "when": "open",
+      "say": "Um, so basically it felt like it was normal like I had to, um, I normally see the highs and the lows of a graph or maybe like, you know, I see the main features of an image."
+    },
+    {
+      "when": "next",
+      "say": "While you speak"
+    },
+    {
+      "when": "next",
+      "say": "because what"
+    },
+    {
+      "when": "next",
+      "say": ["Um, it's", "in front of us."]
+    },
+    {
+      "when": "next",
+      "say": [
+        "Um, so reading labels means like, you know, you just read whatever it is one by one.",
+        "it it can be just a list of words or and there there won't be possible any correlation between what you're saying. Whereas describing main features include like you know we have to particularly select the main features.",
+        "give the correlation between them and give a very like you know formatted description."
+      ]
+    }
+  ]
+}

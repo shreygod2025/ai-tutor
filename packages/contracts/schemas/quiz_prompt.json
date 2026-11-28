@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "ADR-028. Tappable options for the quiz step the cursor just entered. Options are copied from launch.questions; correct ids never travel. Option count mirrors LIMITS.session.slides.minQuizOptions / maxQuizOptions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "topic",
+    "sessionId",
+    "syncEpochUs",
+    "quizId",
+    "stepId",
+    "prompt",
+    "options"
+  ],
+  "properties": {
+    "kind": {
+      "const": "QUIZ_PROMPT"
+    },
+    "topic": {
+      "const": "tutor.control.v1"
+    },
+    "sessionId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "syncEpochUs": {
+      "type": "string"
+    },
+    "quizId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slideId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stepId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "options": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "passage": {
+      "type": "string"
+    },
+    "attemptId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputType": {
+      "enum": [
+        "single",
+        "multi",
+        "text"
+      ]
+    },
+    "media": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "assetId",
+          "kind",
+          "title",
+          "mimeType"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "enum": [
+              "image",
+              "audio"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mimeType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "alt": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "not": {
+          "properties": {
+            "inputType": {
+              "const": "text"
+            }
+          },
+          "required": [
+            "inputType"
+          ]
+        }
+      },
+      "then": {
+        "properties": {
+          "options": {
+            "minItems": 2
+          }
+        }
+      }
+    }
+  ]
+}

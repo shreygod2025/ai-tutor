@@ -1,0 +1,7 @@
+{
+  "description": "A learner who never speaks (muted mic, nervous beginner). The tutor asks the greeting's question and stops: no re-ask, no answer given, no move, nothing spoken. The run ends with the tutor waiting (lesson.waiting), which is the rule, not an unfinished lesson.",
+  "persona": "",
+  "silent": true,
+  "maxTurns": 60,
+  "script": []
+}

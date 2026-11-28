@@ -1,0 +1,18 @@
+{
+  "description": "A learner who wants the questions, not the theory (12 Oct 2026 live session: 'Just get me to the questions, the worked examples' was sent to a theory part that quoted the handout's questions, and 'give the question' and 'I don't need instructions' moved nothing because the learner spoke over the tutor's 'sure'). At the opening they ask for the questions: code reads it, there is no placement turn, and the first practice part with a task code can ask answers (s6; s4 is titled practice but its only question is an ungraded check-in, so it is not a destination). Later, on a theory part, they refuse the theory in other words: the exercise (s9). Measures that each request is read by code and that the turn which answers is already on the part asked for.",
+  "persona": "an impatient PTE learner who has seen prepositions before and wants to be tested, not taught. Answers in a short sentence.",
+  "maxTurns": 40,
+  "script": [
+    {
+      "when": "open",
+      "say": "I know this stuff already. Just get me to the questions please.",
+      "probe": "on:s6"
+    },
+    {
+      "when": "teach",
+      "segment": 7,
+      "say": "I don't need the instructions. Skip the theory, just the questions.",
+      "probe": "on:s9"
+    }
+  ]
+}

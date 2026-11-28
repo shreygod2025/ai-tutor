@@ -1,0 +1,82 @@
+# OpenTelemetry Collector — receive OTLP from Next.js and the Agents worker,
+# export to Langfuse (BP6 section 1, BP8 section 2). W2-T05 stands this up; the
+# producers are wired in W3-T01..T04, so today this pipeline runs with nothing
+# sending to it. That is deliberate: the container has to be healthy and
+# reachable before the metering gate can be written against it.
+#
+# Three things in here are load-bearing and are NOT stylistic choices.
+#
+# 1. Both receiver endpoints are written as 0.0.0.0 explicitly. The OTLP
+#    receiver has bound loopback by default since collector 0.104, so a config
+#    that omits `endpoint:` produces a collector that starts, reports healthy,
+#    and is unreachable from every other container on the compose network.
+#    Same for the health_check extension (its default is localhost:13133), which
+#    is what the container's own healthcheck probes.
+#
+# 2. The exporter is `otlphttp`, not `otlp`. Langfuse ingests OTLP over HTTP
+#    only — HTTP/JSON and HTTP/protobuf — and does not support gRPC. Producers
+#    may still speak gRPC on 4317; translating to HTTP is the collector's job
+#    and is the main reason it is not optional here.
+#
+# 3. `otlphttp` appends `/v1/traces` itself, so LANGFUSE_OTLP_ENDPOINT ends at
+#    `/api/public/otel`. Writing the signal path into the env var yields a POST
+#    to `/api/public/otel/v1/traces/v1/traces` and a 404 visible only in the
+#    collector's own log.
+#
+# No numbers that `packages/contracts/limits.json` owns appear here. Note that
+# `.agents/hooks/verify-limits.py` scans only apps/web, workers/agent/src and
+# packages/contracts/src for .ts/.tsx/.py — it cannot see this file, so that
+# discipline is manual. Do not paste an SLO or a cap into this config.
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  # memory_limiter must be FIRST in every pipeline: it sheds load before the
+  # batcher has accumulated a queue it cannot drop.
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 75
+    spike_limit_percentage: 20
+  batch:
+    timeout: 5s
+    send_batch_size: 512
+
+exporters:
+  otlphttp/langfuse:
+    endpoint: ${env:LANGFUSE_OTLP_ENDPOINT}
+    headers:
+      Authorization: ${env:LANGFUSE_OTLP_AUTH}
+      # Without this header Langfuse v4 still ingests, but traces can take up to
+      # ten minutes to appear. W3's metering gate would then look broken rather
+      # than late, which is a day of someone's life.
+      x-langfuse-ingestion-version: "4"
+    retry_on_failure:
+      enabled: true
+    sending_queue:
+      enabled: true
+  # Deliberately kept at `basic`: enough to see that spans arrived while W3 is
+  # being wired, without printing span bodies. BP8 section 4.3 keeps raw
+  # transcript logging off, and `detailed` verbosity would defeat that here.
+  debug:
+    verbosity: basic
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions: [health_check]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlphttp/langfuse, debug]
+  telemetry:
+    logs:
+      level: info

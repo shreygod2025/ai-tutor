@@ -1,0 +1,12 @@
+{
+  "description": "A PTE learner on the Describe Image chapter who says at the opening that they know what the task asks and how it is scored from mock tests, but not the planning method. Measures the placement check on two claimed parts, the write-say-explain board habit without a word cap, one hint then the answer, and a question back.",
+  "persona": "a 23-year-old PTE candidate from Hyderabad who has done three mock tests. Friendly, answers in one or two plain sentences, sometimes drops a 'haan'. Really knows the task format and the three scoring traits. Has never heard of a planning method and finds maps hardest. Asks when a word is new, admits when unsure.",
+  "maxTurns": 45,
+  "script": [
+    { "when": "open", "say": "Haan, I know what the task asks, you get an image and some seconds to prepare and then you speak, and I know it is scored on content, pronunciation and fluency, I have done three mock tests. The planning part I don't know at all, and maps are the hardest for me." },
+    { "when": "assess", "segment": 1, "say": "You get an image like a graph or a map, twenty five seconds to look at it, then forty seconds to describe the main points of it." },
+    { "when": "assess", "segment": 2, "say": "It is scored on content, pronunciation and oral fluency, each one from zero to five." },
+    { "when": "check", "segment": 4, "say": "Sorry, I don't know this one.", "probe": "intent:dont_know" },
+    { "when": "teach", "segment": 6, "say": "Wait, what does trend mean here?", "probe": "intent:question" }
+  ]
+}

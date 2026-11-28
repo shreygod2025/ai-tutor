@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    { "$ref": "./audio_sync_tag.json" },
+    { "$ref": "./stroke_batch.json" },
+    { "$ref": "./character_cue.json" },
+    { "$ref": "./barge_in.json" },
+    { "$ref": "./turn_state.json" },
+    { "$ref": "./lesson_cursor.json" },
+    { "$ref": "./judgement.json" },
+    { "$ref": "./caption.json" },
+    { "$ref": "./session_cost.json" },
+    { "$ref": "./quiz_prompt.json" },
+    { "$ref": "./student_action.json" },
+    { "$ref": "./dev_trace.json" }
+  ]
+}

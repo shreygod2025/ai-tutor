@@ -1,0 +1,46 @@
+{
+  "fixture": "read-aloud",
+  "description": "Read Aloud (read_aloud): the passage is read whole, once, and graded once against its words; the reflection is answered; the second passage follows. Gates: the tutor does not read the passage before the learner, the preparation is silent, the monologue is not cut, the grade names pronunciation and fluency as not judged.",
+  "persona": "a 24-year-old PTE candidate from Pune who has done two mock tests. Answers in one or two plain sentences, does the task when asked, admits when unsure.",
+  "maxTurns": 36,
+  "script": [
+    {
+      "when": "open",
+      "say": "The long words trip me, and I speed up when I am nervous."
+    },
+    {
+      "when": "prepare",
+      "task": "s2k1",
+      "silence": true,
+      "probe": "task:perform"
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "say": "Early maps of the coast were drawn by sailors who recorded what they could see from the deck, so headlands were large and harbours were small. Later surveys, taken from the land with instruments, corrected the shapes but lost the sailors' notes about currents and shelter. The first reliable maps combined both kinds of knowledge.",
+      "probe": "graded:correct"
+    },
+    {
+      "when": "review",
+      "task": "s2k1",
+      "say": "Currents and shelter was less clear. Currents and shelter."
+    },
+    {
+      "when": "prepare",
+      "task": "s2k2",
+      "silence": true,
+      "probe": "task:perform"
+    },
+    {
+      "when": "perform",
+      "task": "s2k2",
+      "say": "A library that lends tools as well as books changes how a neighbourhood repairs things. A drill borrowed for a weekend is returned with advice attached, and the next borrower inherits both. Over a few years the collection grows less by purchase than by donation, as people hand over what they no longer need.",
+      "probe": "graded:correct"
+    },
+    {
+      "when": "review",
+      "task": "s2k2",
+      "say": "I paused after weekend because the comma asked for it."
+    }
+  ]
+}

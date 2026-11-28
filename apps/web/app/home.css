@@ -1,0 +1,87 @@
+/* Lesson setup uses the classroom's paper and ink, a calm teal for what is chosen, and the black Shiftora wordmark. */
+main.home {
+  color-scheme: light;
+  --ink: #173b3f;
+  --muted: #637474;
+  --line: #dae4e0;
+  --accent: #296d68;
+  --accent-ink: #fff;
+  --card: #fff;
+  --sunk: #f4f7f5;
+  box-sizing: border-box;
+  min-height: 100svh;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: clamp(36px, 7vh, 88px) clamp(24px, 6vw, 96px);
+  background: #fffdf7;
+  color: var(--ink);
+  display: grid;
+  align-content: center;
+}
+.home-layout { width: 100%; max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(36px, 7vw, 96px); align-items: center; }
+.home-brand { display: inline-flex; width: fit-content; color: #000; text-decoration: none; }
+.home-brand__wordmark { display: flex; align-items: center; height: 48px; font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 32px; font-weight: 600; letter-spacing: -.02em; color: #000; white-space: nowrap; }
+.home-intro h1 { margin: 40px 0 22px; max-width: 18ch; font-size: clamp(32px, 3.1vw, 44px); line-height: 1.1; letter-spacing: -1.2px; font-weight: 600; color: var(--ink); text-wrap: balance; }
+.home-intro > p { max-width: 35ch; color: var(--muted); font-size: 17px; line-height: 1.75; margin: 0; }
+.home-lesson-note { position: relative; margin-top: 34px; padding-left: 18px; font-size: 14px; line-height: 1.85; color: #416763; }
+.home-lesson-rule { position: absolute; width: 2px; top: 6px; bottom: 6px; left: 0; background: #8eb7a7; }
+.home-setup { min-width: 0; }
+.hero { padding: 34px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 35px #25494108; }
+.hero h2 { margin: 0 0 6px; font-size: 24px; font-weight: 600; letter-spacing: -.6px; color: var(--ink); }
+.hero .hero-blurb { color: var(--muted); font-size: 15px; margin: 0; line-height: 1.6; }
+.hero-controls { display: grid; gap: 10px; margin: 30px 0 28px; }
+.pref-group { border: 0; padding: 0; margin: 0; min-width: 0; }
+.pref-group legend { color: var(--ink); font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 10px; }
+.home .segmented { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; background: var(--sunk); border: 1px solid #e7ece8; border-radius: 10px; }
+.home .segment { min-height: 42px; color: var(--muted); background: transparent; border: 0; border-radius: 7px; box-shadow: none; font: inherit; font-size: 14px; font-weight: 600; }
+.home .segment-active { background: #fff; color: #205c58; box-shadow: 0 1px 4px #173b3f14; }
+.home .segment:hover:not(:disabled) { color: #205c58; }
+.hero .model-explainer { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0 0 18px; max-width: 50ch; }
+.home .start-button { display: block; width: 100%; min-height: 52px; margin: 0; background: #1c1c1a; color: #fffdf7; border: 1px solid #1c1c1a; border-radius: 999px; font-size: 15px; font-weight: 600; box-shadow: 0 8px 22px #1c1c1a29; }
+.home .start-button:hover:not(:disabled) { background: #000; }
+.home .start-button:disabled { opacity: .6; cursor: wait; }
+.home .pdf-start-button { display: block; width: 100%; min-height: 44px; margin-top: 10px; background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 9px; font-size: 14px; font-weight: 600; box-shadow: none; }
+.hero .hero-note { font-size: 12px; color: var(--muted); text-align: center; margin: 12px 0 0; line-height: 1.6; }
+.hero .error { color: #a63232; font-size: 14px; line-height: 1.5; margin-top: 14px; }
+.home button:focus-visible, .home a:focus-visible { outline: 2px solid #296d68; outline-offset: 3px; }
+@media (max-width: 760px) {
+  main.home { padding: 28px 22px; align-content: start; }
+  .home-layout { grid-template-columns: 1fr; gap: 30px; max-width: 500px; }
+  .home-brand__wordmark { height: 40px; font-size: 26px; }
+  .home-intro h1 { margin-top: 26px; max-width: none; font-size: 32px; letter-spacing: -1px; }
+  .home-intro h1 br { display: none; }
+  .home-intro > p { max-width: 46ch; font-size: 15px; line-height: 1.65; }
+  .home-lesson-note { display: none; }
+  .hero { padding: 25px 22px; }
+}
+
+/* Lesson picker: the dropdown, its description and the two free-text controls.
+   Sized to match .segment so a row of controls keeps one rhythm. */
+.home .lesson-select,
+.home .lesson-text,
+.home .lesson-file { width: 100%; min-height: 44px; padding: 0 12px; background: #fff; color: var(--ink); border: 1px solid #e7ece8; border-radius: 10px; font: inherit; font-size: 14px; }
+.home .lesson-file { padding: 10px 12px; height: auto; color: var(--muted); }
+.home .lesson-file::file-selector-button { margin-right: 12px; padding: 7px 14px; border: 1px solid #d5ded9; border-radius: 999px; background: var(--sunk); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.home .lesson-file::file-selector-button:hover { background: #e9efec; }
+.home .lesson-select:disabled, .home .lesson-text:disabled, .home .lesson-file:disabled { opacity: .6; }
+.home .lesson-text::placeholder { color: var(--muted); }
+.home .lesson-blurb { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.home .lesson-facts { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.home .pref-group legend label { font: inherit; color: inherit; }
+.home .lesson-warning { margin: 8px 0 0; color: #8a5a12; font-size: 12px; line-height: 1.6; }
+
+/* The two ways in, above everything else: a demo lesson (first) or a PDF of one's own. */
+.home .source-switch { margin-bottom: 14px; }
+.home .source-switch .segment { min-height: 52px; font-size: 15px; }
+
+/* The chosen demo lesson: what it is, for whom, and whether it is ready. */
+.home .demo-card { margin: 12px 0 0; padding: 16px 18px; background: var(--sunk); border: 1px solid #e7ece8; border-radius: 12px; }
+.home .demo-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.home .demo-card__subject { padding: 2px 10px; border-radius: 999px; background: #e3efeb; color: #205c58; font-weight: 600; letter-spacing: .01em; }
+.home .demo-card__title { margin: 10px 0 4px; color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -.2px; line-height: 1.35; }
+.home .demo-card__summary { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.home .demo-card__ready { margin: 10px 0 0; color: #8a5a12; font-size: 12px; line-height: 1.5; }
+.home .demo-card__ready--yes { color: #296d68; }
+.home .demo-card__ready--yes::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #3f9a6f; vertical-align: 1px; }
+.home .lesson-select { appearance: auto; cursor: pointer; }

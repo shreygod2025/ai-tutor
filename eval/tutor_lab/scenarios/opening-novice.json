@@ -1,0 +1,7 @@
+{
+  "description": "A newcomer needs an understandable introduction and an approachable first question. Their lack of experience is not an incorrect academic answer.",
+  "persona": "A learner meeting this lesson for the first time. Answer honestly in simple English, ask when a task word is unfamiliar, and do not pretend to know the exam or its scoring.",
+  "script": [
+    {"when": "open", "say": "I have never tried this before. I am not sure what I would need to do."}
+  ]
+}

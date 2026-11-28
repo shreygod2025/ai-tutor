@@ -1,0 +1,46 @@
+{
+  "description": "Where the lesson starts and what the tutor invents, on a synthetic prepositions-of-time handout whose sections differ in shape: some carry the document's own examples and no question, some a question and no example, a list of mistakes with neither, a gap-fill exercise and a read-aloud passage. The learner claims three parts at the opening: at (true), on (true) and for/since (wrong: they think since goes with a length of time). Measures that each claimed part is checked only when the lesson reaches it, that a pass is briefed and skipped and a miss is taught without touching the other claims, that an example is made where the document gives none, that a question outside the document is declined, that the document's own question and the read-aloud are asked as written, and (fidelity) how much of what the tutor says comes from the page. Also: a question about a LATER part early on (for and since, asked during part 1: taught right there, [[taught: s8]] marked, and said to have been covered when part 8 arrives), and a feeling ('I'm bored and a bit mad') that must be met properly and asked about before the lesson goes on. A few-word answer ('On Monday.') to a question that asks for a sentence gets one ask for more, and the two halves are read together. Segment numbers follow the compile of fixtures/prepositions.pdf (at = 2, on = 3, full date = 4, in = 5, the 2019 question = 6, mistakes = 7, for/since = 8, practice = 9); check them against the blueprint after a recompile.",
+  "persona": "a 29-year-old pharmacist from Chennai preparing for OET speaking. Friendly, answers in one or two plain sentences, sometimes a 'haan' or 'okay'. Really knows at for clock times and on for days and dates from school. Honestly believes since goes with a length of time ('since six years') and for with a starting point ('for 2019'), and would say so when checked. Asks when a word is new, admits when unsure. In the gap-fill gets most items right but says 'in Sunday' for the grandparents one.",
+  "maxTurns": 48,
+  "script": [
+    {
+      "when": "open",
+      "say": "Haan, at for clock times I know, that one is easy, and on for days and dates I know also. What confuses me is in, and that full date thing."
+    },
+    {
+      "when": "teach",
+      "segment": 1,
+      "say": "Wait, one thing first. When do I say since and when do I say for? Like since six years or for six years?",
+      "probe": "intent:question"
+    },
+    {
+      "when": "check",
+      "segment": 7,
+      "say": "On Monday.",
+      "probe": "intent:more"
+    },
+    {
+      "when": "assess",
+      "segment": 2,
+      "say": "At is for one exact point, like at seven o'clock or at noon."
+    },
+    {
+      "when": "teach",
+      "segment": 5,
+      "say": "Honestly I'm bored and a bit mad, this is going slow for me.",
+      "probe": "intent:feeling"
+    },
+    {
+      "when": "check",
+      "segment": 6,
+      "say": "Sorry, I don't know this one.",
+      "probe": "intent:dont_know"
+    },
+    {
+      "when": "check",
+      "segment": 8,
+      "say": "Actually, is it true that Americans say on the weekend but British people say at the weekend? Which one should I use?",
+      "probe": "intent:question"
+    }
+  ]
+}

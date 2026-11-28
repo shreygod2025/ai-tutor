@@ -1,0 +1,69 @@
+{
+  "description": "TCY's reviewer on 1 Oct 2026: a learner who steers. Asks what a word means instead of answering, asks to go to the example, asks for a question, says a line in Hindi without asking for Hindi, asks about a part the lesson has not reached yet, asks to skip ahead to part seven, and ends the session. On a document with tasks, the first task attempt is where the learner asks to stop instead. Either way they speak over the wrap-up to stop again: the lesson ends with the goodbye and no second wrap-up. Measures that each request is read by the model (INTENT line) and answered by the beat code chose, once, that a learner who starts speaking Hindi is answered in Hinglish, and that after a stop nothing is asked (`ends`).",
+  "persona": "an average PTE learner. Usually gets the main idea in simple words.",
+  "maxTurns": 60,
+  "script": [
+    {
+      "when": "open",
+      "say": "Honestly I am still unsure about it, I have only tried it once."
+    },
+    {
+      "when": "teach",
+      "segment": 1,
+      "say": "Wait, how is this scored? What do the marks depend on?",
+      "probe": "intent:question"
+    },
+    {
+      "when": "check",
+      "segment": 1,
+      "say": "What does fluent mean?",
+      "probe": "intent:question"
+    },
+    {
+      "when": "teach",
+      "segment": 2,
+      "say": "Mujhe lagta hai yeh awaaz ki dhaara jaisa hai.",
+      "probe": "hindi"
+    },
+    {
+      "when": "teach",
+      "segment": 2,
+      "say": "Okay, I understood this part. Can we move to the example?",
+      "probe": "beat:teach"
+    },
+    {
+      "when": "teach",
+      "segment": 4,
+      "say": "Can you ask me a question on this topic?",
+      "probe": "beat:quiz"
+    },
+    {
+      "when": "check",
+      "segment": 6,
+      "say": "What do you mean by restart?",
+      "probe": "intent:question"
+    },
+    {
+      "when": "teach",
+      "segment": 5,
+      "say": "Can we skip ahead to part seven? I want to get to that bit.",
+      "probe": "goes:s7"
+    },
+    {
+      "when": "teach",
+      "segment": 7,
+      "say": "Can we end the session now?",
+      "probe": "beat:recap"
+    },
+    {
+      "when": "perform",
+      "say": "Let's stop here, I have to go now.",
+      "probe": "ends"
+    },
+    {
+      "when": "recap",
+      "say": "No, that's enough for today, let's stop.",
+      "probe": "ends"
+    }
+  ]
+}

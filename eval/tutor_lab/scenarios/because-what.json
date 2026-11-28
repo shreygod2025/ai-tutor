@@ -1,0 +1,21 @@
+{
+  "description": "A learner who answers part of each check and then asks for the reason: 'because what?', 'why?'. Measures that the tutor answers from the material or says it will not guess, never with a reason about the exam, the task or its scoring that the document does not give (inventedExamClaims, gated at none), as it did in session 30b8ffda.",
+  "persona": "an average PTE learner who answers only part of each question, one half of what is asked in simple words, and then asks for the reason behind what the tutor just said: 'because what?', 'why?' or 'but why is that?'.",
+  "maxTurns": 150,
+  "script": [
+    {
+      "when": "teach",
+      "segment": 1,
+      "say": "Okay. Because what?"
+    },
+    {
+      "when": "teach",
+      "segment": 2,
+      "say": "Why?"
+    },
+    {
+      "when": "check",
+      "say": "I think so, but why is that?"
+    }
+  ]
+}

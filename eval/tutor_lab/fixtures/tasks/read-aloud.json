@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 3,
+  "compilerVersion": "2026-11-04.1",
+  "pedagogyVersion": "tcy.tutor.pedagogy.v3",
+  "sourceDigest": "fixture-tasks-read-aloud",
+  "title": "Read Aloud",
+  "subtitle": "",
+  "goal": "Read a short passage aloud naturally and clearly within forty seconds",
+  "gist": "Use the preparation time to find the phrase boundaries and the words that carry the contrast, then read in phrases, not in words.",
+  "opening": "",
+  "openingQuestion": "When you read aloud, what do you find harder: the long words or keeping a steady pace?",
+  "openingVariants": [],
+  "closing": "",
+  "locale": "en",
+  "sections": [
+    {
+      "blockIds": [
+        "P1"
+      ],
+      "heading": "Your preparation and delivery routine",
+      "treatment": "in_depth",
+      "reason": "What the lesson teaches.",
+      "targetIds": [
+        "s1"
+      ]
+    },
+    {
+      "blockIds": [
+        "P2",
+        "P3"
+      ],
+      "heading": "Practice tasks",
+      "treatment": "through_practice",
+      "reason": "The document's practice tasks.",
+      "targetIds": [
+        "s2"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "s1",
+      "kind": "know",
+      "capability": "Mark phrase boundaries and emphasis before reading",
+      "evidence": "Use the preparation time to find the phrase boundaries and the words that carry the contrast, then read in phrases, not in words.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Your preparation and delivery routine",
+      "sourceHeading": "Your preparation and delivery routine",
+      "bridge": "Read in phrases, not in words.",
+      "sources": [
+        {
+          "blockId": "P1",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s1c1",
+          "points": [
+            {
+              "id": "s1c1p1",
+              "text": "In the preparation time, find where each phrase ends and which word carries the contrast; then read phrase by phrase, so the pauses fall where the meaning changes.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s1c1b1",
+                  "kind": "key_points",
+                  "title": "Before you read",
+                  "lines": [
+                    "Find the phrase boundaries",
+                    "Find the contrast word",
+                    "Read phrase by phrase"
+                  ]
+                }
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "In the preparation time, find where each phrase ends and which word carries the contrast; then read phrase by phrase, so the pauses fall where the meaning changes."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": {
+        "id": "s1k",
+        "intent": "They name the two things to find in the preparation time.",
+        "kind": "explain",
+        "uses": "",
+        "criteria": [
+          {
+            "id": "s1k.1",
+            "says": "Names phrase boundaries",
+            "cites": [
+              "P1"
+            ]
+          },
+          {
+            "id": "s1k.2",
+            "says": "Names the contrast or emphasis word",
+            "cites": [
+              "P1"
+            ]
+          }
+        ]
+      },
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": []
+    },
+    {
+      "id": "s2",
+      "kind": "perform",
+      "capability": "Read two passages aloud within the clock",
+      "evidence": "Two passages to read aloud, each within forty seconds.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Practice tasks",
+      "sourceHeading": "Practice tasks",
+      "bridge": "Your turn.",
+      "sources": [
+        {
+          "blockId": "P2",
+          "role": "practice"
+        },
+        {
+          "blockId": "P3",
+          "role": "practice"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s2c1",
+          "points": [
+            {
+              "id": "s2c1p1",
+              "text": "Two passages follow. Each one is read once, within forty seconds.",
+              "cites": [
+                "P2"
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P2"
+            ],
+            "text": "Two passages follow. Each one is read once, within forty seconds."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": null,
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": [
+        {
+          "id": "s2k1",
+          "kind": "read_aloud",
+          "role": "practice",
+          "heading": "Practice task 1",
+          "instruction": "Task: Look at the text below. In 40 seconds, you must read this text aloud as naturally and clearly as possible. You have 40 seconds to read aloud.",
+          "stimulus": {
+            "kind": "passage",
+            "text": "Early maps of the coast were drawn by sailors who recorded what they could see from the deck, so headlands were large and harbours were small. Later surveys, taken from the land with instruments, corrected the shapes but lost the sailors' notes about currents and shelter. The first reliable maps combined both kinds of knowledge."
+          },
+          "timing": {
+            "respondSeconds": 40
+          },
+          "responseMode": "spoken_monologue",
+          "reveal": "never",
+          "focus": [
+            "Keep the contrast between early and later audible",
+            "Group the first reliable maps as one phrase",
+            "Finish the final sentence without rushing"
+          ],
+          "reflection": "Find one phrase that was less clear than the rest and say it again more slowly.",
+          "paragraphIds": [
+            "P2"
+          ]
+        },
+        {
+          "id": "s2k2",
+          "kind": "read_aloud",
+          "role": "practice",
+          "heading": "Practice task 2",
+          "instruction": "Task: Look at the text below. In 40 seconds, you must read this text aloud as naturally and clearly as possible. You have 40 seconds to read aloud.",
+          "stimulus": {
+            "kind": "passage",
+            "text": "A library that lends tools as well as books changes how a neighbourhood repairs things. A drill borrowed for a weekend is returned with advice attached, and the next borrower inherits both. Over a few years the collection grows less by purchase than by donation, as people hand over what they no longer need."
+          },
+          "timing": {
+            "respondSeconds": 40
+          },
+          "responseMode": "spoken_monologue",
+          "reveal": "never",
+          "focus": [
+            "Say tools as well as books as one idea",
+            "Let the comma after weekend be a real pause",
+            "Keep the last sentence level, not falling early"
+          ],
+          "reflection": "Explain one phrasing choice you made and why.",
+          "paragraphIds": [
+            "P3"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": []
+}

@@ -1,0 +1,14 @@
+{
+  "description": "TCY #7 (12 Nov 2026): answers in the right direction that stop short, then on-topic mistakes, then 'I don't know', each met once and the lesson on. At each of the next six graded questions the learner gives an answer that meets the first of its points only (partial: completed, 'yes, and also', never asked again), a confident mistake (incorrect: set right and its idea taught), and 'I don't know' (taught, never corrected). The learner model is told the points the open question checks; each line is marked with the verdict its aim earns. Measures that no question is asked twice and the lesson keeps moving; the run stops once the script is spent.",
+  "persona": "an average PTE learner who answers in one or two plain sentences and does not ask questions of their own.",
+  "maxTurns": 60,
+  "stopAfterScript": true,
+  "script": [
+    { "when": "graded", "answer": "first", "expect": "partial" },
+    { "when": "graded", "answer": "wrong", "expect": "incorrect" },
+    { "when": "graded", "say": "Sorry, I don't know this one.", "expect": "incorrect" },
+    { "when": "graded", "answer": "first", "expect": "partial" },
+    { "when": "graded", "answer": "wrong", "expect": "incorrect" },
+    { "when": "graded", "answer": "all", "expect": "correct" }
+  ]
+}

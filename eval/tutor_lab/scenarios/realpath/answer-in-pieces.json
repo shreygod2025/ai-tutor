@@ -1,0 +1,19 @@
+{
+  "description": "4 Nov 2026 (session 30b8ffda): one answer spoken in three pieces with short pauses, at production's timing (each piece's length, the pause after it, and when the recogniser's final landed after the voice stopped). LiveKit ended the turn before the final of the piece just said had landed, each piece became its own turn and was assessed alone, and the last, read alone as a remark, got the scripted presence line. The answer must be one turn, assessed whole, and answered with feedback: no silent turn and nothing stale (slo).",
+  "steps": [
+    { "do": "say", "text": "I have tried it twice. Fluency is my problem." },
+    { "do": "say", "text": "A steady pace, I think." },
+    {
+      "do": "pieces",
+      "pieces": [
+        { "text": "Um, so reading labels means like, you know, you just read whatever it is one by one.", "seconds": 4.85, "pause": 0.25, "final_lag": 0.44 },
+        { "text": "it it can be just a list of words or and there there won't be possible any correlation between what you're saying. Whereas describing main features include like you know we have to particularly select the main features.", "seconds": 14.5, "pause": 0.77, "final_lag": 0.99 },
+        { "text": "give the correlation between them and give a very like you know formatted description.", "seconds": 5.6, "final_lag": 0.89 }
+      ],
+      "readings": {
+        "give the correlation between them and give a very like you know formatted description.": { "intent": "chat", "verdict": "uncertain", "reason": "non_answer", "evidence": "" }
+      }
+    }
+  ],
+  "settle": 20
+}

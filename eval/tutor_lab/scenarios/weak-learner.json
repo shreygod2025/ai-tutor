@@ -1,0 +1,6 @@
+{
+  "description": "A struggling learner: short, often wrong or half-right answers, sometimes 'I don't know'. Measures that each miss is met once (completed, or set right and taught), that no question is asked twice, and that the lesson still moves.",
+  "persona": "a weak PTE learner with limited English. Answers very briefly, is often wrong or only half right on the first try, sometimes says 'I don't know' or 'sorry, I didn't understand'.",
+  "maxTurns": 150,
+  "script": []
+}

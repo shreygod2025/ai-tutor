@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 3,
+  "compilerVersion": "2026-11-04.1",
+  "pedagogyVersion": "tcy.tutor.pedagogy.v3",
+  "sourceDigest": "fixture-tasks-reorder-paragraph",
+  "title": "Reading: Reorder Paragraph",
+  "subtitle": "",
+  "goal": "Restore the order of five sentences by their hooks and handles",
+  "gist": "The opener has no hook back to anything; every other sentence has a handle, a pronoun, a repeated noun or a connector, that locks it to the one before.",
+  "opening": "",
+  "openingQuestion": "When you reorder sentences, do you look for the first one or for pairs that lock together?",
+  "openingVariants": [],
+  "closing": "",
+  "locale": "en",
+  "sections": [
+    {
+      "blockIds": [
+        "P1"
+      ],
+      "heading": "What the Task Is Really Testing: Hooks and Handles",
+      "treatment": "in_depth",
+      "reason": "What the lesson teaches.",
+      "targetIds": [
+        "s1"
+      ]
+    },
+    {
+      "blockIds": [
+        "P2"
+      ],
+      "heading": "Practice Task 1",
+      "treatment": "through_practice",
+      "reason": "The document's practice tasks.",
+      "targetIds": [
+        "s2"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "s1",
+      "kind": "know",
+      "capability": "Find the opener and lock adjacent pairs by their handles",
+      "evidence": "The opener has no hook back to anything; every other sentence has a handle, a pronoun, a repeated noun or a connector, that locks it to the one before.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "What the Task Is Really Testing: Hooks and Handles",
+      "sourceHeading": "What the Task Is Really Testing: Hooks and Handles",
+      "bridge": "The opener stands alone; every other sentence holds a hand.",
+      "sources": [
+        {
+          "blockId": "P1",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s1c1",
+          "points": [
+            {
+              "id": "s1c1p1",
+              "text": "Find the sentence that could start a text because it refers back to nothing; then lock pairs by their handles: a pronoun, a repeated noun, a connector like however or as a result.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s1c1b1",
+                  "kind": "key_points",
+                  "title": "Hooks and handles",
+                  "lines": [
+                    "Opener: no hook back",
+                    "Pronoun handle",
+                    "Repeated noun handle",
+                    "Connector handle"
+                  ]
+                }
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "Find the sentence that could start a text because it refers back to nothing; then lock pairs by their handles: a pronoun, a repeated noun, a connector like however or as a result."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": {
+        "id": "s1k",
+        "intent": "They say how the opener is recognised.",
+        "kind": "explain",
+        "uses": "",
+        "criteria": [
+          {
+            "id": "s1k.1",
+            "says": "Says the opener has no reference back",
+            "cites": [
+              "P1"
+            ]
+          }
+        ]
+      },
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": []
+    },
+    {
+      "id": "s2",
+      "kind": "perform",
+      "capability": "Give the full order with a clue per pair",
+      "evidence": "Five boxes, the opener, the pairs with their clues, then the final order.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Practice Task 1",
+      "sourceHeading": "Practice Task 1",
+      "bridge": "Your turn.",
+      "sources": [
+        {
+          "blockId": "P2",
+          "role": "practice"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s2c1",
+          "points": [
+            {
+              "id": "s2c1p1",
+              "text": "Five boxes go up; two or three minutes; then the opener, each pair with its clue, and the final order.",
+              "cites": [
+                "P2"
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P2"
+            ],
+            "text": "Five boxes go up; two or three minutes; then the opener, each pair with its clue, and the final order."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": null,
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": [
+        {
+          "id": "s2k1",
+          "kind": "reorder",
+          "role": "practice",
+          "heading": "8. Practice Task 1",
+          "instruction": "The text boxes in the left panel have been placed in a random order. Restore the original order by dragging the text boxes from the left panel to the right panel.",
+          "procedure": "Tutor: Present the five boxes. Give the student two or three minutes to go through. Ask the student to (a) name the opener and say why it has no hook, (b) give each pair with the clue that links it, and (c) ask for the final order.",
+          "stimulus": {
+            "kind": "options",
+            "options": [
+              "A. The cause, it turned out, was a slow wobble in the planet's orbit that moved the monsoon rains north for a few thousand years.",
+              "B. The Sahara has not always been a desert.",
+              "C. When the wobble reversed, the rains withdrew and the desert returned.",
+              "D. Lake beds, fish bones and rock paintings of cattle show that people lived there when it was green.",
+              "E. For a long stretch after the last ice age it was a land of lakes and grass."
+            ]
+          },
+          "timing": {
+            "totalMinutes": 3
+          },
+          "responseMode": "ordering",
+          "reveal": "after_attempt",
+          "key": "B E D A C",
+          "focus": [
+            "The opener names the topic with no pronoun and no connector",
+            "Each pair has a clue you can point to"
+          ],
+          "scoring": "One point per correct adjacent pair.",
+          "feedbackHint": "Feedback move: if D comes before E, ask what the evidence in D is evidence of.",
+          "paragraphIds": [
+            "P2"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": []
+}

@@ -1,0 +1,46 @@
+{
+  "fixture": "worked-example",
+  "description": "Read Aloud worked example (role worked) then a practice task: the learner reads the worked passage first, hears the model delivery and its why only after, answers the reflection, then reads the practice passage. Gates: the model is not spoken before the attempt, the preparation is silent, each reading is graded once.",
+  "persona": "a 24-year-old PTE candidate from Pune who has done two mock tests. Answers in one or two plain sentences, does the task when asked, admits when unsure.",
+  "maxTurns": 36,
+  "script": [
+    {
+      "when": "open",
+      "say": "I have never heard my own reading played back."
+    },
+    {
+      "when": "prepare",
+      "task": "s2k1",
+      "silence": true,
+      "probe": "task:perform"
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "say": "Most people assume that memory works like a recording, stored once and replayed on demand. It works more like a story told again each time, with details filled in from what seems likely. That is why two honest witnesses can describe the same event differently, and why a confident memory is not always a reliable one.",
+      "probe": "graded:correct"
+    },
+    {
+      "when": "review",
+      "task": "s2k1",
+      "say": "I would emphasise recording and story, to make the contrast clear."
+    },
+    {
+      "when": "prepare",
+      "task": "s2k2",
+      "silence": true,
+      "probe": "task:perform"
+    },
+    {
+      "when": "perform",
+      "task": "s2k2",
+      "say": "A lighthouse keeper's log records the weather twice a day, but the entries that historians value are the ones in between: a ship that signalled and did not answer, a fog that came in from the wrong direction, a bird that should not have been there in winter. The routine made the exceptions visible.",
+      "probe": "graded:correct"
+    },
+    {
+      "when": "review",
+      "task": "s2k2",
+      "say": "The three examples, I ran them together as one list."
+    }
+  ]
+}

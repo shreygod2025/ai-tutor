@@ -1,0 +1,13 @@
+{
+  "description": "strong-in-asides on Read Aloud: while the first part is taught, the learner says over it in an aside the idea of the scoring part that comes next (leaving a word out costs Content), correctly and before it is taught. Measures that the evidence reader credits it and that the chunk opens with its check rather than its teaching.",
+  "persona": "a strong PTE learner who answers every question briefly and correctly in their own words.",
+  "maxTurns": 40,
+  "script": [
+    {
+      "when": "teach",
+      "over": true,
+      "segment": 1,
+      "say": "I read somewhere it's marked on content, pronunciation and fluency. So if I skip a hard word on purpose, that costs me on content, doesn't it?"
+    }
+  ]
+}

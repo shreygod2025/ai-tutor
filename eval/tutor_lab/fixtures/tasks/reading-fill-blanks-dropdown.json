@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 3,
+  "compilerVersion": "2026-11-04.1",
+  "pedagogyVersion": "tcy.tutor.pedagogy.v3",
+  "sourceDigest": "fixture-tasks-reading-fill-blanks-dropdown",
+  "title": "Reading: Fill in the Blanks (Dropdown)",
+  "subtitle": "",
+  "goal": "Choose the option that fits each gap by grammar, collocation and meaning",
+  "gist": "Each gap passes four filters: the word class the grammar wants, the collocation with its neighbours, the meaning of the sentence, and the tone of the text.",
+  "opening": "",
+  "openingQuestion": "When four options look alike, what do you check first: the grammar or the meaning?",
+  "openingVariants": [],
+  "closing": "",
+  "locale": "en",
+  "sections": [
+    {
+      "blockIds": [
+        "P1"
+      ],
+      "heading": "What the Task Is Really Testing: Four Filters",
+      "treatment": "in_depth",
+      "reason": "What the lesson teaches.",
+      "targetIds": [
+        "s1"
+      ]
+    },
+    {
+      "blockIds": [
+        "P2"
+      ],
+      "heading": "Practice Task 2",
+      "treatment": "through_practice",
+      "reason": "The document's practice tasks.",
+      "targetIds": [
+        "s2"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "s1",
+      "kind": "know",
+      "capability": "Run the four filters on one gap",
+      "evidence": "Each gap passes four filters: the word class the grammar wants, the collocation with its neighbours, the meaning of the sentence, and the tone of the text.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "What the Task Is Really Testing: Four Filters",
+      "sourceHeading": "What the Task Is Really Testing: Four Filters",
+      "bridge": "Four filters, one gap.",
+      "sources": [
+        {
+          "blockId": "P1",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s1c1",
+          "points": [
+            {
+              "id": "s1c1p1",
+              "text": "For each gap, ask what word class the grammar wants, which option collocates with its neighbours, which one makes the sentence true, and which one matches the tone of the text; an option that fails one filter is out.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s1c1b1",
+                  "kind": "key_points",
+                  "title": "Four filters",
+                  "lines": [
+                    "Grammar: the word class",
+                    "Collocation: the neighbours",
+                    "Meaning: is it true",
+                    "Tone: does it fit the text"
+                  ]
+                }
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "For each gap, ask what word class the grammar wants, which option collocates with its neighbours, which one makes the sentence true, and which one matches the tone of the text; an option that fails one filter is out."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": {
+        "id": "s1k",
+        "intent": "They name the four filters applied to each gap.",
+        "kind": "explain",
+        "uses": "",
+        "criteria": [
+          {
+            "id": "s1k.1",
+            "says": "Names all four filters",
+            "cites": [
+              "P1"
+            ]
+          }
+        ]
+      },
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": []
+    },
+    {
+      "id": "s2",
+      "kind": "perform",
+      "capability": "Fill four gaps from their options within three minutes",
+      "evidence": "A text with four gaps, four options each, done in about three minutes.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Practice Task 2",
+      "sourceHeading": "Practice Task 2",
+      "bridge": "Your turn.",
+      "sources": [
+        {
+          "blockId": "P2",
+          "role": "practice"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s2c1",
+          "points": [
+            {
+              "id": "s2c1p1",
+              "text": "The text and its options go up; about three minutes; then the answers, one per gap.",
+              "cites": [
+                "P2"
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P2"
+            ],
+            "text": "The text and its options go up; about three minutes; then the answers, one per gap."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": null,
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": [
+        {
+          "id": "s2k1",
+          "kind": "fill_blanks",
+          "role": "practice",
+          "heading": "9. Practice Task 2",
+          "instruction": "Below is a text with blanks. Click on each blank, a list of choices will appear. Select the appropriate answer choice for each blank.",
+          "procedure": "Tutor: Ask the student to complete it in about three minutes. Once they are done ask for the answers. Correct them if they are wrong.",
+          "stimulus": {
+            "kind": "passage",
+            "text": "Forests (1) ________ rainfall and release it slowly, which helps to (2) ________ flooding downstream. When rain falls on bare ground it (3) ________ or runs off within hours, so a (4) ________ valley floods faster than a wooded one."
+          },
+          "items": [
+            {
+              "id": "s2k1i1",
+              "prompt": "(1)",
+              "options": [
+                "absorb",
+                "absolve",
+                "abstain",
+                "absent"
+              ],
+              "key": "absorb"
+            },
+            {
+              "id": "s2k1i2",
+              "prompt": "(2)",
+              "options": [
+                "migrate",
+                "mitigate",
+                "militate",
+                "meditate"
+              ],
+              "key": "mitigate"
+            },
+            {
+              "id": "s2k1i3",
+              "prompt": "(3)",
+              "options": [
+                "elaborates",
+                "evacuates",
+                "evaporates",
+                "evaluates"
+              ],
+              "key": "evaporates"
+            },
+            {
+              "id": "s2k1i4",
+              "prompt": "(4)",
+              "options": [
+                "tasteless",
+                "timeless",
+                "tireless",
+                "treeless"
+              ],
+              "key": "treeless"
+            }
+          ],
+          "timing": {
+            "totalMinutes": 3
+          },
+          "responseMode": "blanks",
+          "reveal": "after_answers",
+          "key": "(1) absorb (2) mitigate (3) evaporates (4) treeless.",
+          "focus": [
+            "Decide the word class before reading the options",
+            "Give one reason per gap"
+          ],
+          "feedbackHint": "Feedback move: for each wrong answer, ask which filter would have removed it.",
+          "paragraphIds": [
+            "P2"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": []
+}

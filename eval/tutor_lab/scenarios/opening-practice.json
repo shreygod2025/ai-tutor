@@ -1,0 +1,7 @@
+{
+  "description": "An experienced learner asks for approved practice straight away. The tutor should honour that request without a mandatory warm-up quota or treating confidence as mastery.",
+  "persona": "An experienced learner who wants to try the available approved practice. Be cooperative once practice begins. If the material has no practice, accept an honest explanation and an appropriate available next step.",
+  "script": [
+    {"when": "open", "say": "I have done this before. Can we go straight to the practice questions, please?"}
+  ]
+}

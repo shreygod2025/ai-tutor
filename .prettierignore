@@ -1,0 +1,19 @@
+node_modules/
+.next/
+dist/
+coverage/
+package-lock.json
+*.egg-info/
+.venv/
+
+# ---------------------------------------------------------------------------
+# Hand-authored prose. Prettier formats code; these are documents.
+# ---------------------------------------------------------------------------
+# `docs/` is hand-authored prose read by humans, some of them at TCY. Layout in it
+# is authorial: hand-aligned tables and deliberate line breaks, which Prettier's
+# markdown printer normalises. Reflowing it also costs merge conflicts on files
+# several agents edit in parallel.
+#
+# Markdown that IS code-adjacent stays in scope: the root README.md,
+# AGENTS.md, CLAUDE.md, and every .ts/.tsx/.json in the repo.
+docs/

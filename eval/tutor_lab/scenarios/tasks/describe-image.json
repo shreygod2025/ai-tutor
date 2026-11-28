@@ -1,0 +1,52 @@
+{
+  "fixture": "describe-image",
+  "description": "Describe Image (speak_about): a learner who asks for the practice from the teaching part (the request lands on the first task's present beat), sits the twenty-five seconds in silence (the beat after the window is the perform), gives a sixty-word description in one go, answers the reflection, then the second image. Gates: nothing of the image is described before the attempt, the preparation is silent, the monologue is graded once.",
+  "persona": "a 24-year-old PTE candidate from Pune who has done two mock tests. Answers in one or two plain sentences, does the task when asked, admits when unsure.",
+  "maxTurns": 36,
+  "script": [
+    {
+      "when": "open",
+      "say": "I have done this one in a mock test; the hard part is filling the forty seconds."
+    },
+    {
+      "when": "check",
+      "segment": 1,
+      "say": "Can we go straight to the practice tasks please?",
+      "probe": "task:present"
+    },
+    {
+      "when": "prepare",
+      "task": "s2k1",
+      "silence": true,
+      "probe": "task:perform"
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "say": "The diagram shows how glass bottles are made, from the raw materials to the final product. Sand, soda ash and limestone go into a furnace and come out as molten glass. The middle stages are grouped: the glass is cut, shaped in a mould and blown into a bottle, then cooled slowly. The main features are the stages and the relationships between them. To close, the process produces finished bottles, inspected and packed.",
+      "probe": "graded:correct|partial"
+    },
+    {
+      "when": "review",
+      "task": "s2k1",
+      "say": "I grouped the middle stages as shaping and cooling, so I did not list all seven."
+    },
+    {
+      "when": "prepare",
+      "task": "s2k2",
+      "silence": true,
+      "probe": "task:perform"
+    },
+    {
+      "when": "perform",
+      "task": "s2k2",
+      "say": "The two maps show Stokeford in 1930 and in 2010, and the biggest change is that the farmland on the east bank has become housing. The river, the road and the first bridge stayed, while the shop was replaced by a supermarket and the orchard by a care home, and a second bridge and a bypass were added. Overall the village grew from farmland into a built-up town.",
+      "probe": "graded:correct|partial"
+    },
+    {
+      "when": "review",
+      "task": "s2k2",
+      "say": "I compared what stayed and what was replaced, as the focus said."
+    }
+  ]
+}

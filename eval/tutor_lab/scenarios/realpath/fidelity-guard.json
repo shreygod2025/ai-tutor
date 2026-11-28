@@ -1,0 +1,30 @@
+{
+  "description": "REDESIGN 4.1 and 6.5: in the turn that teaches (the place turn, which says t1 in passing) the model says a time the document never gives (35 seconds) and puts Pronunciation third of the scoring areas (the document lists it second), and it hands the check over on a quotation the document does not hold. The guard cuts the three sentences before they are spoken, the rest of each turn is heard, the turn whose question was cut is followed by the ask repair, and the learner's answer to the question asked again is assessed. Every slo gate holds. The place turn says t1 in passing and asks nothing (leadOn false: as when the lesson cannot lead on to t2's case in the same turn), so the next turn is one that teaches.",
+  "plan": "workers/agent/tests/fixtures/plans/read-aloud.v3.json",
+  "leadOn": false,
+  "expressions": [
+    {
+      "on": "reply",
+      "text": "TONE: calm\n<speech>Here is the first idea. You have 35 seconds to prepare.</speech> <speech>Pronunciation is the third scoring area.</speech> <speech>Keep the reading steady and even.</speech>"
+    },
+    {
+      "on": "handover",
+      "text": "TONE: calm\n<speech>Here is the idea of this part.</speech> <speech>Which word is stressed in \"The weather was lovely yesterday\"?</speech>"
+    }
+  ],
+  "steps": [
+    {
+      "do": "say",
+      "text": "I have tried it twice. Fluency is my problem."
+    },
+    {
+      "do": "say",
+      "text": "A steady pace, I think."
+    },
+    {
+      "do": "say",
+      "text": "Because restarts break the flow for the listener."
+    }
+  ],
+  "settle": 20
+}

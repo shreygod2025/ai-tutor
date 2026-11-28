@@ -1,0 +1,7 @@
+# Python lint and format settings for the repository. workers/agent/pyproject.toml extends
+# this file; eval/ and scripts/ use it directly.
+line-length = 100
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "I", "UP"]

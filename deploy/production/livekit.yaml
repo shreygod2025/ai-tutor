@@ -1,0 +1,11 @@
+# The LiveKit SFU, audio only. Keys come from LIVEKIT_KEYS in the Compose file, never from here.
+port: 7880
+rtc:
+  # Media: one TCP port and one UDP port, both published on the host and open in the firewall.
+  tcp_port: 7881
+  udp_port: 7882
+  # The public address is discovered by STUN. On a host where that is blocked, replace this
+  # line with `node_ip: <the host's public IPv4>`.
+  use_external_ip: true
+logging:
+  level: info

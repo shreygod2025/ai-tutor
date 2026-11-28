@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 3,
+  "compilerVersion": "2026-11-04.1",
+  "pedagogyVersion": "tcy.tutor.pedagogy.v3",
+  "sourceDigest": "fixture-tasks-answer-short-question",
+  "title": "Answer Short Question",
+  "subtitle": "",
+  "goal": "Answer a spoken question in one or a few words within ten seconds",
+  "gist": "Listen for the question word and the defining phrase, answer with the word itself, and add nothing after it.",
+  "opening": "",
+  "openingQuestion": "When a question is short and spoken once, do you answer at once or wait to be sure?",
+  "openingVariants": [],
+  "closing": "",
+  "locale": "en",
+  "sections": [
+    {
+      "blockIds": [
+        "P1"
+      ],
+      "heading": "Step-by-step method",
+      "treatment": "in_depth",
+      "reason": "What the lesson teaches.",
+      "targetIds": [
+        "s1"
+      ]
+    },
+    {
+      "blockIds": [
+        "P2",
+        "P3"
+      ],
+      "heading": "Practice tasks",
+      "treatment": "through_practice",
+      "reason": "The document's practice tasks.",
+      "targetIds": [
+        "s2"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "s1",
+      "kind": "know",
+      "capability": "Give the one word a definition points to",
+      "evidence": "Listen for the question word and the defining phrase, answer with the word itself, and add nothing after it.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Step-by-step method",
+      "sourceHeading": "Step-by-step method",
+      "bridge": "One word, then stop.",
+      "sources": [
+        {
+          "blockId": "P1",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s1c1",
+          "points": [
+            {
+              "id": "s1c1p1",
+              "text": "Listen for the question word and the phrase that defines the thing; the answer is the word that phrase points to, said once, with nothing added after it.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s1c1b1",
+                  "kind": "key_points",
+                  "title": "The method",
+                  "lines": [
+                    "Catch the question word",
+                    "Catch the defining phrase",
+                    "Say the word, then stop"
+                  ]
+                }
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "Listen for the question word and the phrase that defines the thing; the answer is the word that phrase points to, said once, with nothing added after it."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": {
+        "id": "s1k",
+        "intent": "They say what goes after the answer word.",
+        "kind": "explain",
+        "uses": "",
+        "criteria": [
+          {
+            "id": "s1k.1",
+            "says": "Says nothing is added",
+            "cites": [
+              "P1"
+            ]
+          }
+        ]
+      },
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": []
+    },
+    {
+      "id": "s2",
+      "kind": "perform",
+      "capability": "Answer two spoken questions in a word",
+      "evidence": "Two spoken questions, each answered in one or a few words.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Practice tasks",
+      "sourceHeading": "Practice tasks",
+      "bridge": "Your turn.",
+      "sources": [
+        {
+          "blockId": "P2",
+          "role": "practice"
+        },
+        {
+          "blockId": "P3",
+          "role": "practice"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s2c1",
+          "points": [
+            {
+              "id": "s2c1p1",
+              "text": "Two questions follow. Each is heard once, and the answer is one word or a few.",
+              "cites": [
+                "P2"
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P2"
+            ],
+            "text": "Two questions follow. Each is heard once, and the answer is one word or a few."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": null,
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": [
+        {
+          "id": "s2k1",
+          "kind": "short_answer",
+          "role": "practice",
+          "heading": "Practice Task 1",
+          "instruction": "You will hear a question. Please give a simple and short answer. Often just one or a few words is enough.",
+          "stimulus": {
+            "kind": "recording",
+            "media": [
+              "asq-audio-2",
+              "asq-audio-3"
+            ]
+          },
+          "items": [
+            {
+              "id": "s2k1i1",
+              "prompt": "What do we call the sheet of glass at the front of a car that protects the driver from the wind?",
+              "key": "Windshield",
+              "accepted": [
+                "Windscreen"
+              ],
+              "media": [
+                "asq-audio-2"
+              ]
+            },
+            {
+              "id": "s2k1i2",
+              "prompt": "What do we call the sound an audience makes by clapping their hands at the end of a performance?",
+              "key": "Applause",
+              "accepted": [
+                "Clapping"
+              ],
+              "media": [
+                "asq-audio-3"
+              ]
+            }
+          ],
+          "timing": {
+            "respondSeconds": 10
+          },
+          "responseMode": "spoken_short",
+          "reveal": "after_each_item",
+          "focus": [
+            "Answer with the word itself, not a sentence around it"
+          ],
+          "scoring": "Answers are either correct or incorrect; no partial scoring.",
+          "feedbackHint": "Accept a grammatically natural article where appropriate, but do not encourage extra explanatory words.",
+          "paragraphIds": [
+            "P2",
+            "P3"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": [
+    {
+      "id": "asq-audio-2",
+      "kind": "audio",
+      "assetId": "fixture-asq-2",
+      "title": "Play Audio 2",
+      "about": "What do we call the sheet of glass at the front of a car that protects the driver from the wind?"
+    },
+    {
+      "id": "asq-audio-3",
+      "kind": "audio",
+      "assetId": "fixture-asq-3",
+      "title": "Play Audio 3",
+      "about": "What do we call the sound an audience makes by clapping their hands at the end of a performance?"
+    }
+  ]
+}

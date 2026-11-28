@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 3,
+  "compilerVersion": "2026-11-04.1",
+  "pedagogyVersion": "tcy.tutor.pedagogy.v3",
+  "sourceDigest": "test",
+  "title": "PTE Read Aloud",
+  "subtitle": "",
+  "goal": "Read aloud fluently.",
+  "gist": "Not a race matters for your score.",
+  "opening": "",
+  "openingQuestion": "",
+  "openingVariants": [],
+  "closing": "",
+  "locale": "en",
+  "sections": [
+    {
+      "blockIds": [
+        "P1"
+      ],
+      "heading": "Not a race",
+      "treatment": "in_depth",
+      "reason": "What the lesson teaches.",
+      "targetIds": [
+        "s1"
+      ]
+    },
+    {
+      "blockIds": [
+        "P2"
+      ],
+      "heading": "Thought groups",
+      "treatment": "in_depth",
+      "reason": "What the lesson teaches.",
+      "targetIds": [
+        "s2"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "s1",
+      "kind": "know",
+      "capability": "Explain why Not a race matters",
+      "evidence": "Not a race matters for your score.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "foundation",
+      "priority": "core",
+      "displayTitle": "Not a race",
+      "sourceHeading": "Not a race",
+      "bridge": "One stumble on test day can cost you marks.",
+      "sources": [
+        {
+          "blockId": "P1",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s1c1",
+          "points": [
+            {
+              "id": "s1c1p1",
+              "text": "Idea 1 of Not a race in plain words.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s1c1b1",
+                  "kind": "note",
+                  "title": "",
+                  "text": "Fluency = steady pace, not speed",
+                  "lines": [],
+                  "steps": [],
+                  "headers": [],
+                  "rows": [],
+                  "groups": [],
+                  "highlight": "",
+                  "circle": ""
+                }
+              ]
+            }
+          ],
+          "altAngle": "Picture Not a race as a train that never stops between stations, take 1.",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "Read at a steady pace, not a fast one: hesitations and restarts break fluency. Read this line steadily: Astronomy is a multifaceted scientific discipline."
+          },
+          "examples": [],
+          "check": {
+            "id": "s1c1k",
+            "intent": "They say what matters most in Not a race.",
+            "kind": "predict",
+            "uses": "",
+            "criteria": [
+              {
+                "id": "s1c1k.1",
+                "says": "names a steady pace",
+                "cites": [
+                  "P1"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1c2",
+          "points": [
+            {
+              "id": "s1c2p1",
+              "text": "Idea 2 of Not a race in plain words.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s1c2b1",
+                  "kind": "key_points",
+                  "title": "Three things",
+                  "text": "",
+                  "lines": [
+                    "Content",
+                    "Pronunciation",
+                    "Fluency"
+                  ],
+                  "steps": [],
+                  "headers": [],
+                  "rows": [],
+                  "groups": [],
+                  "highlight": "",
+                  "circle": ""
+                }
+              ]
+            }
+          ],
+          "altAngle": "Picture Not a race as a train that never stops between stations, take 2.",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "Read at a steady pace, not a fast one: hesitations and restarts break fluency. Read this line steadily: Astronomy is a multifaceted scientific discipline."
+          },
+          "examples": [
+            {
+              "id": "s1c2x1",
+              "kind": "passage",
+              "text": "Astronomy is a multifaceted scientific discipline",
+              "media": [],
+              "cites": [
+                "P1"
+              ],
+              "use": "Notice the flow."
+            }
+          ],
+          "check": null
+        }
+      ],
+      "targetCheck": null,
+      "documentQuestions": [
+        {
+          "id": "s1q1",
+          "blockId": "P1",
+          "prompt": "Why does steady reading score better than fast reading?",
+          "chunk": "",
+          "stage": "mastery",
+          "key": {
+            "expected": "Because hesitations and restarts break fluency.",
+            "accept": [
+              "hesitations",
+              "fluency"
+            ],
+            "criteria": [],
+            "cites": [
+              "P1"
+            ]
+          },
+          "media": []
+        }
+      ],
+      "misconceptions": [],
+      "tasks": []
+    },
+    {
+      "id": "s2",
+      "kind": "know",
+      "capability": "Explain why Thought groups matters",
+      "evidence": "Thought groups matters for your score.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Thought groups",
+      "sourceHeading": "Thought groups",
+      "bridge": "One stumble on test day can cost you marks.",
+      "sources": [
+        {
+          "blockId": "P1",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s2c1",
+          "points": [
+            {
+              "id": "s2c1p1",
+              "text": "Idea 1 of Thought groups in plain words.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s2c1b1",
+                  "kind": "note",
+                  "title": "",
+                  "text": "Fluency = steady pace, not speed",
+                  "lines": [],
+                  "steps": [],
+                  "headers": [],
+                  "rows": [],
+                  "groups": [],
+                  "highlight": "",
+                  "circle": ""
+                }
+              ]
+            }
+          ],
+          "altAngle": "Picture Thought groups as a train that never stops between stations, take 1.",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "Read at a steady pace, not a fast one: hesitations and restarts break fluency. Read this line steadily: Astronomy is a multifaceted scientific discipline."
+          },
+          "examples": [],
+          "check": {
+            "id": "s2c1k",
+            "intent": "They say what matters most in Thought groups.",
+            "kind": "predict",
+            "uses": "",
+            "criteria": [
+              {
+                "id": "s2c1k.1",
+                "says": "names a steady pace",
+                "cites": [
+                  "P1"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s2c2",
+          "points": [
+            {
+              "id": "s2c2p1",
+              "text": "Idea 2 of Thought groups in plain words.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s2c2b1",
+                  "kind": "key_points",
+                  "title": "Three things",
+                  "text": "",
+                  "lines": [
+                    "Content",
+                    "Pronunciation",
+                    "Fluency"
+                  ],
+                  "steps": [],
+                  "headers": [],
+                  "rows": [],
+                  "groups": [],
+                  "highlight": "",
+                  "circle": ""
+                }
+              ]
+            }
+          ],
+          "altAngle": "Picture Thought groups as a train that never stops between stations, take 2.",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "Read at a steady pace, not a fast one: hesitations and restarts break fluency. Read this line steadily: Astronomy is a multifaceted scientific discipline."
+          },
+          "examples": [],
+          "check": {
+            "id": "s2c2k",
+            "intent": "They say what matters most in Thought groups.",
+            "kind": "predict",
+            "uses": "",
+            "criteria": [
+              {
+                "id": "s2c2k.1",
+                "says": "names a steady pace",
+                "cites": [
+                  "P1"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "s2c3",
+          "points": [
+            {
+              "id": "s2c3p1",
+              "text": "Idea 3 of Thought groups in plain words.",
+              "cites": [
+                "P1"
+              ]
+            }
+          ],
+          "altAngle": "Picture Thought groups as a train that never stops between stations, take 3.",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "Read at a steady pace, not a fast one: hesitations and restarts break fluency. Read this line steadily: Astronomy is a multifaceted scientific discipline."
+          },
+          "examples": [
+            {
+              "id": "s2c3x1",
+              "kind": "passage",
+              "text": "Astronomy is a multifaceted scientific discipline",
+              "media": [],
+              "cites": [
+                "P1"
+              ],
+              "use": "Notice the flow."
+            }
+          ],
+          "check": null
+        }
+      ],
+      "targetCheck": null,
+      "documentQuestions": [
+        {
+          "id": "s2q1",
+          "blockId": "P1",
+          "prompt": "Why does steady reading score better than fast reading?",
+          "chunk": "",
+          "stage": "mastery",
+          "key": {
+            "expected": "Because hesitations and restarts break fluency.",
+            "accept": [
+              "hesitations",
+              "fluency"
+            ],
+            "criteria": [],
+            "cites": [
+              "P1"
+            ]
+          },
+          "media": []
+        }
+      ],
+      "misconceptions": [],
+      "tasks": []
+    }
+  ],
+  "media": []
+}

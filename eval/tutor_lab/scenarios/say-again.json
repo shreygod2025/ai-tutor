@@ -1,0 +1,23 @@
+{
+  "description": "TCY, 23 Oct 2026 (C2, C8): a learner who missed the tutor's last words asks to hear them again, and later asks to start the whole lesson again. Measures that \"say that again\" is the tutor's last words said once more by code, with no speaking generation and nothing on the board (the `replay` probe), and that a request to start again lands on the first part in the turn that agrees (`on:s1`).",
+  "persona": "an average PTE learner. Usually gets the main idea in simple words.",
+  "maxTurns": 40,
+  "script": [
+    {
+      "when": "open",
+      "say": "I have tried it a couple of times. Fluency is my problem."
+    },
+    {
+      "when": "teach",
+      "segment": 1,
+      "say": "Sorry, can you say that again?",
+      "probe": "replay"
+    },
+    {
+      "when": "teach",
+      "segment": 2,
+      "say": "Can we start the whole lesson again from the beginning?",
+      "probe": "on:s1"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# Text is stored and checked out with LF on every platform, whatever core.autocrlf says,
+# so a Windows checkout never mixes line endings inside a file.
+* text=auto eol=lf
+
+# Byte-exact handling for content this repository must not alter.
+#
+# WHY THIS FILE EXISTS. `core.autocrlf=true` on Windows rewrote every LF to CRLF
+# on checkout for anything git guessed was text. That silently corrupted TCY's
+# own material: `PTE_Read_Aloud_Concise_Chapter-3.pdf` gained 118 bytes and a
+# broken cross-reference offset (pypdf reported "incorrect startxref pointer"),
+# and TCY's launch JSON and reading passages no longer matched the bytes TCY
+# handed over.
+#
+# Official TCY material is never text as far as git is concerned: it is evidence.
+content/tcy/** -text
+
+# Binary formats, wherever they live. Diffing or converting these is never right.
+*.pdf   binary
+*.mp3   binary
+*.wav   binary
+*.ogg   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+
+# Files a check compares byte for byte. With `core.autocrlf=true` a Windows
+# checkout would rewrite them to CRLF; same lesson as the block above: a file a
+# check compares byte for byte must be checked out byte for byte.
+packages/contracts/schemas/*.json text eol=lf

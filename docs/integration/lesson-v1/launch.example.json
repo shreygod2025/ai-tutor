@@ -1,0 +1,14 @@
+{
+  "contractVersion": "tcy.tutor.lesson.v1",
+  "categoryId": "100140",
+  "categoryName": "pte",
+  "topicId": "688557",
+  "topicName": "Read Aloud",
+  "plannerSessionId": "planner-2026-10-07-482913-17",
+  "durationMinutes": 20,
+  "language": "en",
+  "student": {
+    "id": "482913",
+    "name": "Asha Rao"
+  }
+}

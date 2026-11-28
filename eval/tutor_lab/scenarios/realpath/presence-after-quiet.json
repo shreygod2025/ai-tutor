@@ -1,0 +1,31 @@
+{
+  "description": "4 Nov 2026 (85492cd4): the learner stays quiet on an open question until the tutor says on its own that it is listening, then answers after another 32 s of quiet, with the voice as production measured it (a sentence audible 0.83 s after it is sent, a socket opened in 1.5 s, closed by Rumik after 25 s of quiet) and the models at the study's calibration. Rumik would have closed the voice's socket before each; every line the learner hears must find an open one, nothing sent on a closed socket, no silent turn and nothing stale (slo).",
+  "latency": {
+    "voice_first_audio": 0.83,
+    "voice_open": 1.5,
+    "voice_idle_close": 25.0,
+    "model_first_token": 0.9,
+    "model_chunk": 0.009
+  },
+  "steps": [
+    {
+      "do": "say",
+      "text": "I have tried it twice. Fluency is my problem."
+    },
+    {
+      "do": "say",
+      "text": "A steady pace, I think."
+    },
+    {
+      "do": "wait",
+      "when": "floor",
+      "after": 26.0
+    },
+    {
+      "do": "say",
+      "text": "Restarts break the flow, so I keep a steady pace.",
+      "after": 32.0
+    }
+  ],
+  "settle": 10
+}

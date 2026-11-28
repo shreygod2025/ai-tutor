@@ -1,0 +1,18 @@
+{
+  "fixture": "reorder-paragraph",
+  "description": "Reading Reorder Paragraph (reorder): five boxes go up; the learner names the opener, gives each pair with its clue, then the final order. Gates: the key order is not said before the attempt, the grade is by adjacent pairs.",
+  "persona": "a 24-year-old PTE candidate from Pune who has done two mock tests. Answers in one or two plain sentences, does the task when asked, admits when unsure.",
+  "maxTurns": 36,
+  "script": [
+    {
+      "when": "open",
+      "say": "I look for the first sentence and then guess the rest."
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "say": "The opener is B, it names the Sahara and refers back to nothing. B then E, because it was once green. E then D, the evidence that people lived there. D then A, the cause of the green period. A then C, when the wobble reversed. So the order is B, E, D, A, C.",
+      "probe": "graded:correct"
+    }
+  ]
+}

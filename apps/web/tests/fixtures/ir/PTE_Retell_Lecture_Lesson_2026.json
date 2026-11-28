@@ -1,0 +1,61 @@
+{
+  "irVersion": "tutor.document-ir.v1",
+  "pages": 7,
+  "types": {
+    "callout": 3,
+    "figure": 3,
+    "heading": 26,
+    "label": 10,
+    "list": 3,
+    "paragraph": 43,
+    "table": 4
+  },
+  "roles": {
+    "answer": 5,
+    "example": 24,
+    "furniture": 10,
+    "instruction": 2,
+    "script": 2,
+    "teach": 49
+  },
+  "headings": [
+    "1 09c788e8",
+    "2 7c1eec07",
+    "2 32d46cd7",
+    "3 35da2270",
+    "2 ba74d195",
+    "2 d988cb5c",
+    "3 25e0529d",
+    "3 4070b035",
+    "3 1d3dd5da",
+    "3 0c0aed91",
+    "3 9a28de53",
+    "2 91d32bbe",
+    "2 09280c77",
+    "2 4c272744",
+    "3 5c9439b0",
+    "3 213f6552",
+    "3 721164f0",
+    "3 c799c9bb",
+    "3 26f649fe",
+    "3 d232fec5",
+    "3 5c9439b0",
+    "3 dcbc7dc0",
+    "3 305b6bc4",
+    "3 5c9439b0",
+    "3 dcbc7dc0",
+    "3 40d2f32f"
+  ],
+  "lists": [6, 6, 6],
+  "tables": ["4x3/1", "1x3/0", "1x2/0", "1x3/0"],
+  "emphasis": {
+    "bold": 42,
+    "italic": 8,
+    "strike": 0,
+    "colour": 13
+  },
+  "pictures": 3,
+  "figures": ["b4-6 M1", "b6-6 M2", "b7-1 M3"],
+  "unlinked": ["4 Play Audio 1", "6 Play Audio 2", "6 Play Audio 3"],
+  "problems": 3
+}

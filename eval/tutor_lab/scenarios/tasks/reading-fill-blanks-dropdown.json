@@ -1,0 +1,40 @@
+{
+  "fixture": "reading-fill-blanks-dropdown",
+  "description": "Reading Fill in the Blanks, dropdown (fill_blanks with options per gap): the text and the options go up, about three minutes, then one option per gap with a short reason. Gates: the key is not said before the answers, the grade is per gap against its option.",
+  "persona": "a 24-year-old PTE candidate from Pune who has done two mock tests. Answers in one or two plain sentences, does the task when asked, admits when unsure.",
+  "maxTurns": 36,
+  "script": [
+    {
+      "when": "open",
+      "say": "I check the grammar first, then the meaning."
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "item": 0,
+      "say": "absorb, because forests take the rain in.",
+      "probe": "graded:correct"
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "item": 1,
+      "say": "mitigate, it means to reduce the flooding.",
+      "probe": "graded:correct"
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "item": 2,
+      "say": "evaporates, the water goes into the air.",
+      "probe": "graded:correct"
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "item": 3,
+      "say": "treeless, a valley without trees.",
+      "probe": "graded:correct"
+    }
+  ]
+}

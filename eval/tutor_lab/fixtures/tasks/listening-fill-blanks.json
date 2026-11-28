@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 3,
+  "compilerVersion": "2026-11-04.1",
+  "pedagogyVersion": "tcy.tutor.pedagogy.v3",
+  "sourceDigest": "fixture-tasks-listening-fill-blanks",
+  "title": "Listening: Fill in the Blanks",
+  "subtitle": "",
+  "goal": "Catch and repair the missing words of a recording, spelled exactly",
+  "gist": "Preview the gaps for their word class, catch each word as it passes, repair the ending from the grammar, and read the whole text back.",
+  "opening": "",
+  "openingQuestion": "When you type a word you heard, do you check the spelling or trust your ear?",
+  "openingVariants": [],
+  "closing": "",
+  "locale": "en",
+  "sections": [
+    {
+      "blockIds": [
+        "P1"
+      ],
+      "heading": "A Five-Step Method",
+      "treatment": "in_depth",
+      "reason": "What the lesson teaches.",
+      "targetIds": [
+        "s1"
+      ]
+    },
+    {
+      "blockIds": [
+        "P2"
+      ],
+      "heading": "Practice Task 1",
+      "treatment": "through_practice",
+      "reason": "The document's practice tasks.",
+      "targetIds": [
+        "s2"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "s1",
+      "kind": "know",
+      "capability": "Predict a gap's word class before the recording plays",
+      "evidence": "Preview the gaps for their word class, catch each word as it passes, repair the ending from the grammar, and read the whole text back.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "A Five-Step Method",
+      "sourceHeading": "A Five-Step Method",
+      "bridge": "Predict, catch, repair, read back.",
+      "sources": [
+        {
+          "blockId": "P1",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s1c1",
+          "points": [
+            {
+              "id": "s1c1p1",
+              "text": "Before the recording, read each gap and decide what class of word fits it; while it plays, catch the word; afterwards repair the ending from the grammar around it and read the whole text back.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s1c1b1",
+                  "kind": "flow",
+                  "title": "Five steps",
+                  "steps": [
+                    "Preview the gaps",
+                    "Predict the word class",
+                    "Catch the word",
+                    "Repair the ending",
+                    "Read it back"
+                  ]
+                }
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "Before the recording, read each gap and decide what class of word fits it; while it plays, catch the word; afterwards repair the ending from the grammar around it and read the whole text back."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": {
+        "id": "s1k",
+        "intent": "They say what is decided about each gap before the recording plays.",
+        "kind": "explain",
+        "uses": "",
+        "criteria": [
+          {
+            "id": "s1k.1",
+            "says": "Names the word class",
+            "cites": [
+              "P1"
+            ]
+          }
+        ]
+      },
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": []
+    },
+    {
+      "id": "s2",
+      "kind": "perform",
+      "capability": "Fill five gaps from one hearing and spell each word",
+      "evidence": "One recording, five gaps, each word spelled back.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Practice Task 1",
+      "sourceHeading": "Practice Task 1",
+      "bridge": "Your turn.",
+      "sources": [
+        {
+          "blockId": "P2",
+          "role": "practice"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s2c1",
+          "points": [
+            {
+              "id": "s2c1p1",
+              "text": "The gapped text goes up first; the recording plays once; then each word, spelled.",
+              "cites": [
+                "P2"
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P2"
+            ],
+            "text": "The gapped text goes up first; the recording plays once; then each word, spelled."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": null,
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": [
+        {
+          "id": "s2k1",
+          "kind": "fill_blanks",
+          "role": "practice",
+          "heading": "8. Practice Task 1",
+          "instruction": "You will hear a recording. Type the missing words in each blank.",
+          "procedure": "Tutor: Show the gapped text and ask the student to predict the word class of each blank. Then play audio 2, and ask for the final words. Ask the student to spell them. Check and tell the student whether they are right or wrong.",
+          "stimulus": {
+            "kind": "recording",
+            "media": [
+              "lfib-audio-2"
+            ],
+            "text": "Cities that want to (1) ________ to a warmer climate must change their (2) ________ layout. Planners who ignore the (3) ________ of heat on older buildings will have to (4) ________ every street again, and new (5) ________ will follow.",
+            "hiddenText": "Cities that want to adapt to a warmer climate must change their physical layout. Planners who ignore the consequences of heat on older buildings will have to evaluate every street again, and new regulations will follow."
+          },
+          "items": [
+            {
+              "id": "s2k1i1",
+              "prompt": "(1)",
+              "key": "adapt"
+            },
+            {
+              "id": "s2k1i2",
+              "prompt": "(2)",
+              "key": "physical"
+            },
+            {
+              "id": "s2k1i3",
+              "prompt": "(3)",
+              "key": "consequences"
+            },
+            {
+              "id": "s2k1i4",
+              "prompt": "(4)",
+              "key": "evaluate"
+            },
+            {
+              "id": "s2k1i5",
+              "prompt": "(5)",
+              "key": "regulations"
+            }
+          ],
+          "timing": {
+            "previewSeconds": 7
+          },
+          "responseMode": "blanks",
+          "reveal": "after_answers",
+          "focus": [
+            "Predict the word class before the audio",
+            "Repair the ending from the grammar, not the sound"
+          ],
+          "scoring": "One point per blank; spelling must be exact.",
+          "feedbackHint": "Feedback move: if the student says consequence, ask whether the grammar around the gap wants one or many.",
+          "paragraphIds": [
+            "P2"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": [
+    {
+      "id": "lfib-audio-2",
+      "kind": "audio",
+      "assetId": "fixture-lfib-2",
+      "title": "Play Audio 2",
+      "about": "Cities that want to adapt to a warmer climate must change their physical layout. Planners who ignore the consequences of heat on older buildings will have to evaluate every street again, and new regulations will follow."
+    }
+  ]
+}

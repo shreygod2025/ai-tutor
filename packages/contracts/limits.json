@@ -1,0 +1,1127 @@
+{
+  "$comment": "SINGLE SOURCE OF TRUTH for every tunable constant in this repo. Import these numbers from @tutor/contracts (TS) or tutor_agent.limits (Python) â€” never retype them. .agents/hooks/verify-limits.py fails the build when a value here reappears as a bare literal in code, or when an enum here drifts from its Zod/Pydantic counterpart.",
+  "jwt": {
+    "maxTtlSeconds": 120,
+    "clockToleranceSeconds": 5,
+    "jtiCacheTtlMs": 125000
+  },
+  "livekit": {
+    "$commentTokenTtl": "How long a session's access cookie and LiveKit token are good for, from the launch: longer than the session's safety stop (session.safetyStopMinutes, 90 minutes) plus the time before the learner joins (10 minutes more), so a reload or a rejoin late in a long lesson still works.",
+    "tokenTtlSeconds": 6000,
+    "emptyTimeoutSeconds": 300,
+    "departureTimeoutSeconds": 20,
+    "$commentPrepareRoom": "How long a room whose tutor job prepares a lesson stays open with no learner in it. LiveKit counts a tutor job as no one: a room it waits in alone closes emptyTimeout seconds after the room was made, and the job is cancelled mid-compile. Two rooms are such rooms: a prepare job's (prepareRoomNameTemplate), and a session's while its lesson is still being prepared, since the learner joins only once Start lesson is offered, when the lesson is ready. The value is the longest preparation the timeouts allow, with margin: a picture described (lesson.prepare.describeTimeoutSeconds), then each of the compile's stages, which run one after another, to its full timeout (lesson.compile.timeoutSeconds: pictureFacts, plan, openingWrite, opening, author, review, pictureReview), 3960 seconds in all; 4500 leaves nine minutes over. A test holds it at or above that sum. A worker that dies mid-preparation is replaced through the lease (lesson.prepare.leaseSeconds), never through this timeout, and a worker that finds another preparing its lesson waits this long for it.",
+    "prepareRoomEmptyTimeoutSeconds": 4500,
+    "maxParticipants": 4,
+    "roomNameTemplate": "tenant_{tenantId}__sess_{sessionId}",
+    "prepareRoomNameTemplate": "prepare__{version}",
+    "studentIdentityTemplate": "student_{studentId}",
+    "$commentAgentName": "The dispatch name the worker registers under and the web app dispatches to; LIVEKIT_AGENT_NAME overrides it on both.",
+    "agentName": "tutor"
+  },
+  "session": {
+    "bargeInMsTarget": 300,
+    "launchContractVersion": "tcy.tutor.launch.v1",
+    "secondsPerMinute": 60,
+    "$commentSafetyStop": "A lesson takes the time it needs: it ends when it is done, when the learner stops or leaves, or at this safety stop, counted from the learner's first join. The stop is a guard against a session left running, never a lesson budget: a long document taught at depth, with the learner's own questions, runs well past an hour, so the stop is 90 minutes. The launch's durationMinutes is the client's planned length; it is recorded and paces nothing. With lesson.pace.recapReserveSeconds left before the stop the lesson goes to its recap, and the goodbye follows at the stop.",
+    "safetyStopMinutes": 90,
+    "greetingDelaySeconds": 0.6,
+    "$commentFarewell": "Every way a lesson ends (finished, the safety stop, cost cap, a pricing error) says goodbye first; the goodbye is waited for at most farewellTimeoutSeconds before the room closes. Silence ends nothing of the lesson's own: a learner who does not answer is waited for until the room's own idle timeout.",
+    "farewellTimeoutSeconds": 20,
+    "$commentEndGrace": "Once a lesson is ending no new turn starts; a sentence the tutor is in the middle of is let finish for at most endGraceSeconds before the closing line that fits the cause is said.",
+    "endGraceSeconds": 6,
+    "$commentControlDeadline": "Pause, resume, a barge-in, Exit and the learner going away and coming back run on the session's control lane, which never waits on lesson work or on storage: each reaches the browser within controlDeadlineMs of arriving, and one that does not is logged control_late. The ending runs as its own task, outside every lane. A presence line is not control: the line that answers the learner on an open question is lesson work for their turn, on the turn lane, dropped if they speak again first; the quiet period's line is said from its own timer, behind no lane.",
+    "controlDeadlineMs": 500,
+    "lessonCompleteLeaveMs": 1600,
+    "streamSyncChunkMs": 300,
+    "guide": {
+      "planTimeoutSeconds": 20,
+      "maxStepsPerConcept": 8,
+      "maxCachedGuides": 16,
+      "maxTitleChars": 80,
+      "maxTextChars": 320
+    },
+    "tutorJoinTimeoutSeconds": 12,
+    "$commentLessonStatus": "An uploaded document is compiled by the worker before the learner joins; the browser shows Start lesson only once the worker has reported the lesson ready, polling the bootstrap every pollMs, and shows the failure otherwise (TCY demo feedback: a new PDF left the learner on a silent slide). maxErrorChars bounds the failure text the worker reports.",
+    "lessonStatus": { "pollMs": 2000, "maxErrorChars": 300 },
+    "$commentStartCard": "The Start lesson card stays up, saying what is happening (the document being prepared, the tutor joining), until the tutor's voice is heard: the waiting happens on the card, however long, and the board appears with the hello. Past startCardMaxSeconds the card adds that it is taking longer than usual; it never gives way to an empty board.",
+    "startCardMaxSeconds": 30,
+    "tutorRedispatchMaxAttempts": 3,
+    "tutorRedispatchMinIntervalSeconds": 8,
+    "$commentJournal": "The turn journal (session_turns, written through paths.sessionTurns): every learner and tutor turn of a session in full, the one record the lesson's memory and an operator read. The worker appends it off the turn lane and never waits for it: it keeps at most maxBufferedTurns unsent rows, posts at most maxBatchTurns at a time and never a body over materials.maxJsonBytes, once flushSeconds have passed or a batch is full, retries a failed post after retrySeconds doubling to maxRetrySeconds, gives a post requestTimeoutSeconds, and at the session's end waits at most closeSeconds for what is left. Each worker that claims a session numbers its turns from (leaseGeneration - 1) * turnIdsPerLease, so a replacement worker never reuses a turn id an earlier one journalled.",
+    "journal": {
+      "maxBufferedTurns": 2000,
+      "maxBatchTurns": 25,
+      "flushSeconds": 2,
+      "retrySeconds": 1,
+      "maxRetrySeconds": 30,
+      "requestTimeoutSeconds": 10,
+      "closeSeconds": 10,
+      "turnIdsPerLease": 1000000
+    },
+    "htmlIngestion": {
+      "allowedHosts": [
+        "www.tcyonline.com"
+      ],
+      "fetchTimeoutMs": 15000,
+      "maxResponseBytes": 1048576
+    },
+    "providers": {
+      "$comment": "The tutor's stack, one provider per role. config.py reads it; the plugins build it; keys stay in the environment. A launch's preferences may pick the model (enums.llmProvider) and the speaker (enums.rumikVoice) for one session; otherwise these apply.",
+      "speechIn": {
+        "$comment": "Sarvam Saaras: the realtime socket during the lesson (tuned by session.sarvam), the batch model for a lesson recording at preparation and for VAD-gated segments.",
+        "provider": "sarvam",
+        "realtimeModel": "saaras:v3-realtime",
+        "batchModel": "saaras:v4",
+        "gating": {
+          "$comment": "stream: the realtime socket meters every second of the learner's audio it is sent, which is all of it while their microphone is live and the lesson is not holding it off (session.sarvam.sttQuietCloseSeconds). vad (opt-in, STT_GATING=vad): a local Silero VAD sends only the learner's speech segments to the batch model, so STT bills speech seconds; each request is bounded by requestTimeoutSeconds, a segment by maxSegmentSeconds, and the false-interruption window outlasts the utterance plus one batch round trip.",
+          "default": "stream",
+          "modes": ["stream", "vad"],
+          "requestTimeoutSeconds": 4,
+          "maxSegmentSeconds": 12,
+          "falseInterruptionSeconds": 4
+        }
+      },
+      "llm": {
+        "$comment": "DeepSeek through its OpenAI-compatible endpoint: Fast, the lesson's spoken turns for a session that picks it, and for a launch that names no model. Thinking stays disabled; it spends seconds of reasoning before the first spoken token. DEEPSEEK_MODEL and DEEPSEEK_THINKING override per deployment. maxOutputTokens is DeepSeek's own ceiling on one reply: a compile run on DeepSeek (session.providers.prepare) asks each stage for at most this many, whatever lesson.compile.maxOutputTokens allows Claude.",
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "baseUrl": "https://api.deepseek.com/v1",
+        "thinking": "disabled",
+        "thinkingModes": ["disabled", "enabled"],
+        "maxOutputTokens": 7200,
+        "$commentAlternatives": "The other enums.llmProvider members a session may pick, with the model each one runs. Anthropic is Expert, the model the home page starts a lesson on: Claude Sonnet 5.5. `thinking` is sent as the request's thinking type: claude-sonnet-5-5 rejects 'disabled' and takes 'between_tools', which is thinking off (the tutor holds no tools), accepted at effort high or below; with no reasoning before the reply, the first token comes in about a second and effort sets how considered the turn is. ANTHROPIC_MODEL overrides the model per deployment and must have a cost.modelRates row; a key made at organisation level also needs ANTHROPIC_WORKSPACE_ID. The lesson's preparation runs on session.providers.prepare, whichever model a session picks.",
+        "alternatives": {
+          "anthropic": {
+            "model": "claude-sonnet-5-5",
+            "effort": "medium",
+            "thinking": "between_tools"
+          }
+        }
+      },
+      "prepare": {
+        "$comment": "The model that prepares a lesson, once per document version, for every learner: the compile's calls (lesson.compile), the descriptions of the document's pictures and the naming of a chart's features (lesson.prepare), and a picture a learner shares in a lesson. It is the most capable model, whatever model a session teaches on: a plan is made once and taught to everyone, so its quality is worth more than its seconds. Claude Opus 5.5 cannot turn thinking off: thinking is adaptive and each stage sets its effort (lesson.compile.effort, lesson.prepare.effort), and every output budget holds the reasoning as well as the reply. A request a safety classifier declines is run again by the API on its default fallback model (fallbacks). PREPARE_LLM_PROVIDER (an enums.llmProvider member) and PREPARE_LLM_MODEL override per deployment; deepseek prepares on session.providers.llm's model, at its own output ceiling.",
+        "provider": "anthropic",
+        "model": "claude-opus-5-5",
+        "thinking": "adaptive",
+        "fallbacks": "default"
+      },
+      "speechOut": {
+        "$comment": "Rumik Mulberry over its streaming session; the speaker is one of enums.rumikVoice.",
+        "provider": "rumik",
+        "sessionUrl": "https://silk-api.rumik.ai/v1/tts/ws-connect",
+        "model": "mulberry",
+        "speaker": "siya",
+        "$commentSpeakerGender": "Whose voice the tutor speaks in: every enums.rumikVoice speaker is a woman's. TUTOR_SYSTEM tells the tutor to speak as one, so in Hindi and Hinglish its own verbs and adjectives take this gender's forms ('main samjhati hoon'), and to address the learner without gender-marked forms. lesson/prompts.py knows \"female\" and \"male\"; a build whose voice is a man's sets \"male\".",
+        "speakerGender": "female",
+        "$commentDescription": "One voice for the whole lesson (TCY demo feedback: the accent drifted when the description changed turn by turn): warm, clear and expressive, its accent words kept word for word in every description below. The turn's TONE sets its pace (paceByTone); it changes the description only when descriptionsByMoment is enabled.",
+        "description": "A warm, clear and expressive young female Indian English tutor who loves what she teaches. A smile in her voice: her pitch rises on the key words and she sounds genuinely pleased when the student gets something. Clear, consistent Indian English accent from the first word to the last. A natural, conversational pace, never rushed and never slow: short sentences, a small pause before a key word. She sounds the same in every sentence of the lesson.",
+        "$commentDescriptionsByMoment": "Tried once, off by default (owner, 12 Nov 2026): with enabled true, the greeting and every turn whose tone energeticTones lists are said in energetic, every other turn in calm. Both carry the base description's accent words unchanged, so whether the accent holds can be judged by ear before it is turned on (a description switched per turn drifted it before). Off, description is the voice for the whole lesson.",
+        "descriptionsByMoment": {
+          "enabled": false,
+          "energeticTones": ["opening", "excited", "celebrate", "playful"],
+          "energetic": "A bright, energetic young female Indian English tutor who loves what she teaches. A big smile in her voice, lively and expressive: her pitch rises on the key words. Clear, consistent Indian English accent from the first word to the last. Lively but never rushed: short sentences, a small pause before a key word. She sounds the same in every sentence of the lesson.",
+          "calm": "A calm, warm and patient young female Indian English tutor who loves what she teaches. Steady and gentle, her pitch rising softly on the key words. Clear, consistent Indian English accent from the first word to the last. Slow and clear: short sentences, a small pause before a key word. She sounds the same in every sentence of the lesson."
+        },
+        "sampleRate": 24000,
+        "timeoutSeconds": 30,
+        "$commentRequestRetries": "A turn is synthesised one sentence per request. A request that fails in a way Rumik or the connection calls retryable before it returned any audio is sent again, requestRetries times; once a byte of it was played it never is, since a second request would say the sentence twice.",
+        "requestRetries": 1,
+        "maxTextChars": 2000,
+        "maxBufferBytes": 16777216,
+        "$commentIdleRefresh": "Rumik closes a socket that has carried no synthesis for about 25 s, its heartbeat notwithstanding (logs of 3 Nov 2026: every sentence sent again came after 23 s or more of quiet, none after less than 20 s), and its protocol has no message that counts as activity without synthesising. A request that meets the closed socket opens a fresh one before its sentence can go: about 0.3 s locally, 1.5 s from production's region. So the voice keeps its own socket fresh, whatever the tutor says next and whoever starts it: one keeper per voice (rumik_tts.TTS) replaces the pooled socket once it has been idle for idleRefreshSeconds with no request in flight. The new socket is opened beside the old one, which Rumik has not closed yet and a request arriving meanwhile still uses, then takes its place; the old one is closed once no request holds it. That is at most 60 / idleRefreshSeconds openings per idle minute and two sockets per session for the moment of a swap. A refresh that fails leaves the old socket in the pool and is not tried again until the voice has spoken.",
+        "idleRefreshSeconds": 20,
+        "$commentAgeRefresh": "LiveKit's pool replaces a socket older than its maximum age (300 s in livekit-plugins-rumik-ai 0.2.2) on the path of the request that next needs it. The keeper replaces the idle pooled socket once it is ageRefreshSeconds old, which leaves the pool's maximum room for a long reply synthesised back to back and an opening; the voice refuses a value at or above that maximum.",
+        "ageRefreshSeconds": 225,
+        "$commentPace": "Mulberry has no speed or pause control and returns each sentence with no pause after it, so a silence follows every sentence: the turn's tone's sentenceGapMs (paceByTone), else sentenceGapMs. sayAs respells, for the voice only, what it reads wrongly from the spelling (whole words, matched in any case and given the case they were written in); captions and the board keep the real spelling.",
+        "sentenceGapMs": 250,
+        "$commentPaceByTone": "The moment a turn is spoken in sets its pace (owner, 12 Nov 2026: energetic at the start, calm during questions and deeper explanation): sentenceGapMs of silence after each sentence, and pauseMs before the question a turn hands over on and the first point of a new part (voice_pauses). opening is the greeting, said before any turn has a tone. The opening and the brisk tones have shorter silences; teaching, questions and support (cheerful, calm, encourage, empathetic) longer ones. Every gap stays above character.returnToRestMs, so the voice meter still hears each sentence start on its own. A tone with no entry takes sentenceGapMs and pause.ms. Calm is only a touch slower than cheerful (owner, 12 Nov 2026: the first calm sample, 320 ms gaps and 640 ms before a question with an 'unhurried' voice, was far too slow).",
+        "paceByTone": {
+          "opening": { "sentenceGapMs": 225, "pauseMs": 440 },
+          "excited": { "sentenceGapMs": 225, "pauseMs": 440 },
+          "celebrate": { "sentenceGapMs": 225, "pauseMs": 440 },
+          "playful": { "sentenceGapMs": 225, "pauseMs": 440 },
+          "cheerful": { "sentenceGapMs": 250, "pauseMs": 500 },
+          "encourage": { "sentenceGapMs": 260, "pauseMs": 515 },
+          "empathetic": { "sentenceGapMs": 260, "pauseMs": 515 },
+          "calm": { "sentenceGapMs": 265, "pauseMs": 525 }
+        },
+        "sayAs": {
+          "Read Aloud": "Reed Aloud"
+        },
+        "$commentAcronyms": "Before the voice only, like sayAs (speech_units.VoiceSpelling; TCY #28): a word of minLetters to maxLetters capital letters among words that are not all capitals is spelt letter by letter, so 'PTE' is said 'P T E' and 'DE' 'D E'; one saidAsWords lists is said as a word. A run of words in capitals (a heading said as written) is left as it is. Captions and the board keep the written form.",
+        "acronyms": {
+          "minLetters": 2,
+          "maxLetters": 5,
+          "saidAsWords": ["IELTS", "TOEFL", "NASA", "NATO", "OK", "COVID", "FIFA", "OPEC"]
+        },
+        "$commentPause": "A longer silence, pause.ms, comes before the question a turn hands over on and before the first point of a new part of the lesson (TCY, 1 Oct 2026: 'more natural pauses between sections'; half a second, the owner's choice on 5 Oct). The lesson names the sentence by its first keyWords plain words (at least minKeyWords, or it is too vague to match); the voice plays the silence when it meets that sentence. At most maxPending are remembered, each for expireSeconds.",
+        "pause": { "ms": 500, "keyWords": 4, "minKeyWords": 2, "maxPending": 8, "expireSeconds": 40 },
+        "$commentClock": "Mulberry returns no word timings, but every byte of a turn's audio passes through the worker, so each sentence's start (after its pause) and end (its PCM at sampleRate) are measured and put on the audio as timed text; LiveKit's transcript synchronizer paces the captions by them. A board marker is drawn when its sentence is heard: the playout clock's time for the sentence's start, or the moment its first word was released when the voice placed no sentence, plus playoutLeadMs, the time from the worker's audio output to the learner's ear (the source queue, the network and the browser's jitter buffer), measured at about 200 ms on 19 Oct 2026. The browser draws a board on a silent segment the moment it arrives, so this lead is applied in the worker only.",
+        "playoutLeadMs": 200,
+        "$commentMinFlushChars": "A clause end sends the buffered speech to the voice only once it holds this many characters; a shorter request costs a round trip and saves no time.",
+        "minFlushChars": 30,
+        "tones": {
+          "$comment": "The moment a turn is spoken in: it sets the voice's pace (paceByTone above) and goes to the log and the dev trace; the description stays `description` above unless descriptionsByMoment is enabled (Mulberry has no tone tag; switching descriptions per turn drifted the accent). Code-owned beats take byBeat. On every other turn the model proposes one with a 'TONE: <name>' header line and code keeps it only when `allowed` lists it for that situation (a graded turn is keyed by code's verdict, a teaching turn by `teach`, the wrap-up by `recap`, anything else by `reply`); the FIRST name in each list is what code uses when the model proposes nothing usable. celebrate is listed under correct only, the voice twin of the praise gate.",
+          "default": "cheerful",
+          "presets": {
+            "cheerful": {
+              "when": "your normal lesson voice"
+            },
+            "celebrate": {
+              "when": "only for an answer you marked correct"
+            },
+            "encourage": {
+              "when": "the learner got it wrong, is unsure, confused or frustrated"
+            },
+            "calm": {
+              "when": "a question you put to them, a careful explanation of something hard, or a learner who was rude, disrespectful or abusive (then reply briefly and respectfully, never scold, and lead back to the lesson)"
+            },
+            "excited": {
+              "when": "the start of the lesson, or a big moment: starting something new, a key trick, a learner who is on fire"
+            },
+            "playful": {
+              "when": "the learner joked or was cheeky, or a light, fun moment"
+            },
+            "empathetic": {
+              "when": "the learner shared a worry, nerves or a struggle"
+            }
+          },
+          "byBeat": {
+            "reask": "encourage",
+            "probe": "encourage",
+            "clarify": "encourage"
+          },
+          "allowed": {
+            "correct": [
+              "celebrate",
+              "excited",
+              "cheerful",
+              "playful",
+              "calm"
+            ],
+            "partial": [
+              "encourage",
+              "empathetic",
+              "calm"
+            ],
+            "incorrect": [
+              "encourage",
+              "empathetic",
+              "calm"
+            ],
+            "question": [
+              "cheerful",
+              "excited",
+              "playful",
+              "encourage",
+              "empathetic",
+              "calm"
+            ],
+            "teach": [
+              "cheerful",
+              "excited",
+              "playful",
+              "empathetic",
+              "calm"
+            ],
+            "recap": [
+              "cheerful",
+              "excited",
+              "empathetic",
+              "calm"
+            ],
+            "reply": [
+              "cheerful",
+              "excited",
+              "playful",
+              "empathetic",
+              "encourage",
+              "calm"
+            ]
+          },
+          "headerHoldChars": 24
+        }
+      }
+    },
+    "sarvam": {
+      "$comment": "Speech in: how the Sarvam Saaras realtime recogniser (session.providers.speechIn) listens. ttsLanguageByLocale maps a lesson locale to the BCP-47 code the recogniser and the voice are pointed at.",
+      "ttsLanguageByLocale": {
+        "en": "en-IN",
+        "hi": "hi-IN",
+        "mixed": "hi-IN"
+      },
+      "sttSampleRateHz": 16000,
+      "$commentQuiet": "The realtime socket is open only while the learner's audio reaches it (plugins/realtime_stt.py). No audio reaches it while the lesson holds the microphone off (paused, the browser away, a recording playing), while the learner has muted it, and before they join. After sttQuietCloseSeconds with no audio the socket is ended gracefully, and the next audio opens a new one; nothing is sent or billed meanwhile (Sarvam bills the audio it processes, cost.calculator.sarvamInrPerAudioHour). It is half the 60 s after which Sarvam itself closes a socket that has had no audio (error inactivity_timeout, status 408), which is a quiet too and never counted as a recogniser failure.",
+      "sttQuietCloseSeconds": 30,
+      "sttMinSpeechSeconds": 0.2,
+      "sttMinSilenceSeconds": 0.3,
+      "sttPrefixPaddingSeconds": 0.3,
+      "endpointingMinSeconds": 0.25,
+      "endpointingMaxSeconds": 1.5,
+      "$commentInterruption": "A learner who speaks to the tutor takes the floor: interruptionMinWords clear words after interruptionMinSeconds of speech. Clear, because a transcript is counted only once the noise drops ($commentNoise) have let it through: an 'hmm', a transcript of backchannels only, a language the lesson does not speak and a guess of at most noiseMaxWords words the recogniser is unsure of never count, so the two words are two the recogniser is sure of. Two, because one stray word took the floor: a lone 'problem', heard 0.9 s into a tutor turn with no voice the detector called speech, stopped the tutor and was answered as the learner's turn (TCY, 6 Nov 2026, session c63a6205), and with one word a TV or another voice in the room, which the voice detector cannot tell from the learner (vadActivationThreshold), took the floor on any single word the recogniser was sure of. The cost is the second word: the floor goes when the recogniser has heard it, about a word after the first (TCY, 6 Nov 2026: five of the six barge-ins came 0.8 to 2.2 s after the learner's voice began, each at the recogniser's first word or two). A lone word over the tutor ('Stop', 'Wait') does not stop it: LiveKit keeps the word, which joins the learner's next words, and those take the floor; the pause button stops the tutor at once. interruptionMinSeconds is 0.4: one word after 0.3 s stopped the tutor on a breath, a cough or an 'hmm' (TCY, 1 Oct 2026: 'the tutor stops in the middle of a sentence'), two words after 0.5 s left it talking over a learner who had started to speak (same review: 'it continues talking and does not listen immediately'). A pause that is no interruption ends by itself: when the words that paused the tutor bring no transcript that reaches the lesson and no turn within LiveKit's false-interruption window after the voice stops (its default, 2 s, while the realtime stream listens; speechIn.gating.falseInterruptionSeconds when gated), and no end-of-turn decision is still open, the voice resumes where it paused. A transcript that reaches the lesson ends the paused speech, and nothing here resumes it after one.",
+      "interruptionMinSeconds": 0.4,
+      "interruptionMinWords": 2,
+      "$commentFade": "A stopped voice trails off instead of being chopped: the first interruptionFadeMs of the audio that was about to play is played with its volume ramped down to nothing (TCY, 1 Oct 2026: 'the voice cut-off can feel abrupt'). It sits inside the 200 ms LiveKit keeps queued, so nothing new is said. 0 turns the fade off.",
+      "interruptionFadeMs": 160,
+      "$commentNoise": "Background noise must not take the floor from the tutor. The local voice detector (Silero) calls a frame speech at vadActivationThreshold and holds a started utterance down to 0.15 below it, Silero's own default of 0.5, so a frame it is unsure of does not open an utterance and does not end one. It tells sound from speech, not one voice from another: on a 44 s TV chatter clip (two programme voices, a speaker's band, a room's echo, music under them) it heard speech for 39.6 to 40.6 s at every level from -36 to -20 dBFS and every threshold from 0.5 to 0.7, and none in music, clatter or a fan at any of them; against 0.6, 0.65 shortened a learner's spoken line by at most 0.07 s and moved the moment its interruption clock reached interruptionMinSeconds by at most 0.04 s (SAPI lines at -20 and -32 dBFS). Background speech is kept off the floor by the clear words an interruption needs ($commentInterruption) and by the browser's own echo cancellation and noise suppression. A transcript with no letters is nothing heard and is dropped whenever it arrives. Every other drop applies only while the tutor is speaking (physical: noise taking the floor): a transcript made only of noiseSounds and backchannels, one the recogniser labelled with a language the lesson does not speak (a song in the next room), or one of at most noiseMaxWords words with a language-ID confidence under noiseMinLanguageConfidence. Once the floor is the learner's, every transcript reaches the model, which reads it (user decision, 18 Oct 2026: 'so' or 'theek hai' to a question is an answer; no lesson language and no word of the learner's decides). sttPromptMaxChars bounds the terminology hint the lesson gives the recogniser (its titles and board words) so exam terms are heard as written.",
+      "vadActivationThreshold": 0.65,
+      "noiseMaxWords": 2,
+      "$commentBackchannels": "Words a learner makes while listening ('I', 'Okay', 'I mean', 'so', 'toh'), heard over the tutor's own voice through the speakers: a transcript made only of these is not a barge-in and is dropped while the tutor speaks, like an 'hmm'. It is a turn like any other once the floor is the learner's: what it means there is the model's reading.",
+      "backchannels": ["i", "i'm", "okay", "ok", "mean", "achha", "accha", "theek", "hai", "so", "um", "uh", "well", "like", "actually", "basically", "toh", "matlab"],
+      "noiseSounds": ["hmm", "hm", "hmmm", "mm", "mmm", "mhm", "um", "umm", "uh", "uhh", "er", "erm", "ah", "aah", "huh", "oh"],
+      "noiseMinLanguageConfidence": 0.5,
+      "sttPromptMaxChars": 560,
+      "turnModelMaxEndpointingSeconds": 1.2
+    },
+    "learningObservation": {
+      "confidenceMin": 0,
+      "confidenceMax": 1,
+      "summaryMaxChars": 280,
+      "evidenceMaxChars": 500,
+      "maxEvidenceUtterances": 4,
+      "recommendedNextActionMaxChars": 280,
+      "maxPerSummary": 12
+    },
+    "llm": {
+      "$comment": "One tutor turn's model call. maxOutputTokens is a ceiling that must never cut a turn short (a worked solution with its board notes, a deep answer to a learner's why), not a length budget: the card asks for the length, and the reply is billed by what it uses.",
+      "maxOutputTokens": 4000,
+      "requestTimeoutSeconds": 30,
+      "maxRetries": 2,
+      "retryIntervalSeconds": 1,
+      "$commentFallback": "Extra attempts per model that the output reservation budgets for, beyond maxRetries; the lesson runs one model client, so 0.",
+      "fallbackMaxRetriesPerModel": 0,
+      "$commentUnrecoverable": "LiveKit's AgentSession closes the session after more than maxUnrecoverableErrors unrecoverable errors in a row from the model, the voice or the recogniser; the lesson ends itself at that many (session_end.ProviderErrorRun: model_down, voice_unavailable, hearing_down), saying why. A recogniser error is unrecoverable only while the learner's words are owed: their voice was heard (the session's voice detector) and no words have come back since. A quiet socket is not an error at all.",
+      "maxUnrecoverableErrors": 6,
+      "$commentLostTurn": "A tutor turn whose speech failed at the voice provider was never heard. The lesson says its point and its question again, at most lostTurnMaxRetries times in a row, so a provider hiccup is never a silent room.",
+      "lostTurnMaxRetries": 2,
+      "spokenErrorCooldownSeconds": 20,
+      "maxChatHistoryItems": 24
+    },
+    "slides": {
+      "inkCharsPerSecond": 14,
+      "minQuizOptions": 2,
+      "maxQuizOptions": 12,
+      "maxStudentTextChars": 500
+    },
+    "blueprint": {
+      "maxSources": 24,
+      "$commentMaxContextChars": "Bound on a reading source's text and ids as the LESSON_CURSOR envelope carries them; the launch itself travels by reference (mintRoomToken sends sessionId only) and the worker reads it back over the session context route.",
+      "maxContextChars": 120000,
+      "$commentMaxDuration": "The longest planned length a launch may state (durationMinutes): the session's safety stop. It paces nothing.",
+      "maxDurationSeconds": 5400,
+      "maxIdChars": 128,
+      "dispatchVersion": "tcy.tutor.reference.v1"
+    },
+    "media": {
+      "maxAssets": 24,
+      "maxAudioBytes": 33554432,
+      "maxImageBytes": 8388608,
+      "$commentEmbedded": "A picture drawn on a PDF page is stored with the lesson like a linked image and counts towards maxAssets: a plain JPEG the document embeds is stored as the JPEG it is, any other picture as PNG, and one over maxImageBytes is stored smaller (as JPEG when it has no transparency, scaled down until it fits). One whose shorter side is under embeddedImageMinSide pixels is an icon or a bullet, not lesson material, and is left out (TCY, 1 Oct 2026: images in the lesson document were not shown on the whiteboard).",
+      "embeddedImageMinSide": 96,
+      "$commentFigure": "A picture the document draws as vector graphics (a chart, a process diagram, a map of lines and shapes) is rendered to a PNG when the PDF is published and stored like an embedded picture (TCY D16, 26 Oct 2026: pictures drawn as vectors were not shown). A figure is a cluster of painted shapes, each within figureGap points of the next, with at least figureMinShapes shapes, at least one of them drawn (a slanted line, a polygon, a curve that is not a rounded box or an ellipse) or figureMinShapes empty bars on one baseline; both its sides are at least figureMinSide points, and the words inside cover at most figureMaxTextShare of its area. Frames, table grids, rules and background boxes alone are never a figure, and neither is drawing over an embedded picture: the picture stands for it. A short label within figureGap points of a figure belongs to it. The figure is rendered at figureRenderScale pixels per point, scaled down to at most figureMaxPixels pixels; figureMinSide points at that scale clears embeddedImageMinSide. Its labels leave the page text, since they are in the picture; its sentences stay.",
+      "figureMinShapes": 3,
+      "figureMinSide": 48,
+      "figureGap": 6,
+      "figureMaxTextShare": 0.25,
+      "figureRenderScale": 2,
+      "figureMaxPixels": 4194304,
+      "readyTimeoutSeconds": 8,
+      "$commentReadyWait": "A picture is on the learner's screen before the tutor talks about it. The first audio of a turn that shows a picture (its step's, its task's, or the next step's a turn goes on to) waits for the browser's media_ready receipt for it, or its media_error; the model's generation is never held, only the voice's first sound. The wait is a physical limit, the bytes have to arrive: at most readyWaitMs after the picture went up, after which the tutor speaks anyway and the brain log says so (media what=shown before_speech=false). A picture up longer than that never holds a later turn.",
+      "readyWaitMs": 1400,
+      "fetchTimeoutMs": 20000,
+      "maxTotalBytes": 67108864,
+      "imageMimeTypes": [
+        "image/png",
+        "image/jpeg",
+        "image/webp"
+      ],
+      "audioMimeTypes": [
+        "audio/mpeg",
+        "audio/wav",
+        "audio/ogg",
+        "audio/mp4"
+      ]
+    }
+  },
+  "materials": {
+    "$comment": "The lesson PDF's bounds (pages and extracted characters), the JSON body cap of the service routes, and the worker's lesson checkpoint policy.",
+    "maxPdfPages": 40,
+    "maxExtractedChars": 50000,
+    "maxJsonBytes": 262144,
+    "checkpoint": {
+      "schemaVersion": "tcy.tutor.checkpoint.v1",
+      "maxPayloadBytes": 262144,
+      "requestTimeoutSeconds": 10,
+      "maxAttempts": 3,
+      "retrySeconds": 1,
+      "$commentMinInterval": "The worker's one checkpoint writer writes a background change (a usage tick, ink on the board, the cursor) at most once per minIntervalSeconds, the newest state each time; a turn's boundary (an accepted decision, a turn's end, a learner turn, a pause) and the session's end are written at once.",
+      "minIntervalSeconds": 5,
+      "leaseSeconds": 30,
+      "$commentIdempotency": "Every checkpoint operation leaves a receipt that answers the same operation sent again (a retry of a request whose answer was lost). A session keeps its latest maxIdempotencyEntries; the retention sweep deletes any older than idempotencyRetentionSeconds, at most receiptSweepBatch a call.",
+      "idempotencyRetentionSeconds": 86400,
+      "maxIdempotencyEntries": 200,
+      "receiptSweepBatch": 20000
+    }
+  },
+  "character": {
+    "minVisemeMs": 50,
+    "maxVisemeMs": 300,
+    "transitionMinMs": 30,
+    "transitionMaxMs": 50,
+    "returnToRestMs": 200,
+    "wordVisemeMs": 90
+  },
+  "canvas": {
+    "boardWidth": 1280,
+    "boardHeight": 720,
+    "maxCommandsPerBatch": 100,
+    "maxPointsPerStroke": 1000,
+    "maxTextLength": 2000,
+    "maxApplyPerFrame": 12,
+    "maxApplyMsPerFrame": 6,
+    "maxTotalShapes": 1000,
+    "skewEarlyMs": 40,
+    "maxDocumentHeight": 65536,
+    "zoomMin": 0.25,
+    "zoomMax": 2.5,
+    "zoomStep": 0.15,
+    "panKeyStep": 80,
+    "cameraPadding": 64,
+    "cameraMinWidth": 640,
+    "cameraRecentShapes": 8,
+    "cameraEaseMs": 240,
+    "cameraSettleUnits": 1,
+    "readableMinWidth": 960,
+    "inkRevealMaxMs": 2800,
+    "introWaveMs": 2700,
+    "penPixelsPerSecond": 950,
+    "$commentPenBox": "A box (a table's cell, a flow's step, a frame) is ruled, not handwritten: its outline is drawn at penBoxPixelsPerSecond, faster than the pen writes, so a table's cells keep to the words that put it up instead of holding the next note back.",
+    "penBoxPixelsPerSecond": 2850,
+    "textAdvanceRatio": 0.58,
+    "followResumeMs": 1600,
+    "followIdleResumeMs": 6000,
+    "$commentCameraGlance": "The camera's home is the content being written. A pen mark on earlier content (a highlight, ring, underline or pointer stroke) is a glance: the camera holds on it this long after it is drawn, then goes home. New content takes the camera back at once.",
+    "cameraGlanceHoldMs": 3000,
+    "$commentQuestionPoint": "A lesson question goes on the board once. Asked again, or when a hint ends on the piece still missing, nothing new is written: the pen highlights the first questionPointWords words of the line already up. A question on a case in words that other ink went up after points back at the case the same way, so the camera glances at it as the question is asked.",
+    "questionPointWords": 3,
+    "autoScrollSettleMs": 1000,
+    "minReadableFontPx": 16,
+    "$commentPen": "The pen that writes the board, as a multiple of its drawn size (about 90 board units long at 1).",
+    "penScale": 0.5,
+    "$commentHand": "The board has one hand. penTravelMs is left between strokes on the ink timeline so the hand can lift, glide to where the next stroke starts and change tool (pen <-> highlighter) before that ink begins; penLift is how far it rises mid-glide, in board units.",
+    "penTravelMs": 260,
+    "penLift": 14,
+    "$commentInkSpan": "A text command drawn as its sentence is heard carries revealMs: the time its words take, measured by the voice from its marker to the sentence's next marker, or to the sentence's end when it is the last, split across the note's rows by their characters. The pen finishes with those words instead of at session.slides.inkCharsPerSecond, and is free when the next note is due. inkSpanMaxMs caps it: about eighteen words at Mulberry's measured pace, so a note said inside one very long sentence, or a sentence timed across a dropped request, is finished at that point rather than written slower than a hand writes.",
+    "inkSpanMaxMs": 7500,
+    "$commentCatchUp": "The board has one pen, and it keeps to the voice. A batch drawn as its words are heard has a window: its text rows' revealMs, summed. The pen writes the batch one shape after another, its rows, bullets, rings and rules and the hand's travel between them, and paces the whole batch to end with its window. When the batch arrives while the pen is still busy with earlier ink by more than penCatchUpMs, the pen catches up: that ink is sped up toward ending within penCatchUpMs, and the batch starts as soon as it ends. Either way nothing is written faster than penMaxSpeedup times its own time, nor a row drawn with its words faster than penMaxSpeedup times a hand's pace (session.slides.inkCharsPerSecond), so a teacher who is behind writes faster and never jumps. Pictures are not on the pen's queue, and ink without revealMs keeps the pen's own pace.",
+    "penCatchUpMs": 250,
+    "penMaxSpeedup": 2.5,
+    "$commentShow": "Some text is shown before the tutor talks about it, the way a teacher puts a worked answer up and then walks through it: a task's model answer (and the key and transcript beside it), a step's example or passage, an example of the tutor's own ([[example: ...]]). Each goes up whole, its text written over showRevealMs split across its rows by characters, never at a hand's pace or a sentence's. The tutor's own example is drawn once the words before it are heard, and the sentence after it waits showLeadMs first, so the learner sees it going up before the words about it.",
+    "showRevealMs": 1450,
+    "showLeadMs": 640,
+    "$commentMarks": "A text command may carry marks: a phrase of its own text to highlight or circle. The phrase is resolved on the client against the rendered ink, because only the browser knows how wide handwriting really is; the worker never guesses geometry for a mark.",
+    "maxMarksPerText": 2,
+    "markHighlightColor": "#ffe066",
+    "markCircleColor": "#d2453b",
+    "$commentImage": "A picture is put up, not handwritten: an image command never waits for the pen and never holds it. It starts the moment its batch is released and fades in over imageFadeMs while the pen goes on writing the lines before and after it. Its bytes are fetched once, when its batch arrives, and media_ready is sent once the decoded bitmap is on screen.",
+    "imageFadeMs": 300,
+    "$commentRing": "A ring around a feature inside a chart picture ([[ring: its name]], lesson.prepare.chartRings) is an ellipse the worker places: the browser draws a picture inside its frame at the picture's own aspect ratio, centred (preserveAspectRatio xMidYMid meet), so a box given as fractions of the picture lands exactly on the board. The ellipse holds the feature's box grown on each side by ringGrow of the box's own size, and at least ringMinPad board units, kept inside the picture, drawn ringStrokeWidth wide in the tutor's pen.",
+    "ringGrow": 0.22,
+    "ringMinPad": 8,
+    "ringStrokeWidth": 3,
+    "$commentDiagram": "A diagram board item (a free-body diagram, a cycle, a Venn diagram, a labelled geometric figure, the parts of a structure, a graph sketch) is written on a fixed grid, x from 0 at the left to gridWidth at the right and y from 0 at the top to gridHeight at the bottom, and the worker scales it evenly onto the board and lays it out in the existing draw ops. Its caps are physical, what one figure can hold and still be read on a phone: shapes, connectors (force arrows included), free labels, plots on its axes, points per plot, ticks per axis and characters per label. A force arrow with no length given is defaultForceLength grid units long.",
+    "diagram": {
+      "gridWidth": 100,
+      "gridHeight": 60,
+      "maxShapes": 12,
+      "maxConnectors": 12,
+      "maxLabels": 8,
+      "maxPlots": 3,
+      "maxPlotPoints": 24,
+      "maxTicks": 8,
+      "maxLabelChars": 40,
+      "defaultForceLength": 15,
+      "$commentLive": "A figure the tutor draws on request during a lesson ([[figure: what it shows]], lesson/figure.py) is written by the lesson's own model on a private call while the tutor's sentence about it is spoken; liveAuthorSeconds is how long that call may take, both tries together, before the figure turn goes on without it and the tutor explains in words. A physical limit on a provider call, never a judgement of the figure.",
+      "liveAuthorSeconds": 30
+    }
+  },
+  "datachannel": {
+    "maxEnvelopeBytes": 65536,
+    "captionHistoryMaxItems": 240,
+    "captionTailWords": 18,
+    "captionFinalHoldMs": 4000,
+    "captionMaxLines": 2,
+    "captionTransitionMs": 200,
+    "captionWordFadeMs": 120,
+    "captionTopic": "tutor.caption.v1",
+    "devTrace": {
+      "maxEntries": 240,
+      "maxTitleChars": 160,
+      "maxDetailChars": 4000,
+      "maxRefs": 24,
+      "maxRefLabelChars": 160,
+      "maxRefTextChars": 640
+    }
+  },
+  "upload": {
+    "maxBytes": 8388608,
+    "extractionTimeoutSeconds": 15,
+    "extractionMemoryBytes": 268435456,
+    "maxExtractedChars": 6000,
+    "maxPdfPages": 4,
+    "allowedMimeTypes": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "application/pdf",
+      "text/plain"
+    ],
+    "storagePathTemplate": "tenant:{tenantId}/session:{sessionId}/asset:{assetId}",
+    "maxStorageTokenChars": 128
+  },
+  "rateLimit": {
+    "sessionInitPerMinutePerIp": 20,
+    "maxConcurrentSessionsPerTenant": 100,
+    "silenceGateSeconds": 5
+  },
+  "billing": {
+    "$comment": "Conservative initial admission limits for tenant-scoped cost lists and exports; not measured capacity claims.",
+    "maxListRows": 500,
+    "maxExportRows": 1000
+  },
+  "database": {
+    "$comment": "The schema's migrations (scripts/migrate.mjs) run one file per transaction, and each waits at most migrationLockTimeoutSeconds for any lock it takes (lock_timeout, local to that transaction). A migration that would wait longer fails and changes nothing, rather than holding every write to its table queued behind it; it is applied when the runner is run again.",
+    "migrationLockTimeoutSeconds": 5,
+    "$commentPool": "The most Postgres connections one web replica's pool opens (apps/web/lib/db/client.ts). At slo.concurrentSessions lessons the web app ran one or two queries at a time, and a Postgres stall of about half a second piled up 8 and opened all of them (the stack run, docs/operations/capacity.md): a replica holds the SLO inside it, and more lessons only lengthen a stall's queue. Replicas x poolMaxClients, plus the migration runner and an operator, stay under Postgres's max_connections: 100 on Railway's stock Postgres, room for eight replicas.",
+    "poolMaxClients": 10
+  },
+  "privacy": {
+    "$comment": "Erasing a session removes its learner data (who it was, the written summary, the launch context, the checkpoint, the uploads) and keeps its timing, cost and latency. The retention sweep runs every sweepIntervalSeconds and erases every session that started more than retentionDays ago, sweepBatch at a time. A session with no end record is in progress until abandonedAfterSeconds after it started. erasedStudentId replaces the learner on an erased session.",
+    "retentionDays": 365,
+    "sweepIntervalSeconds": 86400,
+    "sweepBatch": 200,
+    "abandonedAfterSeconds": 7200,
+    "erasedStudentId": "erased"
+  },
+  "cost": {
+    "trace": {
+      "safeProviderErrorCodes": ["quota_exceeded", "credits_exhausted", "insufficient_credits", "insufficient_quota", "rate_limit_exceeded", "invalid_api_key", "permission_denied", "resource_exhausted"],
+      "conversationItemTypes": ["message", "function_call", "function_call_output", "agent_handoff", "agent_config_update", "unknown"],
+      "conversationRoles": ["developer", "system", "user", "assistant"],
+      "requiredMeters": ["llm", "stt", "tts"],
+      "queueCapacity": 1000,
+      "maxEvents": 50000,
+      "flushTimeoutSeconds": 5
+    },
+    "speechRates": [
+      {"provider": "rumik", "model": "mulberry", "currency": "INR", "pricePerMillionCharacters": 500, "billingUnitUncertain": true}
+    ],
+    "tokensPerMillion": 1000000,
+    "rateVersion": "2026-11-12-standard",
+    "modelRates": [
+      {"provider":"deepseek","model":"deepseek-flash","inputUsdPerMillionTokens":0.3,"cachedInputUsdPerMillionTokens":0.006,"outputUsdPerMillionTokens":1.2,"outputIncludesThinking":true,"$comment":"Peak-hour rate (01:00-04:00 and 06:00-10:00 UTC weekdays); DeepSeek bills half of this off-peak, so estimates are an upper bound.","source":"https://api-docs.deepseek.com/quick_start/pricing"},
+      {"provider":"anthropic","model":"claude-haiku-5-5","inputUsdPerMillionTokens":0.1,"cachedInputUsdPerMillionTokens":0.01,"outputUsdPerMillionTokens":0.5,"outputIncludesThinking":true,"$comment":"Prompts up to 100K tokens (a tutor turn is under 10K). Cache reads at a tenth of input; a cache write costs a quarter more than input and is counted here at the plain input rate, so estimates are a touch low on the first turn of a session only.","source":"https://platform.claude.com/docs/en/about-claude/pricing"},
+      {"provider":"anthropic","model":"claude-sonnet-5-5","inputUsdPerMillionTokens":2,"cachedInputUsdPerMillionTokens":0.1,"outputUsdPerMillionTokens":10,"outputIncludesThinking":true,"$comment":"Expert, the session's model. Cache reads at a twentieth of input; a cache write costs a quarter more than input and is counted here at the plain input rate.","source":"https://platform.claude.com/docs/en/about-claude/pricing"},
+      {"provider":"anthropic","model":"claude-opus-5-5","inputUsdPerMillionTokens":4,"cachedInputUsdPerMillionTokens":0.2,"outputUsdPerMillionTokens":20,"outputIncludesThinking":true,"$comment":"The lesson's preparation (session.providers.prepare). Thinking cannot be turned off on this model, so output includes its reasoning tokens. A cache write is counted at the plain input rate.","source":"https://platform.claude.com/docs/en/about-claude/pricing"}
+    ],
+    "$commentMaxUsd": "maxUsdPerSession is a runaway guard, not a budget: a client-facing tutor spends what the teaching needs. A 90-minute Expert lesson costs a few dollars of model calls; the guard ends only a session spending several times that, a loop or abuse, with a goodbye (cost_cap). maxCostPerMinuteUsd and maxStrongModelPct are specified and not built (docs/debt.md 25, 26); Expert, the strong model, is the default, so its share is not limited.",
+    "maxUsdPerSession": 25,
+    "maxCostPerMinuteUsd": 0.5,
+    "maxStrongModelPct": 100,
+    "calculator": {
+      "$comment": "Sarvam's published tariffs and the rupee rate the session cost is converted at.",
+      "sarvamInrPerAudioHour": 30,
+      "sarvamInrPerTenThousandCharacters": 30,
+      "defaultInrPerUsd": 95
+    }
+  },
+  "lesson": {
+    "$comment": "A source document is compiled ONCE into a lesson plan (blueprint schema blueprintSchemaVersion): the document's blocks in sections, each with a treatment and a reason, and the learning targets that teach them, ordered by what depends on what. A target has an observable capability, the evidence that shows it, a bridge from what the learner knows, the blocks it is built from (each with the role code gives it, compile.sourceRoleOf), its teaching chunks (points in plain words with their board notes, a second angle, the slice of the document they rest on, and real instances of the idea as examples), a check intent with observable criteria for each chunk where something is worth testing (a chunk with nothing worth testing is worked through with the learner, ungraded) and one for the whole target, the wrong ideas it invites, the document's own questions word for word with the document's keys, and the document's tasks. The plan's profile says what the document is for (enums.documentRole), what kind of material it is and how a natural teacher teaches that kind. A check is written live from its intent: the plan holds no question, frame or hint the compiler wrote. The tutor teaches the document's content rather than narrating it, explains it naturally from its own knowledge, and invents no exam fact, rule, number or key.",
+    "blueprintSchemaVersion": 3,
+    "compilerVersion": "2026-11-12.s1",
+    "opening": {
+      "$comment": "Prepared, learner-safe opening approaches. The model authors suitable alternatives from the lesson; the session selects and checkpoints one. These are a repertoire, never a required question sequence or a warm-up quota. Every welcome asks about the learner as they are. retiredApproaches no compile writes and no session opens with: scenario, a situation, person or friend the learner was asked to imagine; a stored plan's welcome of one is read as absent.",
+      "approaches": ["experience", "difficulty", "confidence", "prediction", "misconception"],
+      "retiredApproaches": ["scenario"]
+    },
+    "$commentExpression": "Model expression uses labelled speech and congratulation spans. Where praise is forbidden, malformed output may be repaired without assessing the learner again, and the last permitted attempt is read leniently; the repair count bounds provider work, not teaching style.",
+    "expressionProtocolRepairs": 1,
+    "pedagogy": {
+      "$comment": "The Pedagogical Engine's policy (workers/agent/src/tutor_agent/lesson/pedagogy/): how one learning target is taught from its stage and the learner's evidence. Delivery, assessment evidence and mastery are tracked separately. Performance means observable transcript content, never inferred pronunciation, fluency or prosody. policyVersion names these rules; a checkpoint written under another version restores no evidence.",
+      "policyVersion": "tcy.tutor.pedagogy.v4",
+      "assessmentFocus": ["meaning", "form", "performance"],
+      "verdicts": ["correct", "partial", "incorrect", "question", "uncertain"],
+      "$commentActions": "actions answer an assessed response, once, and no response asks the same question again: advance, a right answer; complete, an answer in the right direction that stops short (what it got right confirmed, what it missed given, the lesson on); correct, an answer on the point but wrong, a wrong idea or no answer (set right kindly and the idea taught from the chunk, the lesson on); rephrase, the question once in fresh words after an answer that missed its point, which spends nothing; clarify, a question or an unreadable answer, which spends nothing; acknowledge, an answer that is not graded or a check asked before teaching that missed it, never corrected. deliveries are moves with no answer to respond to: explain (a chunk taught), example (an instance shown), guide (the guided go after a chunk taught in depth with nothing to check: the learner finishes its example or reacts to it, never graded), ask, close.",
+      "actions": ["advance", "complete", "correct", "rephrase", "clarify", "acknowledge"],
+      "deliveries": ["explain", "example", "guide", "ask", "close"],
+      "results": ["independent", "assisted", "shown", "skipped", "answered", "unassessed"],
+      "reasons": ["demonstrated", "missing", "misconception", "form", "off_topic", "question", "uncertain", "non_answer"],
+      "$commentStages": "A target runs entry, chunks, practice, mastery and is done; retrieval is an earlier target asked again later in the lesson. entry: its target check asked first, only when entryCheck says so. chunks: each teaching chunk in order, taught first: explained with its examples shown and talked through, then its check asked (on its case, put up after the teaching); only a check the document expressly sets to be tried before it is taught (the plan's try_first) opens on its case, asked before any teaching and the chunk taught from the learner's first try; a chunk taught in depth with no check is followed by its guided go (guide), never graded; a brief chunk is said in passing with what follows it; one the learner already showed is not taught, one they claimed is checked first. practice: the document's own practice questions, then its tasks. mastery: the document's mastery questions, then the target check. statuses are a target's mastery: mastered only on an unaided correct answer to its deciding check (the target check, else its last keyed mastery question, else its last task); taught when nothing decides it (a brief or reference target asks nothing by design); shown when the answer was shown and taught after a miss; skipped only when the learner moved on or a short session carried it over. No status blocks the targets that need it. flags say why it ended as it did.",
+      "stages": ["entry", "chunks", "practice", "mastery", "retrieval", "done"],
+      "statuses": ["unseen", "in_progress", "mastered", "assisted", "shown", "taught", "skipped"],
+      "flags": ["expert", "retrieve", "moved_on", "carried_over", "teach_first"],
+      "missClasses": ["blank", "partial", "misconception", "form", "off_topic"],
+      "$commentChunks": "chunkStatuses are where one teaching chunk of a target is: unseen (not reached), taught (its teaching was heard), checking (its check is open), passed (answered right with no help), assisted (right only after help, or its answer in the right direction completed), shown (its answer was shown and taught after a miss, or it was taught from a first try that missed it), credited (every criterion of its check was shown in conversation, so it was not taught), skipped (the learner moved on, or a short session carried it over). A chunk's result is evidence; it never decides a target's mastery.",
+      "chunkStatuses": ["unseen", "taught", "checking", "passed", "assisted", "shown", "credited", "skipped"],
+      "$commentMisses": "A miss on an open check is met once and the lesson goes on; the same question is never asked again for a better answer. partial (right direction, short of it): complete, the check assisted. misconception, form or blank (on the point but wrong, or no answer): correct, the wrong idea set right and the idea taught from the chunk, its second angle and the misconception's material, the check shown. off_topic: rephrase once (it may have been misheard), spending nothing; a second answer off the point on the same asking is met with correct. A question the learner skipped by moving on never comes back.",
+      "$commentCredits": "A credit is evidence for one criterion of a chunk's check or a target's check, from anything the learner said, with a verbatim quote of their words: shown when they used the idea correctly, claimed when they said they know or do it. A criterion credited shown is met; a chunk whose criteria are all met is credited and not taught; a claim makes a chunk or a target open on its check. No credit makes a target mastered. The criteria open to credit are the current target's undecided ones and those of the next lookaheadTargets targets; the reading of the opening answer sees every target's.",
+      "credits": { "kinds": ["shown", "claimed"], "lookaheadTargets": 2 },
+      "$commentMastery": "A target is mastered only on an unaided correct answer to its deciding check; an answer after help or a shown answer never makes it so, and no credit does. A correct answer to the deciding check that needed help ends the target assisted, flagged retrieve: its fresh, unaided asking is the retrieval below, later in the lesson, never the same check again right after the answer it would only repeat.",
+      "$commentEntryCheck": "Whether a target opens on its target check, asked before teaching. when_shown: only when the learner has already shown they know it: they claimed it (in their opening answer, or a claim credited against its target check), every criterion of its target check was credited shown, or every target it needs is mastered; otherwise it opens on its chunks. Right with no help: the learner is flagged expert and goes to practice and mastery past the chunks. Anything else is acknowledged, never corrected, and the chunks are taught. when_claimed: only when they claimed it. when_item: whenever it has a target check. off: never. A learner who asked to be taught first is never asked first.",
+      "entryCheck": "when_shown",
+      "entryCheckUses": ["when_item", "when_claimed", "when_shown", "off"],
+      "$commentRetrieval": "An earlier target is asked its target check again, written live in a new way on a different case, once spacingTargets later targets have ended after it, at most perTarget times a session, statuses in priority order; a target with no target check, or one the learner moved on from, is not asked again. A miss on it is met once as any miss is, and the lesson goes on. A retrieval never makes a target less than it was.",
+      "retrieval": {
+        "spacingTargets": 2,
+        "perTarget": 1,
+        "statuses": ["assisted", "shown", "mastered"]
+      },
+      "$commentSession": "moveSeconds estimates how long each move takes: the lesson's planned pace (lesson.pace) is read against it, and so is which targets fit the time left before the safety stop's lesson.pace.recapReserveSeconds: when they do not all fit, fewer targets are taught fully and the rest are carried over with their state. explain: one chunk taught, its points said in one turn (a tutor's 30-45 seconds per chunk, taken at the top). example: one instance shown. chunk: one asking that closes a chunk or decides a target (its live check, the document's question, a task item, the target check, a retrieval): the question, the learner's answer and the response to it.",
+      "moveSeconds": { "explain": 45, "example": 30, "chunk": 45 },
+      "$commentLearnerRecord": "learnerRecord is off until a privacy review and the scope change are approved. When true, a learner's target states for a lesson are written to learner_profile at session end and read at the next session's start, where targets not finished are carried in.",
+      "learnerRecord": false
+    },
+    "$commentVersions": "A lesson version is the fingerprint of the PDF's bytes and never changes; the bytes are kept. extractorVersion is the reader that turns them into a DocumentIR and pages, compilerVersion the compiler that plans them. A topic whose current plan an older reader or compiler made is read again from its stored bytes and planned again in the shadow of the plan learners are taught; the topic moves to the new plan only once it is ready, and a failed re-plan leaves the current one live.",
+    "extractorVersion": "2026-11-12.1",
+    "launchContractVersion": "tcy.tutor.lesson.v1",
+    "bench": {
+      "$comment": "A PDF uploaded for testing (the lesson picker's upload, the lab's ingest) is registered under tenantId, which no TCY launch can read, and filed under category. A session whose tenant is tenantId teaches an uploaded lesson; every other session teaches a lesson TCY published. Both are taught by the same policy (lesson.pedagogy).",
+      "tenantId": "tcy-lesson-plan-bench",
+      "category": "upload"
+    },
+    "$commentDocument": "The reader's DocumentIR (irVersion): typed blocks in reading order with page, box, heading level, emphasis spans, list items, table rows, anchored media, a role and a confidence. roleLabels is the vocabulary a block's leading label (the words before its colon, or a short line or heading on its own) is read against to give it a role; a block with no label takes its role from its section's label and its own shape. recordingLabels are the words of a play button: such a label with no link behind it is reported, since nothing can be played.",
+    "document": {
+      "irVersion": "tutor.document-ir.v1",
+      "$commentConfidence": "How sure the PDF reader is of a block's type and role, by the evidence it read: certain (the document says so outright), strong, labelled (a label in the document names the role), likely, fair, weak, and guess (a shape or an inherited context alone). The worker counts a role at lesson.tasks.extract.roleMinConfidence or above, so a guess is reported in the DocumentIR and never acted on.",
+      "confidence": { "certain": 0.95, "strong": 0.9, "labelled": 0.85, "likely": 0.8, "fair": 0.7, "weak": 0.6, "guess": 0.55 },
+      "roleLabels": {
+        "answer": ["answer", "answers", "answer key", "key", "model answer", "sample answer", "sample response", "model response", "correct answer", "correct answers", "solution", "solutions", "suggested answer"],
+        "example": ["example", "examples", "worked example", "worked examples", "for example", "sample"],
+        "script": ["audio script", "script", "transcript", "audio transcript", "recording script", "tapescript"],
+        "instruction": ["practice task", "practice", "task", "exercise", "exercises", "activity", "your turn", "try it", "try this", "instructions", "instruction", "directions", "drill", "quiz"]
+      },
+      "recordingLabels": ["play audio", "play recording", "play the recording", "play the audio", "listen to the audio", "listen to the recording"]
+    },
+    "$commentPublication": "A published PDF is a document in state draft, approved or withdrawn. A tenant in signOffTenants publishes drafts that a reviewer approves before learners are taught them; every other tenant's document is approved when it is published. Withdrawing a topic's current document takes the topic away from new launches; running sessions finish on their pinned plan.",
+    "publication": {
+      "signOffTenants": []
+    },
+    "memory": {
+      "$comment": "What the tutor keeps of one lesson beyond the conversation window the model is sent: the files the learner shared (each document's text up to upload.maxExtractedChars, or what an image shows) and one line per exchange, each side cut to maxLineWords. It is saved in the lesson checkpoint and written to the session record, cut to maxRecordChars.",
+      "maxFiles": 3,
+      "maxExchanges": 64,
+      "maxLineWords": 32,
+      "maxRecordChars": 12000
+    },
+    "prepare": {
+      "$comment": "A lesson is prepared ONCE per document version and reused by every learner. Each linked recording is transcribed and each linked image described once, for the tutor only, then the plan is compiled; a session of any length teaches from the whole plan. A recording's words are heard before they are seen: a point, board note or example that repeats heardCopyShare of them is rejected. Sarvam's synchronous speech-to-text takes short clips, so a longer recording is sent in transcribeChunkSeconds pieces.",
+      "$commentLease": "A worker that prepares a lesson holds it for leaseSeconds and renews it at a third of that while it works, so a worker that died is replaced after leaseSeconds; a session that finds another worker preparing its lesson waits for it as long as a preparation can take (livekit.prepareRoomEmptyTimeoutSeconds), and takes the lease over if it lapses. A compile on the most capable model takes minutes.",
+      "leaseSeconds": 300,
+      "$commentReplan": "A plan of a shape other than blueprintSchemaVersion is taught to nobody new; its version is planned again. A re-plan that fails (that shape, a newer reader or a newer compiler) leaves the topic's current plan, and the next status poll or pre-warm tries it again once replanRetrySeconds have passed since it failed, a launch or a session's claim of a version with no plan the worker teaches at once, until replanAttempts preparations for the compiler in force have failed; until then such a version's status is preparing, not failed. Publishing the PDF again starts the count again.",
+      "replanAttempts": 3,
+      "replanRetrySeconds": 300,
+    "$commentJobs": "A worker understands understandConcurrency linked files at once while preparing, and takes at most maxConcurrentJobs prepare jobs at a time beside the lessons it teaches; a prepare dispatch above that is rejected and the publisher's next status poll dispatches it again.",
+    "understandConcurrency": 3,
+    "maxConcurrentJobs": 2,
+      "jobKind": "lesson_prepare",
+      "maxTopicIdChars": 96,
+      "heardCopyShare": 0.5,
+      "transcribeChunkSeconds": 25,
+      "transcribeTimeoutSeconds": 60,
+      "$commentDescribe": "A picture is described in at most describeMaxWords words (a labelled diagram, a chart or a worked figure needs room for every label and value), within describeTimeoutSeconds, a guard against a hung call. Each look (describe, and a chart's locate and confirm) runs on session.providers.prepare at its effort; its output budget holds the model's reasoning as well as the reply.",
+      "describeTimeoutSeconds": 240,
+      "describeMaxWords": 260,
+      "describeMaxOutputTokens": 12000,
+      "effort": { "describe": "high", "locate": "high", "confirm": "high" },
+      "maxAboutChars": 3800,
+      "$commentChartRings": "A picture whose description calls it a chart or a graph (a whole word of chartWords, singular or plural) is looked at twice more once it is described, so the tutor can ring a feature inside it. The lesson model reads a chart well and places things on it badly (12 Nov 2026: asked for boxes, it put the grouped bars of TCY's holiday accommodation chart a bar's width or more off), so code finds where things are and the model says what they are. Code finds every area of one colour (within colourTolerance, on a copy at most regionMaxSide pixels long, colours binned colourStep wide) that is not the background, covers at least minRegionShare of the picture, is at least minRegionSidePixels across and fills at least minRegionFill of its box: a bar, a slice, a key's swatch (a slice is ringed by its core, coreSpread standard deviations either side of its centre, since a wedge's own box holds as much of its neighbours as of it); the largest maxRegions are drawn on a copy of the picture, numbered in a shuffled order. First look: the same model says whether the picture is a bar chart, a pie chart or a line graph (kinds) and what each numbered box holds (parts), by the text the picture prints for it (a bar's category and series, a slice's label, a key item's label); for a line graph it also places the line's highest, lowest and turning points, each kept only when at least minPointInk of its box is ink, and moved onto the ink around it. Code names each feature from its labels and keeps it only when a bar fills at least barFill of its box, a box is at least minSide of the picture across and at most maxArea of it, every word of its labels is in the description, no other feature has its name, it overlaps no other kept box by more than maxOverlap (intersection over union; a corner up to edgeSlack outside the picture is on its edge), and every bar or slice of a series is the colour of that series' key item; at most maxFeatures are kept. Second look: the kept boxes are drawn again, numbered in another order, and the model names the feature each is drawn around; one it names as anything else, or not at all, is dropped. A ring on the wrong bar is worse than none. What is left is stored with the picture in the plan (media[].chart) as tutor-only context. A diagram, a map, a process or a photo gets neither look and is never ringed. Both calls are metered with the descriptions.",
+      "chartRings": {
+        "chartWords": ["chart", "graph"],
+        "kinds": ["bar", "pie", "line"],
+        "parts": ["bar", "slice", "point", "key"],
+        "regionMaxSide": 1200,
+        "colourStep": 16,
+        "colourTolerance": 48,
+        "minRegionShare": 0.0004,
+        "minRegionSidePixels": 3,
+        "minRegionFill": 0.3,
+        "maxRegions": 48,
+        "barFill": 0.8,
+        "coreSpread": 1.6,
+        "minPointInk": 0.04,
+        "maxFeatures": 32,
+        "maxNameChars": 48,
+        "minSide": 0.008,
+        "maxArea": 0.5,
+        "maxOverlap": 0.5,
+        "edgeSlack": 0.03,
+        "locateMaxOutputTokens": 24000,
+        "confirmMaxOutputTokens": 12000
+      }
+    },
+    "compile": {
+      "$commentSegments": "maxSegments is how many parts of a segment-shaped plan the live response card lists.",
+      "maxSegments": 14,
+      "$commentTargets": "A plan holds at most maxTargets learning targets: the engine's physical cap on one lesson's state, never a planning budget; a long document in a technical subject has many objectives, so the cap is 24. A plan with more goes back to the planner to merge related objectives into one target each; one still over the cap after its repairs has its adjacent targets that teach the fewest blocks joined by code, every objective and block kept, with a warning, rather than refusing the lesson.",
+      "maxTargets": 24,
+      "$commentObjective": "A target's capability opens on an observable verb (Viji rule 6). A plan whose capability opens on one of vagueObjectiveVerbs is sent back for repair.",
+      "vagueObjectiveVerbs": ["understand", "know", "learn", "be aware", "appreciate"],
+      "$commentBoard": "What the compiled board shows. A highlight marks at most maxMarkWords words of an item's own text; a compiled plan rings nothing. The author is asked for board lines of at most maxBoardLineWords key words, the tutor's spoken sentence carrying the meaning; the renderer is the one rule code holds a board to, with one more: a slash never sets alternatives apart on a compiled board line ('rose/fell', TCY #21), which puts each on its own line or joins them with 'or', unless the document writes those words with that slash itself (a pause mark in a Read Aloud passage, 'and/or'). maxBoardLines bounds the recap. The live tutor's own notes are drawn as written, however long and in whatever letters, with no cap on their number; the one refusal is a note word for word identical to one already up.",
+      "maxMarkWords": 4,
+      "maxBoardLineWords": 8,
+      "maxBoardLines": 5,
+      "$commentSkip": "A skipped section loses nothing: a skipped block of skipMinContentWords content words or more whose words are not skipCoveredShare present in the taught sections is sent back to be taught.",
+      "skipMinContentWords": 8,
+      "skipCoveredShare": 0.6,
+      "$commentRoles": "sourceRoleOf is the role a block plays for the target built from it, from what the document reader says the block is (enums.documentBlockRole) to the plan's role (enums.sourceRole): a question, an instruction, an answer or a script is practice, page furniture is reference. Code sets every role; the plan may tag a teaching block reference or example, and a plan that writes a reader's role is read through this map.",
+      "sourceRoleOf": { "teach": "teach", "example": "example", "question": "practice", "instruction": "practice", "answer": "practice", "script": "practice", "furniture": "reference" },
+      "$commentPlanPart": "A plan reply cut off at maxOutputTokens.plan is asked for again, compactly, in a new conversation; one still cut off is written in parts: an outline of the sections and the targets, then one call for every planPart.targets targets, each seeing every block and the outline.",
+      "planPart": { "targets": 4 },
+      "$commentCases": "A check of a kind in caseCheckKinds, and every target check (asked unaided), is worked on something of the document's or of the learner's own: a practice case compiled into the plan from the document's own material (a picture with a description, a passage, a sample, a worked example the chunk does not show), which nobody has told them the answer to, or the learner's own words or experience. It is never the chunk's example, which the tutor shows and explains, and never a case made for the lesson: where the document holds none that fits, the check is built on the learner's own words, becomes a check of another kind on the document's material itself, or is dropped with a warning (TCY's position: the PDF's own material only). A worked example is a demonstration, never a case: no case cites a task's block. A check of another kind may have a case, be built on the learner's own words, or on the chunk's material alone. A chunk with nothing worth testing has no check; related chunks may lead to one check whose criteria cite the earlier chunks' blocks it draws on.",
+      "caseCheckKinds": ["apply", "produce", "perform"],
+      "$commentRetired": "Instance kinds no compile writes any more and no lesson teaches: a stored plan that still holds an example or a practice case of one of these kinds is read with it absent, and with every check worked on such a case absent too, until it is planned again. made: an example or case the compiler made where the document had none, a scenario or an imagined chart among them. The tutor's own example a compile writes now is enums.exampleKind's illustration, an example only, under its limits.",
+      "retiredInstanceKinds": ["made"],
+      "$commentUnchecked": "A section whose treatment is in uncheckedTreatments is stated, not practised (design 1.3): a chunk whose points rest only on such sections has no check of its own, and a target whose sections are all such has no target check. The document's own questions are still asked.",
+      "uncheckedTreatments": ["brief", "reference"],
+      "$commentCalls": "The compile's model calls, by stage: pictureFacts (one, before the plan, when the document has a described picture: each description read against what the whole document says about its picture, put right from the document's words or dropped where they contradict it), plan (one, over the whole document), openingWrite (the welcome bank: greetings, the opening question and the closing, written from the goal, the gist and the document's public blocks), opening (the welcome review), author (one per target, and its repairs) review (an independent call per target, twice when its first findings were repaired) and pictureReview (one over every example and practice case of the plan that shows or retells one of the document's pictures, wherever it sits, against what the document says about the picture; once more over those it put right). Each stage has its own timeout, output budget and, on Claude, effort; temperature is DeepSeek's only (Claude takes none). The timeouts are guards against a hung call, sized for the most capable model with its reasoning, and the output budgets are ceilings that never cut a reply short, since a cut-off plan is written again in parts and a cut-off target is degraded (DeepSeek is held to its own ceiling, session.providers.llm.maxOutputTokens). Effort is high where the lesson is decided (the plan, each target, its review) and medium for the welcome and the picture checks. callConcurrency calls run at once: Anthropic's rate limits take more than DeepSeek's balance cap did (5 on 5 Oct 2026, when 6 at once failed a whole compile with a 429), and a target waits for a free call; and a refused call is retried modelRetries times with the client's own backoff. A reply that is not JSON, or a plan or target that fails its checks, is sent back up to repairAttempts times; a plan still unreadable then refuses the compile with the problem named. A target's author reply that stays unreadable is asked for afresh, in a new conversation, freshAuthorAttempts times (3 Nov 2026: DeepSeek's JSON mode returned the same mis-nested braces on every repair in the same conversation); a target still unreadable is taught from its own blocks with no check, and the plan says so. A target's review or review repair that cannot be read leaves the target as it was, with a warning: one target never refuses a lesson.",
+      "temperature": { "plan": 0.2, "openingWrite": 0.4, "opening": 0.4, "author": 0.4, "review": 0.2, "pictureFacts": 0.2, "pictureReview": 0.2 },
+      "timeoutSeconds": { "plan": 960, "openingWrite": 300, "opening": 300, "author": 840, "review": 440, "pictureFacts": 440, "pictureReview": 440 },
+      "maxOutputTokens": { "plan": 64000, "openingWrite": 16000, "opening": 16000, "author": 40000, "review": 24000, "pictureFacts": 16000, "pictureReview": 16000 },
+      "effort": { "plan": "high", "openingWrite": "medium", "opening": "medium", "author": "high", "review": "high", "pictureFacts": "medium", "pictureReview": "medium" },
+      "callConcurrency": 6,
+      "modelRetries": 4,
+      "repairAttempts": 2,
+      "freshAuthorAttempts": 2,
+      "$commentCallFailures": "A compile call that fails for a reason a later try can change (a timeout, a failed or dropped connection, 408, 429, a 5xx the client's own modelRetries did not clear, or the same kind of error sent inside a stream that opened, read by its type) is tried again callRetries times, waiting callRetrySeconds and doubling. modelRetries is the provider client's inner count for a refused request, so it is not reused here. A call still failing after that never refuses a lesson, except the plan's: a target's author call or review teaches the target from its own blocks with no check, a repair keeps the text its review read, the opening review opens the lesson plainly, and the plan is stored degraded (usage.degraded). Any other failure (400, 401, 402, 403) refuses the lesson at once.",
+      "callRetries": 2,
+      "callRetrySeconds": 2
+    },
+    "fidelity": {
+      "$comment": "The published vocabulary of the real-time fidelity guard (lesson/fidelity.py), which holds the tutor's sentences to the document, never to a taste: a number bound in the same clause to a word of one of units' classes (time, score, count; each word as a document writes it after a number, one and many: \"a 30–40 second description\"; a word two classes list, point and points, binds both, as \"two points\" is a score and \"three key points\" the items of a list) is cut when neither the document nor the learner states that number with that class (a number in a table's cell is stated with the unit its column's header names; the learner's numbers are read with the units their own words bind them to, and one they said with none takes any unit the document does not bind that number to otherwise), and it is not the length of a list in the current material; a word of singular (the forms that name one) binds a number only straight after it (\"a 40 second description\", never \"three slashes mark\"); an ordinal (ordinals: entry n holds the forms of position n) beside an item of one of the plan's sequences is cut when it is not that item's position. Any other number the document does not state is only logged. TCY and Viji confirm the lists.",
+      "units": {
+        "time": ["second", "seconds", "minute", "minutes"],
+        "score": ["mark", "marks", "point", "points", "score", "percent", "out of"],
+        "count": ["item", "items", "point", "points", "question", "questions", "word", "words", "sentence", "sentences", "part", "parts", "step", "steps", "stage", "stages", "area", "areas", "criterion", "criteria", "type", "types"]
+      },
+      "singular": ["second", "minute", "mark", "point", "score", "percent", "item", "question", "word", "sentence", "part", "step", "stage", "area", "criterion", "type"],
+      "ordinals": [
+        ["first", "1st"], ["second", "2nd"], ["third", "3rd"], ["fourth", "4th"], ["fifth", "5th"],
+        ["sixth", "6th"], ["seventh", "7th"], ["eighth", "8th"], ["ninth", "9th"], ["tenth", "10th"]
+      ]
+    },
+    "tasks": {
+      "$comment": "What a document sets the learner to do, as a Task on its part (ADR-048, docs/reference/tasks.md). timing holds each kind's default clock from the PTE format when the document states none: seconds to prepare, seconds to respond, minutes for a written task, words for a written task. The engine runs a task in beats of its own (present, prepare, perform, grade, review); the live session takes its turn-taking from the task (taskTurns).",
+      "timing": {
+        "read_aloud": {"prepareSeconds": 35, "respondSeconds": 40},
+        "reproduce": {"prepareSeconds": 0, "respondSeconds": 15},
+        "short_answer": {"prepareSeconds": 3, "respondSeconds": 10},
+        "speak_about": {"prepareSeconds": 25, "respondSeconds": 40},
+        "write_text": {"totalMinutes": 10, "minWords": 5, "maxWords": 75},
+        "find_in_text": {"respondSeconds": 90},
+        "fill_blanks": {"respondSeconds": 120},
+        "select_one": {"respondSeconds": 60},
+        "select_many": {"respondSeconds": 90},
+        "reorder": {"respondSeconds": 120}
+      },
+      "$commentTurns": "How the live session listens during a task: a spoken monologue ends only after monologueSilenceSeconds of silence or at the task's respond time plus monologueGraceSeconds, never at the short-answer detector's pause; a prepare window is silence the tutor does not fill and ends when the learner speaks or the time is up; a short spoken answer uses the lesson's ordinary turn detection.",
+      "taskTurns": {
+        "monologueSilenceSeconds": 2.5,
+        "monologueGraceSeconds": 10,
+        "prepareMinSeconds": 5,
+        "itemPauseSeconds": 1.2,
+        "hiddenRunWords": 5,
+        "longPauseSeconds": 3
+      },
+      "$commentDelivery": "What the feedback turn is told of a spoken monologue's timing (MEASURED on the task feedback card, lesson/delivery.py), from the voice detector that ends it: seconds spoken against the respond time, how it ended, and a late start or the longest pause between voice segments only at longPauseSeconds or more. 3 seconds is the silence after which the PTE test closes the microphone, before the first word or between words, so a pause that long would have cost the rest of the answer in the exam; it is well above the breaks between phrases and the voice detector's own lag (session.sarvam.sttMinSpeechSeconds, sttMinSilenceSeconds). Feedback only: the verdict and the private assessment never see it.",
+      "$commentGrading": "A task attempt is judged by the same private assessment call as a lesson question, by the model, against the document's key, accepted forms, model response, focus and checklist, never by code: no per-kind grader, no word share, no regex. The model judges content, words and structure from the transcript and never claims to hear pronunciation, fluency, stress or pace. Code keeps the key off the board and out of speech until the reveal, records the verdict, and picks the move: a right attempt advances, any other is met once with what was good, what to fix and the document's answer, and the attempt closes; another go is the learner's choice.",
+      "maxTasksPerSegment": 6,
+      "maxItemsPerTask": 12,
+      "maxOptionsPerItem": 8,
+      "maxInstructionChars": 560,
+      "maxStimulusChars": 4000,
+      "$commentExtract": "How the task extractor reads a block's shape from the page text: a glued stimulus is at least gluedStimulusWords long where an instruction's tail is not; a label-less instruction takes a further addressed paragraph only under instructionPieceWords; the outline sees excerptWords of a task paragraph; a key shorter than leakMinWords is a letter the teaching may use for anything else; a block's role from the document reader (DocumentIR) counts as evidence only at roleMinConfidence or more.",
+      "extract": {
+        "gluedStimulusWords": 25,
+        "instructionPieceWords": 40,
+        "excerptWords": 12,
+        "leakMinWords": 3,
+        "roleMinConfidence": 0.6
+      },
+      "$commentLabels": "The task reader's vocabulary (lesson/task_extract.py, docs/reference/tasks.md#what-the-compiler-does-with-the-document): the words a document opens a task with and labels its parts with, so a new publisher's wording is read by adding it here and nowhere else. worked and practice open a task block: a phrase at the start of a paragraph or a heading, after an optional section number ('8. '), followed by its number ('Practice Task 1', 'Exercise 2', 'Question 3'); a phrase of more than one word also opens one alone as a heading ('Worked Example', 'Quick Check'), with a subtitle after a colon or a spaced dash. practiceSections are the headings whose section is something the learner does (practice paragraphs), matched at the heading's start, never inside it ('Understand the task' is teaching); a summary label ends such a section. fields name the parts of a task block: each opens its field and the field runs to the next label, a heading or a table; a field phrase is a label when its first letter is a capital and a colon, a spaced dash, a parenthesis or the end of its line follows it, or it is written in capitals. gates are the words that hold what follows for the tutor until a moment ('AI TUTOR ONLY — DO NOT DISPLAY THE TRANSCRIPT...'): a gate line names a key when it carries a key phrase, else a script. Matching ignores case after the first letter. tryFirst are the phrases with which a worked example's heading, lead, instruction or tutor note has the learner try it before its model is shown (Task.tryFirst); a worked example without one is a demonstration (TCY #19).",
+      "labels": {
+        "worked": ["Worked Example", "Worked Task", "Example Task", "Sample Task"],
+        "tryFirst": [
+          "try it first", "try first", "try it yourself first", "try it yourself before", "attempt it first",
+          "attempt first", "have a go first", "before reading the model", "before you read the model",
+          "before looking at the model", "before you look at the model", "before seeing the model",
+          "before the model is shown", "before the model answer"
+        ],
+        "practice": [
+          "Practice Task", "Practice Question", "Practice Exercise", "Practice Item", "Practice Activity",
+          "Quick Check", "Check Your Understanding", "Practice", "Exercise", "Activity", "Question", "Task", "Drill"
+        ],
+        "practiceSections": ["Practice", "Quick Practice", "Your Turn", "Try It", "Try This", "Quiz", "Exercises", "Activities", "Questions"],
+        "summary": ["Remember", "Note", "Summary", "In Summary", "Recap", "Key Points", "Key Takeaways", "Key Takeaway", "Scoring Reference", "Reference"],
+        "fields": {
+          "procedure": ["Tutor", "Presentation", "Tutor note", "Note for the tutor", "Teacher"],
+          "stimulus": ["QUESTION / STIMULUS", "Question/Stimulus", "TEST FORMAT", "TEST INSTRUCTION", "Stimulus"],
+          "instruction": ["Task", "Instruction", "Instructions", "Directions", "Your task"],
+          "shown": ["ON SCREEN", "PASSAGE", "Text on screen"],
+          "audio": ["Play Audio", "Play recording", "Audio"],
+          "script": [
+            "Transcript", "Audio script for delivery", "Audio script", "Audio text", "Script", "Recording script",
+            "Tapescript", "What the speaker says"
+          ],
+          "guide": ["Answer guide for the tutor", "Answer guide", "Marking guide", "Tutor feedback key", "Teacher's notes"],
+          "key": [
+            "Key points to check", "Answer key", "Answers", "Answer", "Key", "Solutions", "Solution",
+            "Correct answers", "Correct answer", "Expected answer"
+          ],
+          "model": [
+            "Model response", "Model answer", "Model delivery", "Model essay", "Model summary", "Model reading",
+            "Stronger draft", "Revised paragraph", "Sample plan", "Sample introduction", "Sample conclusion",
+            "Sample answer", "Sample response", "Sample", "Corrected", "The Five-Minute Plan",
+            "A model one-sentence summary", "Exemplar"
+          ],
+          "aside": ["Weaker draft"],
+          "why": ["Why it works"],
+          "walk": [
+            "How to approach it", "Prepare the reading", "Prepare the response", "Delivery guide", "Example notes",
+            "Steps", "Step", "Walkthrough"
+          ],
+          "focus": ["Student Focus", "Focus for this attempt", "Your focus", "Focus"],
+          "check": ["Final self-check", "Feedback checklist", "Feedback Focus", "Check and feedback", "Self-check", "Checklist", "Check"],
+          "review": ["Review", "Reflection", "Reflect"],
+          "feedback": ["Feedback move", "Feedback", "Watch for", "If recall is incomplete", "Hint"],
+          "spares": ["Spares", "Distractors"],
+          "notes": ["Drop or compress", "Compress", "Drop"]
+        },
+        "gates": ["do not display", "do not show", "do not reveal", "reveal only after", "show only after", "not for the student"]
+      }
+    },
+    "brainLog": {
+      "$comment": "The tutor brain writes one log line per decision (logger tutor-agent.brain, prefix \"brain \"): beats, what the learner said, intents, verdicts, steering, board tokens, assessment and policy. Text fields are clipped to maxTextChars; a card, logged at DEBUG, to maxCardChars.",
+      "maxTextChars": 200,
+      "maxCardChars": 2000
+    },
+    "teach": {
+      "teachWordsMin": 15,
+      "teachWordsMax": 25,
+      "$commentReact": "A reaction meets what the learner actually said, sized to what they need: one sentence naming what they got when they have it, two or three when they are unsure, half right or worried. No card states a number for it. reactWordsMax is the one-sentence size the turn budgets (max_words) count and the lab reports a longer opening sentence against (gates.maxLongReactions).",
+      "reactWordsMax": 25,
+      "$commentKnown": "A learner who says at the opening that they already know a part of the lesson gets one quick question on it when the lesson reaches that part. Right, and the tutor says it is giving a quick brief and covers the part in a line or two, skimWordsPerPart words at most, then skips it; not quite, and the part is taught. Each claim stands on its own (TCY: 'begin teaching from the appropriate level rather than always starting from the beginning').",
+      "skimWordsPerPart": 28,
+      "engageWordsMax": 14,
+      "clarifyWordsMax": 20,
+      "replyWordsMax": 35,
+      "feedbackWordsMax": 15,
+      "checkWordsMax": 20,
+      "recapWordsMax": 85,
+      "maxHistoryItems": 40,
+      "$commentClock": "The session clock paces the lesson (lesson.pace); a task's own prepare and respond windows are the document's (lesson.tasks.timing). spokenWordsPerSecond is the lab's virtual clock.",
+      "spokenWordsPerSecond": 2.5,
+      "$commentPerform": "performSimilarity is the compiler's fidelity check on a read-aloud or say-back question that answers one recording: its expected text must be what the recording says. The verdict on the learner's reading is the model's, never a word count or a similarity (18 Oct 2026).",
+      "performSimilarity": 0.5,
+      "$commentEchoes": "echoes are the learner's own answers (at least minAnswerWords, cut to maxEchoWords, at most maxEchoes kept), handed to the recap so it names what they actually said well and what tripped them up. Teaching turns read them in the conversation itself, never quoted again on a card.",
+      "minAnswerWords": 3,
+      "$commentSilence": "A question the learner has not answered stays open: no re-ask, no answer given, no move, nothing spoken, for as long as it takes; their next words are read against it. Only the room's own idle timeout ends a silent session (18 Oct 2026).",
+      "maxEchoes": 4,
+      "$commentRepeats": "Speech deduplication compares full normalized token sequences, preserving negation, function words and word order. Document text and learner handovers are exempt. repeatSimilarity identifies the pending question for exemption; lastSaidSentences bounds the tutor's last sentences the private assessor reads.",
+      "repeatSimilarity": 0.9,
+      "lastSaidSentences": 4,
+      "maxEchoWords": 18,
+      "$commentPractice": "A part is the practice (marked so on the card's list of parts, and where a request to be asked something goes when the part on the floor has nothing to ask) when its title says so or when it holds at least practiceMinAsks of the document's own tasks and questions; a teaching part that closes on one document question is not.",
+      "practiceMinAsks": 2
+    },
+    "pace": {
+      "$comment": "A lesson is planned for baseMinutes. At its start the engine estimates the whole plan's teaching (lesson.pedagogy.moveSeconds), and the lesson's planned length is baseMinutes, or that estimate with recapReserveSeconds when the document needs more; nothing is dropped to fit. While the time gone and the teaching still to come would run past the planned length, the lesson is behind its pace and every card tightens it: each part keeps to its core idea, its notes and its question, an optional part is covered in a sentence, and a new part opens with no warm-up question. The cards say the same when less than partMinSeconds per part remains before the session's safety stop (session.safetyStopMinutes). The learner is never asked about time, and what is left is never put to them as a question: the wrap-up and recap come when the content is done. With recapReserveSeconds left before the safety stop the lesson goes to its recap at the next turn that would move on, or at once when the learner has the floor, and the recap names what is left for next time; the goodbye follows at the stop.",
+      "$commentBaseMinutes": "The length a lesson is planned for. The planner gives each part the depth that fits about baseMinutes of teaching, and plans longer only when the document needs it, never dropping content to fit. During the lesson the engine holds it to that planned pace (the $comment above); the learner is never asked about time.",
+      "baseMinutes": 30,
+      "recapReserveSeconds": 120,
+      "partMinSeconds": 90
+    },
+    "gates": {
+      "$comment": "The client's feedback as numbers eval/tutor_lab fails on. A lesson is a conversation: the tutor may not talk for longer than one reaction plus one idea before the learner has the floor (max and median), the learner must get the floor often, the tutor may not own the airtime, and a note's key words are said in the sentences right after it goes up (minNoteSaidRate: share of notes whose content words are mostly spoken).",
+      "maxTutorWordsBetweenFloors": 120,
+      "maxTutorWordsBetweenFloorsMedian": 70,
+      "minNoteSaidRate": 0.6,
+      "minLearnerTurnsPerMinute": 1.5,
+      "maxTutorTalkShare": 0.85,
+      "minHandedOverWithoutRepair": 0.9,
+      "$commentExplained": "A turn that explains something (answers a question, teaches a later part early, shows an answer) should leave a note on the board, the tutor's own: more than maxExplainedWithoutNote such turns with nothing written is REPORTED by the lab, not failed on, since code draws nothing unspoken and the habit is the model's (14 Oct 2026). Likewise minNoteSaidRate is a report.",
+      "maxExplainedWithoutNote": 0,
+      "$commentReadOut": "A note read off the board: the sentence after it holds the note's words in order and adds at most readOutSlackWords of its own, so it says nothing the note does not. More than maxNotesReadOut such notes in a run is REPORTED by the lab (TCY: 'reads the board word for word'); the voice says what a note means, in its key words.",
+      "maxNotesReadOut": 0,
+      "readOutSlackWords": 3,
+      "$commentReaction": "A turn that answers the learner opens with a reaction sized to what they need; turns whose first sentence runs past teach.reactWordsMax, beyond maxLongReactions of them, are REPORTED by the lab, not failed on, so a person reads them. Code cuts and replaces nothing.",
+      "maxLongReactions": 0,
+      "$commentTasks": "A task runs as the document frames it (ADR-048, docs/reference/tasks.md), and eval/tutor_lab counts each breach over a run: the tutor described the stimulus before the learner's attempt, spoke in the preparation window, cut a monologue (asked for more or re-asked instead of assessing it), showed a key or transcript before the task's reveal moment, or spoke a worked example's model before the attempt. Each count fails the run above its limit. The verdict the model gave a scripted attempt is compared with the verdict the scenario's author expects (the graded:<verdict> probe) and REPORTED, never failed on: the verdict is the model's reading. A secret counts as said when secretTermShare of its content words (secretMinTerms or more) are in one turn, or a six-word run of it is; a shorter secret (a letter, a word) counts when it is said beside answer, key, correct, right or option.",
+      "taskGates": {
+        "maxTutorDescribedStimulus": 0,
+        "maxPrepareNotSilent": 0,
+        "maxMonologueCut": 0,
+        "maxKeyShownEarly": 0,
+        "maxModelSpokenEarly": 0,
+        "secretTermShare": 0.5,
+        "secretMinTerms": 3
+      },
+      "$commentChecks": "The pass bar of the teaching redesign, measured by eval/tutor_lab on lab lessons and never read by the worker. Of the live checks, at most maxEchoAnswerableShare may be answerable by repeating what the tutor just said or the board shows, at most maxTrivialCheckShare may ask nothing that matters to the capability, and at least minChecksOnLearnerOrInstance must build on the learner's own words or an instance of the idea. The tutor's longest run before the learner has the floor lasts at most maxMonologueSeconds at teach.spokenWordsPerSecond; the learner's share of the words rises by at least minLearnerTalkShareGain against the lesson it replaces; a chunk the learner already showed is taught again at most maxRedundantTeachMoves times, and the first check on content they had not shown comes within maxTurnsToFirstNewCheck tutor turns of the gist; the assessor agrees with the scenario author's verdict on at least minGradeAgreement of scripted answers; the fidelity guard cuts at most maxFalseCutsPerLesson sentences a lesson that the fidelity judge finds supported; the weak learner's lesson lasts at most maxWeakLearnerMinutes virtual minutes, with a median of at most maxMedianChecksPerTarget checks and document questions a target.",
+      "maxEchoAnswerableShare": 0.1,
+      "maxTrivialCheckShare": 0.1,
+      "minChecksOnLearnerOrInstance": 0.8,
+      "maxMonologueSeconds": 45,
+      "minLearnerTalkShareGain": 0.05,
+      "maxRedundantTeachMoves": 0,
+      "maxTurnsToFirstNewCheck": 3,
+      "minGradeAgreement": 0.9,
+      "maxFalseCutsPerLesson": 1,
+      "maxWeakLearnerMinutes": 35,
+      "maxMedianChecksPerTarget": 3
+    },
+    "turns": {
+      "$comment": "End of the learner's turn. A finished-sounding transcript ends the turn after minDelaySeconds, or after answerDelaySeconds while a question of the tutor's is open and the floor is the learner's (a pause in an answer is more often its middle than its end; live, 4 Nov 2026: a 0.77 s pause inside one answer ended it). The holds are physical: while the recogniser still owes the final transcript of speech it heard, and when a segment it closed ends on a comma, a dash or an ellipsis (mid-sentence), the turn waits maxDelaySeconds, and a held turn ends as soon as the owed final lands. No word of the learner's decides (user decision, 18 Oct 2026: in a lesson on articles the right answer is 'a', 'an' or 'the'; a word list or a word count over an answer held every right answer). An answer to an open question is every word said to it until a turn that answered them was heard (in full, or in part when it held no verdict), however many turns it took (lesson/answer.py); answerMergeSeconds joins only an answer to the tutor's question about the learner that arrives in two halves because the reply had started. A learner who interrupts the tutor is answered at the same pace as any other turn (TCY demo feedback: no widened wait after a barge-in).",
+      "minDelaySeconds": 0.55,
+      "answerDelaySeconds": 1.2,
+      "maxDelaySeconds": 2.8,
+      "finishedProbability": 0.9,
+      "unfinishedProbability": 0.1,
+      "threshold": 0.5,
+      "answerMergeSeconds": 8,
+      "$commentPresence": "While a question is open, a greeting or a check that the tutor is there (the model's reading: INTENT presence) or a fragment (INTENT more) gets a short scripted line back, and the question stays open, on the board when it is written there. A remark (INTENT chat) gets the model's own brief reply instead, and the question stays open the same way. After presenceQuietSeconds of quiet on an open question the tutor says once that it is listening. None of these re-asks the question; silence still ends nothing.",
+      "presenceQuietSeconds": 20
+    }
+  },
+  "slo": {
+    "voiceLoopP95Ms": 1200,
+    "bargeInP95Ms": 300,
+    "inkAheadP95Ms": 80,
+    "mouthAheadP95Ms": 80,
+    "productLockstepMaxMs": 500,
+    "inpMs": 200,
+    "concurrentSessions": 60,
+    "$commentTurn": "Per learner turn, as the worker's turn metrics measure it (tutor_agent/turn_metrics.py, one turn_metrics log line per turn) and the real-path harness holds it (eval/tutor_lab/realpath.py): a pause is processed within pauseAckP95Ms of arriving; the tutor's last words said again on request are audible within replayHeardP95Ms of that decision; a learner turn the tutor left with no speech and no deliberate wait (silent), and words spoken for a turn the learner had already moved past (stale), are allowed maxSilentTurns and maxStaleSpoken times in a session. The fidelity guard (tutor_agent/lesson/fidelity.py) checks each spoken sentence inside the per-sentence hold in at most fidelitySentenceMs.",
+    "pauseAckP95Ms": 500,
+    "replayHeardP95Ms": 2000,
+    "maxSilentTurns": 0,
+    "maxStaleSpoken": 0,
+    "fidelitySentenceMs": 1
+  },
+  "enums": {
+    "stepKind": [
+      "explain",
+      "example",
+      "ask",
+      "practice"
+    ],
+    "boardIntent": [
+      "none",
+      "write_key_points",
+      "table",
+      "flowchart",
+      "annotate_upload",
+      "bar_chart",
+      "line_chart"
+    ],
+    "boardKind": [
+      "bar_chart",
+      "line_chart",
+      "table",
+      "key_points",
+      "flow",
+      "groups",
+      "image",
+      "diagram"
+    ],
+    "$commentDiagram": "A diagram's vocabulary (canvas.diagram): the shapes it draws, the eight compass directions a force arrow may point (each a multiple of one turn over their number, counter-clockwise from right; degrees are accepted too), and where a shape's label may be asked to go.",
+    "diagramShape": ["rect", "circle", "ellipse", "triangle", "diamond", "dot"],
+    "diagramDirection": ["right", "up-right", "up", "up-left", "left", "down-left", "down", "down-right"],
+    "diagramLabelAt": ["inside", "above", "below", "left", "right"],
+    "drawOp": [
+      "freehand",
+      "polyline",
+      "rect",
+      "ellipse",
+      "arrow",
+      "text",
+      "highlight",
+      "erase",
+      "image"
+    ],
+    "checkpoint": [
+      "enter",
+      "taught",
+      "asked",
+      "judged",
+      "done"
+    ],
+    "judgementAction": [
+      "accept",
+      "hint",
+      "retry",
+      "correct"
+    ],
+    "characterState": [
+      "idle",
+      "listening",
+      "speaking"
+    ],
+    "lessonStatus": ["preparing", "ready", "failed"],
+    "documentState": ["draft", "approved", "withdrawn"],
+    "$commentReplanReason": "Why the operator's pre-warm (scripts/prewarm-lessons.mjs) lists a topic: its current plan has a shape other than lesson.blueprintSchemaVersion, it is degraded (made with something standing in for a compile call that failed), or, when the pre-warm is asked for it (--compiler), an earlier compiler than lesson.compilerVersion made it.",
+    "replanReason": ["shape", "degraded", "compiler"],
+    "documentBlockType": ["heading", "paragraph", "list", "table", "figure", "callout", "label"],
+    "documentBlockRole": ["teach", "example", "question", "instruction", "answer", "script", "furniture"],
+    "publicationProblemSeverity": ["blocking", "warning"],
+    "$commentEndReason": "Why a lesson ended, on TURN_STATE ended and in the session record: the learner left (Exit), the lesson completed, the duration elapsed, the cost cap, an error, no reply, a voice provider that failed for good (the browser then says the tutor is unavailable instead of waiting), or the learner's browser was gone when the room closed. resumableEndReason are the ends a session may be reopened from before its deadline: the learner rejoins and the lesson carries on where it stopped.",
+    "endReason": ["student", "completed", "timeout", "cost_cap", "error", "no_reply", "voice_unavailable", "disconnected"],
+    "resumableEndReason": ["error", "voice_unavailable", "disconnected"],
+    "$commentTurnRole": "A journalled turn (session_turns): whose it is, and how it came. A learner's words were said, typed, or tapped (a button that stands for words, such as I'm confused); a tutor's turn was generated by the model or scripted (said by code as written: the greeting, the last words again, a recovery line).",
+    "turnRole": ["learner", "tutor"],
+    "learnerTurnKind": ["said", "typed", "tapped"],
+    "tutorTurnKind": ["generated", "scripted"],
+    "turnState": [
+      "listening",
+      "thinking",
+      "speaking",
+      "drawing",
+      "interrupted",
+      "judging",
+      "ended"
+    ],
+    "locale": [
+      "en",
+      "hi",
+      "mixed"
+    ],
+    "mode": [
+      "teach",
+      "doubt"
+    ],
+    "durationUnit": [
+      "minutes",
+      "seconds"
+    ],
+    "learningObservationSkill": [
+      "fluency_coherence",
+      "lexical_resource",
+      "grammatical_range_accuracy",
+      "pronunciation"
+    ],
+    "learningObservationKind": [
+      "strength",
+      "weakness",
+      "improvement"
+    ],
+    "learningExportStatus": [
+      "pending",
+      "acknowledged"
+    ],
+    "learningAssessmentStatus": [
+      "unassessed",
+      "assessed"
+    ],
+    "assessmentCorrectness": [
+      "correct",
+      "partial",
+      "incorrect"
+    ],
+    "assessmentRelevance": [
+      "on_topic",
+      "off_topic",
+      "unclear"
+    ],
+    "assessmentCompleteness": [
+      "complete",
+      "partial",
+      "missing"
+    ],
+    "captionSpeaker": [
+      "tutor",
+      "student"
+    ],
+    "llmProvider": ["deepseek", "anthropic"],
+    "rumikVoice": ["siya", "emma", "mia", "sophia", "ava", "ira", "aisha", "zoya"],
+    "boardMark": ["highlight", "circle"],
+    "documentRole": ["lesson_plan", "teaching_notes", "text", "question_set", "single_question", "reference", "mixed"],
+    "devTraceCategory": ["extraction", "plan", "turn", "reference", "retrieval", "board", "verdict"],
+    "studentActionKind": [
+      "quiz_answer",
+      "confused",
+      "drew",
+      "chat",
+      "pause",
+      "resume",
+      "media_ready",
+      "media_play",
+      "media_pause",
+      "media_ended",
+      "media_error",
+      "presentation_ready",
+      "presentation_error",
+      "leave"
+    ],
+    "questionInputType": [
+      "single",
+      "multi",
+      "text"
+    ],
+    "materialServiceScope": ["prepare", "review"],
+    "checkpointOperation": ["claim", "save", "join"],
+    "pricingStatus": ["priced", "unpriced"],
+    "mediaKind": [
+      "image",
+      "audio"
+    ],
+    "$commentTasks": "A Task is what a document sets the learner to do (ADR-048). taskKind is the minimal set that covers TCY's lesson PDFs; taskResponseMode is how the learner answers; taskStimulusKind is what the task shows; taskReveal is when the worker may show a key, transcript or model; taskRole tells a worked example from a practice task.",
+    "taskKind": ["read_aloud", "reproduce", "short_answer", "speak_about", "write_text", "find_in_text", "fill_blanks", "select_one", "select_many", "reorder"],
+    "taskResponseMode": ["spoken_monologue", "spoken_short", "spoken_items", "typed_text", "selection", "ordering", "blanks"],
+    "taskStimulusKind": ["image", "recording", "passage", "sentence", "options", "word_box", "situation", "none"],
+    "taskReveal": ["never", "after_attempt", "after_each_item", "after_answers"],
+    "taskRole": ["worked", "practice"],
+    "taskPhase": ["present", "prepare", "perform", "grade", "choice", "review"],
+    "listenMode": ["short", "monologue", "prepare", "items", "typed"],
+    "$commentBlueprint": "Blueprint v3 (lesson/blueprint.py). Every block of the document sits in one section, and sectionTreatment is how much stress the lesson gives it. A learning target is something the learner will know or perform (targetKind), with its difficulty and priority; each block it is built from has a sourceRole, which code sets (lesson.compile.sourceRoleOf). A target is taught in chunks. A chunk's examples are real instances of its idea (exampleKind): the document's picture, a sample answer, a worked case, a right and a wrong version side by side, a passage, quoted from the document; or, only to show an idea the document gives no instance of, an illustration of the tutor's own, written in full on the board (a sentence or a right and a wrong version), citing the block whose idea it shows, stating nothing about the document's own material and never a scenario to imagine. An illustration is never a practice case. A check intent says what a check must verify, never a question, and checkKind is what it has the learner do with the idea: never recall. The document's own questions are asked word for word, each at a documentQuestionStage: right after the chunk it checks, or after the chunks at practice or mastery.",
+    "sectionTreatment": ["in_depth", "brief", "through_practice", "reference", "skip"],
+    "targetKind": ["know", "perform"],
+    "targetDifficulty": ["foundation", "core", "stretch"],
+    "targetPriority": ["core", "optional"],
+    "exampleKind": ["picture", "sample_answer", "case", "pair", "passage", "illustration"],
+    "checkKind": ["apply", "choose", "predict", "produce", "perform", "explain"],
+    "documentQuestionStage": ["chunk", "practice", "mastery"],
+    "sourceRole": ["teach", "example", "reference", "practice"]
+  },
+    "paths": {
+      "costTrace": "cost-trace-{traceId}.jsonl",
+    "canvasParser": "apps/web/public/workers/canvas-parser.js",
+    "threeClockSyncManager": "apps/web/components/tutor/ThreeClockSyncManager.tsx",
+    "sessionContext": "/api/session/{sessionId}/context",
+    "sessionBootstrap": "/api/session/{sessionId}/bootstrap",
+
+    "sessionNotes": "/api/session/{sessionId}/notes",
+
+    "adminSessionNotes": "/api/admin/sessions/{sessionId}/notes",
+    "sessionLesson": "/api/internal/session/{sessionId}/lesson",
+    "sessionLaunch": "/api/session/launch",
+    "sessionInitialize": "/api/session/initialize",
+    "sessionPage": "/session/{sessionId}",
+    "workerAsset": "/api/session/{sessionId}/assets/{assetId}",
+    "asset": "/api/assets/{assetId}",
+    "adminSessionCosts": "/api/admin/session-costs",
+    "sessionCheckpoint": "/api/internal/session/{sessionId}/checkpoint",
+    "sessionTurns": "/api/internal/session/{sessionId}/turns",
+    "devLessonPlanUpload": "/api/dev/lesson-plan",
+    "lessonPublish": "/api/lessons",
+    "lessonStatus": "/api/lessons/{topicId}",
+    "lessonClaim": "/api/internal/lessons/claim",
+    "lessonComplete": "/api/internal/lessons/complete",
+    "lessonAsset": "/api/internal/lessons/asset",
+    "lessonApprove": "/api/lessons/{topicId}/approve",
+    "lessonWithdraw": "/api/lessons/{topicId}/withdraw",
+    "lessonAssetKey": "tenant:{tenantId}/lesson:{version}/asset:{assetId}",
+    "lessonPdfKey": "tenant:{tenantId}/lesson:{version}/source.pdf",
+    "$commentDemoLessons": "The demo lessons the home page offers beside an upload: demoCatalogue is the catalogue, relative to the repository root, a list of { id, title, subject, level, minutes, summary, file } whose file is a PDF in the same folder. Each is taught as an upload of its PDF is (devLessonPlanUpload with demoLesson=<id>), so a PDF prepared once starts at once. demoLessonPrepare is the operator's route that prepares them all ahead (scripts/prepare-demo-lessons.mjs).",
+    "demoCatalogue": "content/shiftora-demo/catalogue.json",
+    "demoLessonPrepare": "/api/internal/lessons/demo"
+  }
+}

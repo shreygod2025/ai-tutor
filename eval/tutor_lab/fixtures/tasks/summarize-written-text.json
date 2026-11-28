@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 3,
+  "compilerVersion": "2026-11-04.1",
+  "pedagogyVersion": "tcy.tutor.pedagogy.v3",
+  "sourceDigest": "fixture-tasks-summarize-written-text",
+  "title": "Summarize Written Text",
+  "subtitle": "",
+  "goal": "Summarise a passage in one sentence of five to seventy-five words that keeps its main idea",
+  "gist": "One sentence can carry the main idea, a reason and a consequence if it is built as a main clause with two joined parts.",
+  "opening": "",
+  "openingQuestion": "When you summarise, what do you find harder: choosing what to keep or fitting it into one sentence?",
+  "openingVariants": [],
+  "closing": "",
+  "locale": "en",
+  "sections": [
+    {
+      "blockIds": [
+        "P1"
+      ],
+      "heading": "A practical sentence shape",
+      "treatment": "in_depth",
+      "reason": "What the lesson teaches.",
+      "targetIds": [
+        "s1"
+      ]
+    },
+    {
+      "blockIds": [
+        "P2"
+      ],
+      "heading": "Practice Task 1",
+      "treatment": "through_practice",
+      "reason": "The document's practice tasks.",
+      "targetIds": [
+        "s2"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "s1",
+      "kind": "know",
+      "capability": "Build a one-sentence summary from a main clause and two joined parts",
+      "evidence": "One sentence can carry the main idea, a reason and a consequence if it is built as a main clause with two joined parts.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "A practical sentence shape",
+      "sourceHeading": "A practical sentence shape",
+      "bridge": "One sentence, three parts.",
+      "sources": [
+        {
+          "blockId": "P1",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s1c1",
+          "points": [
+            {
+              "id": "s1c1p1",
+              "text": "Build the sentence as a main clause that states the main idea, then join a reason with because or as, and a consequence with so or which; one full stop, and the word count between five and seventy-five.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s1c1b1",
+                  "kind": "key_points",
+                  "title": "The shape",
+                  "lines": [
+                    "Main clause: the main idea",
+                    "Because or as: the reason",
+                    "So or which: the consequence",
+                    "One full stop, five to seventy-five words"
+                  ]
+                }
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "Build the sentence as a main clause that states the main idea, then join a reason with because or as, and a consequence with so or which; one full stop, and the word count between five and seventy-five."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": {
+        "id": "s1k",
+        "intent": "They say how many full stops the summary has.",
+        "kind": "explain",
+        "uses": "",
+        "criteria": [
+          {
+            "id": "s1k.1",
+            "says": "Says one",
+            "cites": [
+              "P1"
+            ]
+          }
+        ]
+      },
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": []
+    },
+    {
+      "id": "s2",
+      "kind": "perform",
+      "capability": "Summarise a passage in one sentence within the clock",
+      "evidence": "One passage, one sentence, ten minutes.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Practice Task 1",
+      "sourceHeading": "Practice Task 1",
+      "bridge": "Your turn.",
+      "sources": [
+        {
+          "blockId": "P2",
+          "role": "practice"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s2c1",
+          "points": [
+            {
+              "id": "s2c1p1",
+              "text": "The passage goes up; one sentence back, within the clock.",
+              "cites": [
+                "P2"
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P2"
+            ],
+            "text": "The passage goes up; one sentence back, within the clock."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": null,
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": [
+        {
+          "id": "s2k1",
+          "kind": "write_text",
+          "role": "practice",
+          "heading": "Practice Task 1",
+          "instruction": "Read the passage below and summarize it using one sentence. Write your response in the box at the bottom of the screen. You have 10 minutes to finish this task. Your response will be judged on the quality of your writing and on how well your response presents the key points in the passage.",
+          "stimulus": {
+            "kind": "passage",
+            "text": "Night trains were counted as finished by the airlines twenty years ago, and most routes were cut. They have returned for a reason the airlines did not foresee: a traveller who sleeps through the journey arrives in the city centre at breakfast, rested, with no airport on either end. Rail operators who kept one or two sleeper routes found them full before they advertised. The cost of a berth is higher than a cheap flight, but the night's hotel it replaces is in the price. The limit now is not demand but rolling stock, because almost no sleeper carriages were built in those twenty years, and the ones being ordered take years to arrive."
+          },
+          "timing": {
+            "totalMinutes": 10,
+            "minWords": 5,
+            "maxWords": 75,
+            "sentenceLimit": 1
+          },
+          "responseMode": "typed_text",
+          "reveal": "never",
+          "focus": [
+            "The main idea: night trains are back because the journey replaces a hotel night and the airport",
+            "Leave out the twenty-year history and the ticket prices",
+            "Include the final judgement: the limit is carriages, not demand"
+          ],
+          "checklist": [
+            "One sentence?",
+            "Five to seventy-five words?",
+            "Main idea present?",
+            "Capital letter and full stop?"
+          ],
+          "paragraphIds": [
+            "P2"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": []
+}

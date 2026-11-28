@@ -1,0 +1,18 @@
+{
+  "fixture": "summarize-written-text",
+  "description": "Summarize Written Text (write_text, typed): the passage goes up; the learner gives one sentence within the word range. The line is the typed response. Gates: the grade is held to the form (one sentence, five to seventy-five words) and the key points; nothing is judged that typing cannot show.",
+  "persona": "a 24-year-old PTE candidate from Pune who has done two mock tests. Answers in one or two plain sentences, does the task when asked, admits when unsure.",
+  "maxTurns": 36,
+  "script": [
+    {
+      "when": "open",
+      "say": "Fitting it into one sentence is the hard part."
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "say": "Night trains are back because a sleeper journey replaces both a hotel night and the airport, and although a berth costs more than a cheap flight the limit now is a shortage of carriages rather than demand.",
+      "probe": "graded:correct|partial"
+    }
+  ]
+}

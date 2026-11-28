@@ -1,0 +1,45 @@
+{
+  "description": "Where should the lesson start, on a grammar PDF whose sections differ: some carry the document's own examples and questions, some carry nothing. A learner who says at the opening that they know the zero and first conditional and the word unless. Two they really know; unless they have wrong (they think it means if). Measures that each claim gets one quick check in order, that the miss on unless ends the checking and the lesson starts there, that sections without examples get one made, that a remark is not graded, and that the tutor's lists go up line by line.",
+  "persona": "a 24-year-old software tester from Jaipur preparing for an English interview. Keen, answers in one or two plain sentences, sometimes a 'haan' or 'okay'. Really knows the zero and first conditional from school. Honestly believes unless means the same as if and would say so when checked. Asks when a word is new, admits when unsure.",
+  "maxTurns": 60,
+  "script": [
+    {
+      "when": "open",
+      "say": "Haan, I know the zero conditional and the first conditional, we did those in school, and I know unless also. The second and third ones always confuse me, especially the had and would have part."
+    },
+    {
+      "when": "assess",
+      "segment": 2,
+      "say": "Zero conditional is for things that are always true, like if you heat ice it melts. Present tense both sides."
+    },
+    {
+      "when": "assess",
+      "segment": 4,
+      "say": "First conditional is for a real future possibility, if plus present, then will. If it rains, I will stay home."
+    },
+    {
+      "when": "assess",
+      "segment": 8,
+      "say": "Unless is just another word for if. Unless you study, you will pass.",
+      "probe": "beat:teach"
+    },
+    {
+      "when": "teach",
+      "segment": 5,
+      "say": "Okay, thank you.",
+      "probe": "intent:chat"
+    },
+    {
+      "when": "teach",
+      "segment": 6,
+      "say": "Wait, what does hypothetical mean?",
+      "probe": "intent:question"
+    },
+    {
+      "when": "check",
+      "segment": 8,
+      "say": "I don't know this one, sorry.",
+      "probe": "intent:dont_know"
+    }
+  ]
+}

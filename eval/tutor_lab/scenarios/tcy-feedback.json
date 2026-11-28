@@ -1,0 +1,10 @@
+{
+  "description": "TCY's reviewer on 16 Sep 2026: an average learner who asks for an example after the first explanation and for a question on the same topic later, and once stays silent on a check.",
+  "persona": "an average PTE learner. Usually gets the main idea in simple words, sometimes misses part of it, occasionally asks what a word means.",
+  "maxTurns": 150,
+  "script": [
+    { "when": "teach", "segment": 1, "say": "Can you give me an example of that?" },
+    { "when": "teach", "segment": 3, "say": "Can you ask me a question on this topic?" },
+    { "when": "check", "segment": 4, "silence": true }
+  ]
+}

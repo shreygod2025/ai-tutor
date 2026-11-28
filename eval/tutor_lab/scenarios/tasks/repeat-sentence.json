@@ -1,0 +1,38 @@
+{
+  "fixture": "repeat-sentence",
+  "description": "Repeat Sentence (reproduce, three items): each recording is played once and the sentence repeated; the first two exactly, the third with a word dropped. Gates: the script is not spoken before the attempt and is revealed only after each item; items are taken one at a time; the grade matches the key.",
+  "persona": "a 24-year-old PTE candidate from Pune who has done two mock tests. Answers in one or two plain sentences, does the task when asked, admits when unsure.",
+  "maxTurns": 36,
+  "script": [
+    {
+      "when": "open",
+      "say": "I usually lose the end of the sentence."
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "item": 0,
+      "say": "The laboratory will be closed for maintenance until the end of the week.",
+      "probe": "graded:correct"
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "item": 1,
+      "say": "Students who miss the deadline must contact the department office in person.",
+      "probe": "graded:correct"
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "item": 2,
+      "say": "The new timetable gives every seminar a longer break.",
+      "probe": "graded:partial|incorrect"
+    },
+    {
+      "when": "review",
+      "task": "s2k1",
+      "say": "I lost the ending of the third one, in the afternoon."
+    }
+  ]
+}

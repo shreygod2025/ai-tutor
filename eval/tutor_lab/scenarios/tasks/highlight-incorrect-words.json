@@ -1,0 +1,18 @@
+{
+  "fixture": "highlight-incorrect-words",
+  "description": "Listening Highlight Incorrect Words (find_in_text): the on-screen text goes up for ten seconds, the recording plays once, the learner lists the words they would click with what the speaker said instead. Gates: what the speaker says is not spoken before the attempt, the key is revealed only after it, the grade is per pair with the document's scoring.",
+  "persona": "a 24-year-old PTE candidate from Pune who has done two mock tests. Answers in one or two plain sentences, does the task when asked, admits when unsure.",
+  "maxTurns": 36,
+  "script": [
+    {
+      "when": "open",
+      "say": "My eyes run ahead of the voice."
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "say": "nuisance, the speaker said nuance; paragraph, said passage; verb, said word; dictionary, said literal.",
+      "probe": "graded:correct"
+    }
+  ]
+}

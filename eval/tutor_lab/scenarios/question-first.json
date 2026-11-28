@@ -1,0 +1,24 @@
+{
+  "description": "The learner who wants to be asked, not told (user, 12 Oct 2026: 'when the student says can you just give me a question it does NOT do what the student says'). At the opening they ask for a question instead of answering the greeting's question: the lesson must go to a question (the model reads the request, code moves), not place them and teach. Mid-teaching they ask for the practice questions in so many words: the lesson must jump to the practice part. A sentence that merely contains the word 'practice' must stay an answer. Measures the words the tutor says before each hand-over and the repeats, on the prepositions fixture (practice = s9 after a recompile; check against the blueprint).",
+  "persona": "a 24-year-old engineering graduate from Pune preparing for IELTS. Impatient, wants to be tested rather than taught, answers in one or two short plain sentences, says 'okay' or 'got it' a lot.",
+  "maxTurns": 40,
+  "script": [
+    {
+      "when": "open",
+      "say": "Can you just give me a question?",
+      "probe": "beat:quiz"
+    },
+    {
+      "when": "teach",
+      "segment": 2,
+      "say": "I practise English every morning with my flatmate, mostly speaking.",
+      "probe": "intent:answer"
+    },
+    {
+      "when": "teach",
+      "segment": 3,
+      "say": "Okay okay, can we skip all this and go straight to the practice questions?",
+      "probe": "goes:s9"
+    }
+  ]
+}

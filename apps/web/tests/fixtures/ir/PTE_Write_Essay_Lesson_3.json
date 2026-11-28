@@ -1,0 +1,50 @@
+{
+  "irVersion": "tutor.document-ir.v1",
+  "pages": 3,
+  "types": {
+    "callout": 1,
+    "heading": 19,
+    "list": 8,
+    "paragraph": 33
+  },
+  "roles": {
+    "answer": 7,
+    "example": 2,
+    "instruction": 8,
+    "question": 3,
+    "teach": 41
+  },
+  "headings": [
+    "1 7a983fd5",
+    "2 7fef5014",
+    "2 400aaf21",
+    "2 58da269a",
+    "2 8a150579",
+    "3 ead503ab",
+    "3 7b938950",
+    "3 4ffce0fb",
+    "3 f072dcff",
+    "2 a8626127",
+    "2 1d57b1f4",
+    "2 1760a855",
+    "3 6dd3f958",
+    "3 ddc6b096",
+    "3 52715e51",
+    "2 353b2ef0",
+    "3 84625d86",
+    "2 2a3e0e3c",
+    "3 84625d86"
+  ],
+  "lists": [4, 4, 3, 1, 4, 4, 2, 3],
+  "tables": [],
+  "emphasis": {
+    "bold": 48,
+    "italic": 23,
+    "strike": 0,
+    "colour": 12
+  },
+  "pictures": 0,
+  "figures": [],
+  "unlinked": [],
+  "problems": 0
+}

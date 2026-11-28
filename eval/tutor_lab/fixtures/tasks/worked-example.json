@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 3,
+  "compilerVersion": "2026-11-04.1",
+  "pedagogyVersion": "tcy.tutor.pedagogy.v3",
+  "sourceDigest": "fixture-tasks-worked-example",
+  "title": "Read Aloud: worked example",
+  "subtitle": "",
+  "goal": "Read a passage aloud, then hear how a model delivery phrases it and why",
+  "gist": "A strong reading is heard as phrases with the emphasis on the words that carry the contrast, at a pace that lets every word land.",
+  "opening": "",
+  "openingQuestion": "Have you ever heard your own reading played back, and what did you notice?",
+  "openingVariants": [],
+  "closing": "",
+  "locale": "en",
+  "sections": [
+    {
+      "blockIds": [
+        "P1"
+      ],
+      "heading": "Recognise a strong performance",
+      "treatment": "in_depth",
+      "reason": "What the lesson teaches.",
+      "targetIds": [
+        "s1"
+      ]
+    },
+    {
+      "blockIds": [
+        "P2",
+        "P3"
+      ],
+      "heading": "Worked example and practice",
+      "treatment": "through_practice",
+      "reason": "The document's practice tasks.",
+      "targetIds": [
+        "s2"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "s1",
+      "kind": "know",
+      "capability": "Say what makes a reading strong",
+      "evidence": "A strong reading is heard as phrases with the emphasis on the words that carry the contrast, at a pace that lets every word land.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Recognise a strong performance",
+      "sourceHeading": "Recognise a strong performance",
+      "bridge": "Phrases, emphasis, pace.",
+      "sources": [
+        {
+          "blockId": "P1",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s1c1",
+          "points": [
+            {
+              "id": "s1c1p1",
+              "text": "A strong reading groups the words into phrases, puts the weight on the words that carry the contrast, and keeps a pace at which every word lands; a fast reading that drops a word scores lower than a slower one that keeps them all.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s1c1b1",
+                  "kind": "key_points",
+                  "title": "A strong reading",
+                  "lines": [
+                    "Phrases, not words",
+                    "Weight on the contrast",
+                    "A pace where every word lands"
+                  ]
+                }
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "A strong reading groups the words into phrases, puts the weight on the words that carry the contrast, and keeps a pace at which every word lands; a fast reading that drops a word scores lower than a slower one that keeps them all."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": {
+        "id": "s1k",
+        "intent": "They choose which reading scores lower: a fast one that drops a word or a slower one that keeps every word.",
+        "kind": "choose",
+        "uses": "",
+        "criteria": [
+          {
+            "id": "s1k.1",
+            "says": "Says the fast reading that drops a word scores lower",
+            "cites": [
+              "P1"
+            ]
+          }
+        ]
+      },
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": []
+    },
+    {
+      "id": "s2",
+      "kind": "perform",
+      "capability": "Read the worked passage, compare with the model delivery, then read a second passage",
+      "evidence": "The worked passage is read first, then the model delivery shows the phrasing; a practice passage follows.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Worked example and practice",
+      "sourceHeading": "Worked example and practice",
+      "bridge": "Your try first, then the model.",
+      "sources": [
+        {
+          "blockId": "P2",
+          "role": "practice"
+        },
+        {
+          "blockId": "P3",
+          "role": "practice"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s2c1",
+          "points": [
+            {
+              "id": "s2c1p1",
+              "text": "First a passage to read on practice timings, then the model delivery to compare with, then a practice passage on test timings.",
+              "cites": [
+                "P2"
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P2"
+            ],
+            "text": "First a passage to read on practice timings, then the model delivery to compare with, then a practice passage on test timings."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": null,
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": [
+        {
+          "id": "s2k1",
+          "kind": "read_aloud",
+          "role": "worked",
+          "heading": "Worked example",
+          "instruction": "Task: Prepare for 35 seconds. Then read the passage aloud as naturally and clearly as possible, allowing 35 seconds for your response. These are practice timings.",
+          "stimulus": {
+            "kind": "passage",
+            "text": "Most people assume that memory works like a recording, stored once and replayed on demand. It works more like a story told again each time, with details filled in from what seems likely. That is why two honest witnesses can describe the same event differently, and why a confident memory is not always a reliable one."
+          },
+          "timing": {
+            "prepareSeconds": 35,
+            "respondSeconds": 35
+          },
+          "responseMode": "spoken_monologue",
+          "reveal": "after_attempt",
+          "modelResponse": "Most people assume / that memory works like a recording, / stored once / and replayed on demand. / It works more like a story / told again each time, / with details filled in / from what seems likely. / That is why two honest witnesses / can describe the same event differently, / and why a confident memory / is not always a reliable one.",
+          "whyItWorks": "The contrast between a recording and a story is carried by the weight on recording and story; the phrase marks fall where the meaning changes, so the final sentence lands with a clear pause before the conclusion.",
+          "focus": [
+            "Weight on recording and story",
+            "A pause before that is why",
+            "Keep the final clause level"
+          ],
+          "reflection": "Which words would you emphasise to make the contrast clear?",
+          "paragraphIds": [
+            "P2"
+          ]
+        },
+        {
+          "id": "s2k2",
+          "kind": "read_aloud",
+          "role": "practice",
+          "heading": "Practice task 1",
+          "instruction": "Task: Look at the text below. In 40 seconds, you must read this text aloud as naturally and clearly as possible. You have 40 seconds to read aloud.",
+          "stimulus": {
+            "kind": "passage",
+            "text": "A lighthouse keeper's log records the weather twice a day, but the entries that historians value are the ones in between: a ship that signalled and did not answer, a fog that came in from the wrong direction, a bird that should not have been there in winter. The routine made the exceptions visible."
+          },
+          "timing": {
+            "respondSeconds": 40
+          },
+          "responseMode": "spoken_monologue",
+          "reveal": "never",
+          "focus": [
+            "Group the three examples as one list",
+            "Weight on routine and exceptions",
+            "Finish the last sentence without rushing"
+          ],
+          "reflection": "Find one phrase that was less clear than the rest and say it again.",
+          "paragraphIds": [
+            "P3"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": []
+}

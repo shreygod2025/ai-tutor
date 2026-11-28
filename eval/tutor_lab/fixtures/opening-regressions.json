@@ -1,0 +1,16 @@
+{
+  "r4DescribeImage": {
+    "kind": "prepared-artifact",
+    "source": "tmp/tutor-lab/pipeline/r4-describe-image/blueprint-1.json",
+    "compilerVersion": "2026-10-20.5",
+    "limitation": "This is evidence from the stored blueprint, not a new provider run or live audio acceptance.",
+    "opening": {
+      "variantId": "legacy-r4-describe-image",
+      "approach": "difficulty",
+      "introduction": "Hello {name}. Today we are working on Describe Image. In this task you look at an image and speak about it for about forty seconds. It is a real skill, and you can get good at it. Let us start with you.",
+      "question": "With Describe Image, what feels harder for you? Spotting the main features or finding the words to say them?",
+      "paragraphIds": [],
+      "utterance": "Hello {name}. Today we are working on Describe Image. In this task you look at an image and speak about it for about forty seconds. It is a real skill, and you can get good at it. Let us start with you. With Describe Image, what feels harder for you? Spotting the main features or finding the words to say them?"
+    }
+  }
+}

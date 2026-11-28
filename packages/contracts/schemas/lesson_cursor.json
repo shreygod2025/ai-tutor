@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "topic",
+    "sessionId",
+    "unitId",
+    "stepId",
+    "checkpoint",
+    "syncEpochUs"
+  ],
+  "properties": {
+    "kind": {
+      "const": "LESSON_CURSOR"
+    },
+    "topic": {
+      "const": "tutor.control.v1"
+    },
+    "sessionId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "unitId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stepId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checkpoint": {
+      "enum": [
+        "enter",
+        "taught",
+        "asked",
+        "judged",
+        "done"
+      ]
+    },
+    "syncEpochUs": {
+      "type": "string"
+    },
+    "readingSources": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 50000
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50000
+          }
+        }
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sourceId",
+        "startOffset",
+        "endOffset"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sourceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "startOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000
+        },
+        "endOffset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000
+        },
+        "quote": {
+          "type": "string",
+          "maxLength": 50000
+        }
+      }
+    },
+    "lessonTitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 320
+    },
+    "lessonSubtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 320
+    },
+    "media": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "assetId",
+          "kind",
+          "title",
+          "mimeType"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "enum": [
+              "image",
+              "audio"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mimeType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "alt": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

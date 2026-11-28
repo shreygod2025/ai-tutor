@@ -1,0 +1,2043 @@
+{
+ "gist": "This lesson is about Describe Image in PTE Speaking: you look at a graph, chart, map, process or photograph and say what it shows in about 30 to 40 seconds. It matters because the marks come from what you select and how smoothly you say it, not from reading every label. We will build it in order: first what the task asks and how it is scored, then the five-step method for choosing and ordering your points, then the language and delivery habits that keep you fluent, then the mistakes to avoid, and finally you will apply all of it to a worked bar chart, a process diagram and a pair of maps.",
+ "goal": "Describe an academic image in 30–40 seconds by identifying its topic and type, selecting the main feature with two or three key points, organising them into a planned route, and delivering a fluent, accurate description with a one-sentence conclusion.",
+ "media": [
+  {
+   "id": "M1",
+   "kind": "image",
+   "about": "This is a grouped bar chart titled \"The holiday accommodation chosen by the British in 2010\". The vertical axis is labelled \"Percentage\" with gridlines at 0, 10, 20, 30, 40, 50 and 60. The horizontal axis shows four categories: England, Scotland, Wales and Northern Ireland. The legend has four coloured squares: blue \"Self-catering\", green \"Caravan\", yellow \"Camping\" and red \"Hotel\". For England: blue is about 27, green about 6, yellow about 12 and red about 55. For Scotland: blue about 30, green about 12, yellow about 6 and red about 52. For Wales: blue about 28, green about 9, yellow about 14 and red about 49. For Northern Ireland: blue about 12, green about 31, yellow about 12 and red about 45. Red is highest in all four except Northern Ireland, where green is highest. Green in Northern Ireland clearly exceeds its values elsewhere. Yellow is lowest in Scotland.",
+   "title": "Image 1",
+   "assetId": "97c17230-bae5-49ad-a646-71b88a85921f",
+   "mimeType": "image/jpeg"
+  }
+ ],
+ "title": "Describe Image",
+ "locale": "en",
+ "closing": "Well done today, {name} — keep practising a little each day, and your notes are ready to download whenever you want them.",
+ "opening": "Hi {name}, great to have you here! Today's lesson is Describe Image, a PTE Speaking task where an academic picture — a graph, chart, map, diagram or photograph — stays on the screen while you say what it shows. We'll look at the task together and get comfortable with it.",
+ "targets": [
+  {
+   "id": "t1",
+   "kind": "know",
+   "focus": "meaning",
+   "needs": [],
+   "tasks": [],
+   "bridge": "You have seen Describe Image on the speaking paper; let us pin down exactly what it asks you to do before we look at how it is scored.",
+   "chunks": [
+    {
+     "id": "t1c1",
+     "check": {
+      "id": "t1c1k",
+      "case": {
+       "id": "t1c1kc",
+       "kind": "passage",
+       "text": "2017 shows…, 2018 shows…",
+       "cites": [
+        "P52"
+       ],
+       "media": []
+      },
+      "kind": "explain",
+      "uses": "t1c1kc",
+      "intent": "Verify that the learner can state what the task is and that the image remains visible during the response.",
+      "criteria": [
+       {
+        "id": "t1c1k.1",
+        "says": "The learner corrects the statement: the image stays on screen while speaking.",
+        "cites": [
+         "P11"
+        ]
+       },
+       {
+        "id": "t1c1k.2",
+        "says": "The learner states that the task is to explain an academic visual.",
+        "cites": [
+         "P11"
+        ]
+       }
+      ]
+     },
+     "points": [
+      {
+       "id": "t1c1p1",
+       "text": "Describe Image asks you to explain an academic visual such as a graph, chart, table, map, diagram or photograph.",
+       "board": [
+        {
+         "id": "t1c1b1",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Explain an academic visual: graph, chart, table, map, diagram, photograph",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P11"
+       ]
+      },
+      {
+       "id": "t1c1p2",
+       "text": "The image stays on screen while you speak, so you can keep looking at it as you describe it.",
+       "board": [
+        {
+         "id": "t1c1b2",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Image stays on screen while you speak",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P11"
+       ]
+      }
+     ],
+     "altAngle": "The task is to turn a complex visual into a clear, original 30–40 second description: you explain the visual rather than read it out.",
+     "examples": [],
+     "material": {
+      "text": "Describe Image asks you to explain an academic visual such as a graph, chart, table, map, diagram or photograph. The image stays on screen while you speak. Your job is not to read labels one by one; it is to select the main features, show how they relate and organise them into a short spoken description.",
+      "blockIds": [
+       "P11"
+      ]
+     },
+     "checkedBy": ""
+    },
+    {
+     "id": "t1c2",
+     "check": {
+      "id": "t1c2k",
+      "case": {
+       "id": "t1c2kc",
+       "kind": "passage",
+       "text": "Describe Image asks you to explain an academic visual such as a graph, chart, table, map, diagram or photograph. The image stays on screen while you speak. Your job is not to read labels one by one; it is to select the main features, show how they relate and organise them into a short spoken description.",
+       "cites": [
+        "P11"
+       ],
+       "media": []
+      },
+      "kind": "explain",
+      "uses": "t1c2kc",
+      "intent": "Verify that the learner can explain why selecting main features and showing relationships is better than reading labels one by one.",
+      "criteria": [
+       {
+        "id": "t1c2k.1",
+        "says": "The learner explains that reading labels one by one is not the task; the task is to select main features and show relationships.",
+        "cites": [
+         "P11"
+        ]
+       },
+       {
+        "id": "t1c2k.2",
+        "says": "The learner states that the description should be organised into a short spoken description.",
+        "cites": [
+         "P11"
+        ]
+       }
+      ]
+     },
+     "points": [
+      {
+       "id": "t1c2p1",
+       "text": "Your job is not to read labels one by one; it is to select the main features, show how they relate and organise them into a short spoken description.",
+       "board": [
+        {
+         "id": "t1c2b1",
+         "kind": "key_points",
+         "rows": [],
+         "step": 0,
+         "text": "",
+         "lines": [
+          "Select main features",
+          "Show how they relate",
+          "Organise into a short description"
+         ],
+         "steps": [],
+         "title": "Your job",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P11"
+       ]
+      }
+     ],
+     "altAngle": "Instead of listing every label, pick the few features that matter most and explain how they connect.",
+     "examples": [
+      {
+       "id": "t1c2x1",
+       "use": "Notice how the description selects the main pattern and the exception rather than listing every label.",
+       "kind": "passage",
+       "text": "Describe Image asks you to explain an academic visual such as a graph, chart, table, map, diagram or photograph. The image stays on screen while you speak. Your job is not to read labels one by one; it is to select the main features, show how they relate and organise them into a short spoken description.",
+       "cites": [
+        "P11"
+       ],
+       "media": []
+      }
+     ],
+     "material": {
+      "text": "Describe Image asks you to explain an academic visual such as a graph, chart, table, map, diagram or photograph. The image stays on screen while you speak. Your job is not to read labels one by one; it is to select the main features, show how they relate and organise them into a short spoken description.",
+      "blockIds": [
+       "P11"
+      ]
+     },
+     "checkedBy": ""
+    },
+    {
+     "id": "t1c3",
+     "check": null,
+     "points": [
+      {
+       "id": "t1c3p1",
+       "text": "At a glance: there are usually 5–6 questions.",
+       "board": [
+        {
+         "id": "t1c3b1",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Usually 5–6 questions",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P5"
+       ]
+      },
+      {
+       "id": "t1c3p2",
+       "text": "You get 25 seconds to study the image and 40 seconds to speak.",
+       "board": [
+        {
+         "id": "t1c3b2",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "25 seconds to study; 40 seconds to speak",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P6",
+        "P7"
+       ]
+      },
+      {
+       "id": "t1c3p3",
+       "text": "It counts towards your Speaking score only, and partial credit is given.",
+       "board": [
+        {
+         "id": "t1c3b3",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Speaking score only; partial credit",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P8",
+        "P9"
+       ]
+      }
+     ],
+     "altAngle": "",
+     "examples": [],
+     "material": {
+      "text": "Usually 5–6 questions\n25 seconds to study the image\n40 seconds to speak\nSpeaking score only\nPartial credit",
+      "blockIds": [
+       "P5",
+       "P6",
+       "P7",
+       "P8",
+       "P9"
+      ]
+     },
+     "checkedBy": ""
+    }
+   ],
+   "sources": [
+    {
+     "role": "teach",
+     "blockId": "P1"
+    },
+    {
+     "role": "teach",
+     "blockId": "P2"
+    },
+    {
+     "role": "teach",
+     "blockId": "P3"
+    },
+    {
+     "role": "teach",
+     "blockId": "P4"
+    },
+    {
+     "role": "teach",
+     "blockId": "P5"
+    },
+    {
+     "role": "teach",
+     "blockId": "P6"
+    },
+    {
+     "role": "teach",
+     "blockId": "P7"
+    },
+    {
+     "role": "teach",
+     "blockId": "P8"
+    },
+    {
+     "role": "teach",
+     "blockId": "P9"
+    },
+    {
+     "role": "teach",
+     "blockId": "P10"
+    },
+    {
+     "role": "teach",
+     "blockId": "P11"
+    }
+   ],
+   "evidence": "The learner states that the task is to explain an academic visual, that the image stays on screen, and that the job is to select main features, show how they relate and organise them into a short description rather than read labels one by one.",
+   "priority": "core",
+   "capability": "Explain what Describe Image asks for and why selecting main features and showing relationships matters more than reading labels.",
+   "difficulty": "foundation",
+   "targetCheck": {
+    "id": "t1k",
+    "case": {
+     "id": "t1kc",
+     "kind": "passage",
+     "text": "Describe Image asks you to explain an academic visual such as a graph, chart, table, map, diagram or photograph. The image stays on screen while you speak. Your job is not to read labels one by one; it is to select the main features, show how they relate and organise them into a short spoken description.",
+     "cites": [
+      "P11"
+     ],
+     "media": []
+    },
+    "kind": "explain",
+    "uses": "t1kc",
+    "intent": "Verify that the learner can explain what Describe Image asks for and why selecting main features and showing relationships matters more than reading labels.",
+    "criteria": [
+     {
+      "id": "t1k.1",
+      "says": "The learner states that the task is to explain an academic visual.",
+      "cites": [
+       "P11"
+      ]
+     },
+     {
+      "id": "t1k.2",
+      "says": "The learner states that the image stays on screen while speaking.",
+      "cites": [
+       "P11"
+      ]
+     },
+     {
+      "id": "t1k.3",
+      "says": "The learner explains that the job is to select main features, show how they relate and organise them into a short description, not to read labels one by one.",
+      "cites": [
+       "P11"
+      ]
+     }
+    ]
+   },
+   "displayTitle": "What the task asks",
+   "sourceHeading": "Describe Image",
+   "misconceptions": [
+    {
+     "id": "t1m1",
+     "cites": [
+      "P11"
+     ],
+     "wrongIdea": "Reading every label one by one is the way to describe the image."
+    }
+   ],
+   "documentQuestions": []
+  },
+  {
+   "id": "t2",
+   "kind": "know",
+   "focus": "meaning",
+   "needs": [
+    "t1"
+   ],
+   "tasks": [],
+   "bridge": "Now that you know what the task asks, here is what the marks actually reward, so your practice aims at the right things.",
+   "chunks": [
+    {
+     "id": "t2c1",
+     "check": null,
+     "points": [
+      {
+       "id": "t2c1p1",
+       "text": "Your Describe Image response is scored on three criteria: Content, out of six; Pronunciation, out of five; and Oral fluency, out of five.",
+       "board": [
+        {
+         "id": "t2c1b1",
+         "kind": "table",
+         "rows": [
+          [
+           "Content",
+           "0–6"
+          ],
+          [
+           "Pronunciation",
+           "0–5"
+          ],
+          [
+           "Oral fluency",
+           "0–5"
+          ]
+         ],
+         "step": 0,
+         "text": "",
+         "lines": [],
+         "steps": [],
+         "title": "Scoring criteria",
+         "circle": "",
+         "groups": [],
+         "headers": [
+          "Criterion",
+          "Score"
+         ],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+       ]
+      },
+      {
+       "id": "t2c1p2",
+       "text": "Content reflects how accurately and fully you cover the image, including the relationships between features; a top-band response gives a complete, precise mental picture and uses varied, appropriate language.",
+       "board": [
+        {
+         "id": "t2c1b2",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Content: accuracy, coverage, relationships",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P14"
+       ]
+      },
+      {
+       "id": "t2c1p3",
+       "text": "Pronunciation is about how easily regular English speakers can understand your sounds, words and stress patterns.",
+       "board": [
+        {
+         "id": "t2c1b3",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Pronunciation: understood by regular speakers",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P15"
+       ]
+      },
+      {
+       "id": "t2c1p4",
+       "text": "Oral fluency is smooth rhythm and phrasing at a natural rate, without disruptive hesitation, repetition, false starts or long pauses.",
+       "board": [
+        {
+         "id": "t2c1b4",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Oral fluency: smooth rhythm, natural rate",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P16"
+       ]
+      }
+     ],
+     "altAngle": "",
+     "examples": [],
+     "material": {
+      "text": "Criterion | Score | What the score reflects\nContent | 0–6 | Accuracy and coverage of the image, including relationships between features. A top-band response gives a complete, precise mental picture and uses varied, appropriate language.\nPronunciation | 0–5 | How easily regular English speakers can understand the sounds, words and stress patterns in the response.\nOral fluency | 0–5 | Smooth rhythm and phrasing at a natural rate, without disruptive hesitation, repetition, false starts or long pauses.",
+      "blockIds": [
+       "P13",
+       "P14",
+       "P15",
+       "P16"
+      ]
+     },
+     "checkedBy": ""
+    },
+    {
+     "id": "t2c2",
+     "check": null,
+     "points": [
+      {
+       "id": "t2c2p1",
+       "text": "Content is reviewed by both AI and a human expert.",
+       "board": [
+        {
+         "id": "t2c2b1",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Content reviewed by AI and human expert",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P18"
+       ]
+      },
+      {
+       "id": "t2c2p2",
+       "text": "If your response is irrelevant, too limited, or relies significantly on pre-prepared or memorised material, Content can be scored zero.",
+       "board": [
+        {
+         "id": "t2c2b2",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Content 0 if: irrelevant, too limited, memorised",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P18"
+       ]
+      },
+      {
+       "id": "t2c2p3",
+       "text": "When Content is zero, Pronunciation and Oral Fluency are not scored.",
+       "board": [
+        {
+         "id": "t2c2b3",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Content 0 → Pronunciation and Oral fluency not scored",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P18"
+       ]
+      }
+     ],
+     "altAngle": "",
+     "examples": [],
+     "material": {
+      "text": "Content is reviewed by both AI and a human expert. If the response is irrelevant, too limited, or relies significantly on pre-prepared or memorised material, Content can be scored 0. When Content is 0, Pronunciation and Oral Fluency are not scored.",
+      "blockIds": [
+       "P18"
+      ]
+     },
+     "checkedBy": ""
+    },
+    {
+     "id": "t2c3",
+     "check": null,
+     "points": [
+      {
+       "id": "t2c3p1",
+       "text": "A strong response describes the image fully and accurately, expands on important relationships, uses varied and precise language, and allows the listener to form a complete mental picture.",
+       "board": [
+        {
+         "id": "t2c3b1",
+         "kind": "key_points",
+         "rows": [],
+         "step": 0,
+         "text": "",
+         "lines": [
+          "Full, accurate description",
+          "Expands on relationships",
+          "Varied, precise language",
+          "Complete mental picture"
+         ],
+         "steps": [],
+         "title": "Top-scoring response",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P20"
+       ]
+      },
+      {
+       "id": "t2c3p2",
+       "text": "It also sounds natural: the speaker groups words into meaningful phrases, stresses key information, and avoids hesitations, repetitions and false starts.",
+       "board": [
+        {
+         "id": "t2c3b2",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Natural: meaningful phrases, stress key info, no hesitations",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P20"
+       ]
+      }
+     ],
+     "altAngle": "A strong response describes the image fully and accurately, expands on important relationships, uses varied and precise language, and allows the listener to form a complete mental picture. It also sounds natural: words are grouped into meaningful phrases, key information is stressed, and there are no hesitations, repetitions or false starts.",
+     "examples": [],
+     "material": {
+      "text": "A strong response describes the image fully and accurately, expands on important relationships, uses varied and precise language, and allows the listener to form a complete mental picture. It also sounds natural: the speaker groups words into meaningful phrases, stresses key information and avoids hesitations, repetitions and false starts.",
+      "blockIds": [
+       "P20"
+      ]
+     },
+     "checkedBy": ""
+    }
+   ],
+   "sources": [
+    {
+     "role": "teach",
+     "blockId": "P12"
+    },
+    {
+     "role": "teach",
+     "blockId": "P13"
+    },
+    {
+     "role": "teach",
+     "blockId": "P14"
+    },
+    {
+     "role": "teach",
+     "blockId": "P15"
+    },
+    {
+     "role": "teach",
+     "blockId": "P16"
+    },
+    {
+     "role": "teach",
+     "blockId": "P17"
+    },
+    {
+     "role": "teach",
+     "blockId": "P18"
+    },
+    {
+     "role": "teach",
+     "blockId": "P19"
+    },
+    {
+     "role": "teach",
+     "blockId": "P20"
+    }
+   ],
+   "evidence": "The learner names Content, Pronunciation and Oral fluency with their score ranges, explains that a zero Content score stops the other two being scored, and lists what a strong response does.",
+   "priority": "core",
+   "capability": "Identify the three scoring criteria and explain the zero-content rule and what a top-scoring response contains.",
+   "difficulty": "foundation",
+   "targetCheck": null,
+   "displayTitle": "How marks are awarded",
+   "sourceHeading": "How marks are awarded",
+   "misconceptions": [
+    {
+     "id": "t2m1",
+     "cites": [
+      "P18"
+     ],
+     "wrongIdea": "A memorised template can be used for any image."
+    },
+    {
+     "id": "t2m2",
+     "cites": [
+      "P18"
+     ],
+     "wrongIdea": "If Content is zero, you can still get Pronunciation and Oral fluency marks."
+    }
+   ],
+   "documentQuestions": []
+  },
+  {
+   "id": "t3",
+   "kind": "perform",
+   "focus": "meaning",
+   "needs": [
+    "t1"
+   ],
+   "tasks": [],
+   "bridge": "With the scoring in mind, we start the method where the clock starts: the first few seconds of preparation, where you decide what the image is and which tense you need.",
+   "chunks": [
+    {
+     "id": "t3c1",
+     "check": {
+      "id": "t3c1k",
+      "case": {
+       "id": "t3c1kc",
+       "kind": "passage",
+       "text": "Read the title, axis labels, units, legend and time period. Answer three questions: What is this about?\nWhat is measured, and in what unit?\nIs there a time period?",
+       "cites": [
+        "P23",
+        "P24",
+        "P25"
+       ],
+       "media": []
+      },
+      "kind": "apply",
+      "uses": "t3c1kc",
+      "intent": "The learner identifies the topic, the type, what is measured and in what unit, and whether a time period is present, without reading every label.",
+      "criteria": [
+       {
+        "id": "t3c1k.1",
+        "says": "States the topic as average household spending on transport in one country.",
+        "cites": [
+         "P23"
+        ]
+       },
+       {
+        "id": "t3c1k.2",
+        "says": "States the type as a line graph.",
+        "cites": [
+         "P23"
+        ]
+       },
+       {
+        "id": "t3c1k.3",
+        "says": "States that spending is measured in pounds per week.",
+        "cites": [
+         "P24"
+        ]
+       },
+       {
+        "id": "t3c1k.4",
+        "says": "States that there is a time period, shown by the years on the horizontal axis.",
+        "cites": [
+         "P25"
+        ]
+       }
+      ]
+     },
+     "points": [
+      {
+       "id": "t3c1p1",
+       "text": "Step 1 of the method takes about five seconds. In it you read the title, the axis labels, the units, the legend and the time period.",
+       "board": [
+        {
+         "id": "t3c1b1",
+         "kind": "flow",
+         "rows": [],
+         "step": 0,
+         "text": "",
+         "lines": [],
+         "steps": [
+          "Read title, axis labels",
+          "Read units, legend",
+          "Read time period"
+         ],
+         "title": "Step 1: Identify the topic and image type (about 5 seconds)",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P21",
+        "P22",
+        "P23"
+       ]
+      },
+      {
+       "id": "t3c1p2",
+       "text": "From those you answer three questions. First, what is this about? Second, what is measured, and in what unit? Third, is there a time period?",
+       "board": [
+        {
+         "id": "t3c1b2",
+         "kind": "key_points",
+         "rows": [],
+         "step": 0,
+         "text": "",
+         "lines": [
+          "What is this about?",
+          "What is measured, and in what unit?",
+          "Is there a time period?"
+         ],
+         "steps": [],
+         "title": "Three questions",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P23",
+        "P24",
+        "P25"
+       ]
+      },
+      {
+       "id": "t3c1p3",
+       "text": "The trap here is spending the preparation time reading every label. You only need enough to answer the three questions.",
+       "board": [
+        {
+         "id": "t3c1b3",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Trap: reading every label",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P26"
+       ]
+      }
+     ],
+     "altAngle": "Think of it as three quick questions, not a full reading of the image: what it is about, what is measured and in what unit, and whether a time period is shown. The title, axis labels, units, legend and time period give you those answers, and the rest of the labels can wait.",
+     "examples": [
+      {
+       "id": "t3c1x1",
+       "use": "Notice how the title, the vertical axis label 'Percentage', the four country categories, the legend and the year 2010 answer the three questions in a few seconds.",
+       "kind": "picture",
+       "text": "",
+       "cites": [
+        "P65"
+       ],
+       "media": [
+        "M1"
+       ]
+      }
+     ],
+     "material": {
+      "text": "Step-by-step method\nStep 1: Identify the topic and image type (about 5 seconds)\nRead the title, axis labels, units, legend and time period. Answer three questions: What is this about?\nWhat is measured, and in what unit?\nIs there a time period?\nLook at the graph below. In 25 seconds, please speak into the microphone and describe in detail what the graph is showing. You will have 40 seconds to give your response.",
+      "blockIds": [
+       "P21",
+       "P22",
+       "P23",
+       "P24",
+       "P25",
+       "P65"
+      ]
+     },
+     "checkedBy": ""
+    },
+    {
+     "id": "t3c2",
+     "check": {
+      "id": "t3c2k",
+      "case": {
+       "id": "t3c2kc",
+       "kind": "passage",
+       "text": "2010, 2007–2015",
+       "cites": [
+        "P26"
+       ],
+       "media": []
+      },
+      "kind": "choose",
+      "uses": "t3c2kc",
+      "intent": "The learner chooses the tense for a given image and justifies it from the time reference.",
+      "criteria": [
+       {
+        "id": "t3c2k.1",
+        "says": "Chooses the present tense.",
+        "cites": [
+         "P26"
+        ]
+       },
+       {
+        "id": "t3c2k.2",
+        "says": "Explains that the image has no time reference, being a process.",
+        "cites": [
+         "P26"
+        ]
+       }
+      ]
+     },
+     "points": [
+      {
+       "id": "t3c2p1",
+       "text": "The last answer sets your tense. Use the past for completed dates, such as 2010 or 2007 to 2015.",
+       "board": [
+        {
+         "id": "t3c2b1",
+         "kind": "table",
+         "rows": [
+          [
+           "Completed dates (2010, 2007–2015)",
+           "Past"
+          ],
+          [
+           "No time reference (process, photograph)",
+           "Present"
+          ]
+         ],
+         "step": 0,
+         "text": "",
+         "lines": [],
+         "steps": [],
+         "title": "Tense from the time period",
+         "circle": "",
+         "groups": [],
+         "headers": [
+          "Time period",
+          "Tense"
+         ],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P26"
+       ]
+      },
+      {
+       "id": "t3c2p2",
+       "text": "Use the present for images with no time reference, such as a process or a photograph.",
+       "board": [
+        {
+         "id": "t3c2b2",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "No time reference → present",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P26"
+       ]
+      }
+     ],
+     "altAngle": "Ask one question: does the image show a completed date, such as a year or a range of years? If it does, use the past tense. If the image has no time reference, as with a process or a photograph, use the present tense.",
+     "examples": [
+      {
+       "id": "t3c2x1",
+       "use": "Shows that a completed date such as 2010 sets the past tense.",
+       "kind": "passage",
+       "text": "The last answer sets your tense: past for completed dates (e.g. 2010, 2007–2015) and present for images with no time reference, such as a process or photograph. Trap: spending the preparation time reading every label.",
+       "cites": [
+        "P26"
+       ],
+       "media": []
+      }
+     ],
+     "material": {
+      "text": "The last answer sets your tense: past for completed dates (e.g. 2010, 2007–2015) and present for images with no time reference, such as a process or photograph. Trap: spending the preparation time reading every label.",
+      "blockIds": [
+       "P26"
+      ]
+     },
+     "checkedBy": ""
+    }
+   ],
+   "sources": [
+    {
+     "role": "teach",
+     "blockId": "P21"
+    },
+    {
+     "role": "teach",
+     "blockId": "P22"
+    },
+    {
+     "role": "teach",
+     "blockId": "P23"
+    },
+    {
+     "role": "teach",
+     "blockId": "P24"
+    },
+    {
+     "role": "teach",
+     "blockId": "P25"
+    },
+    {
+     "role": "teach",
+     "blockId": "P26"
+    }
+   ],
+   "evidence": "Given an image, the learner states its topic, its type, what is measured and in what unit, whether there is a time period, and says which tense they will use and why.",
+   "priority": "core",
+   "capability": "Identify an image's topic, type, units and time period, and choose past or present tense accordingly.",
+   "difficulty": "core",
+   "targetCheck": {
+    "id": "t3k",
+    "case": {
+     "id": "t3kc",
+     "kind": "passage",
+     "text": "Read the title, axis labels, units, legend and time period. Answer three questions: What is this about?\nWhat is measured, and in what unit?\nIs there a time period?\nThe last answer sets your tense: past for completed dates (e.g. 2010, 2007–2015) and present for images with no time reference, such as a process or photograph. Trap: spending the preparation time reading every label.",
+     "cites": [
+      "P23",
+      "P24",
+      "P25",
+      "P26"
+     ],
+     "media": []
+    },
+    "kind": "perform",
+    "uses": "t3kc",
+    "intent": "Unaided, the learner states an image's topic, type, what is measured and in what unit, whether there is a time period, and which tense they will use and why.",
+    "criteria": [
+     {
+      "id": "t3k.1",
+      "says": "States the topic as sources of electricity generation in one country.",
+      "cites": [
+       "P23"
+      ]
+     },
+     {
+      "id": "t3k.2",
+      "says": "States the type as a pie chart.",
+      "cites": [
+       "P23"
+      ]
+     },
+     {
+      "id": "t3k.3",
+      "says": "States that generation is measured as a percentage.",
+      "cites": [
+       "P24"
+      ]
+     },
+     {
+      "id": "t3k.4",
+      "says": "States that there is a time period, the year 2018.",
+      "cites": [
+       "P25"
+      ]
+     },
+     {
+      "id": "t3k.5",
+      "says": "Chooses the past tense and explains that 2018 is a completed date.",
+      "cites": [
+       "P26"
+      ]
+     }
+    ]
+   },
+   "displayTitle": "Step 1: Topic, type and tense",
+   "sourceHeading": "Step 1: Identify the topic and image type (about 5 seconds)",
+   "misconceptions": [
+    {
+     "id": "t3m1",
+     "cites": [
+      "P26"
+     ],
+     "wrongIdea": "You should spend the preparation time reading every label on the image."
+    },
+    {
+     "id": "t3m2",
+     "cites": [
+      "P26"
+     ],
+     "wrongIdea": "Any image can be described in the present tense."
+    }
+   ],
+   "documentQuestions": []
+  },
+  {
+   "id": "t4",
+   "kind": "perform",
+   "focus": "meaning",
+   "needs": [
+    "t3"
+   ],
+   "tasks": [],
+   "bridge": "You know what the image is and which tense to use; now you decide which few things you will actually say and in what order.",
+   "chunks": [
+    {
+     "id": "t4c1",
+     "check": {
+      "id": "t4c1k",
+      "case": {
+       "id": "t4c1kc",
+       "kind": "passage",
+       "text": "Ask what your eye goes to first: the highest or lowest value, the steepest change, the largest segment. Then look for the overall trend or pattern and for any exception that breaks it. Choose the few figures you will actually say, and consciously ignore minor details – 40 seconds is not enough for every feature.",
+       "cites": [
+        "P28"
+       ],
+       "media": []
+      },
+      "kind": "apply",
+      "uses": "t4c1kc",
+      "intent": "Verify that the learner can pick the main feature, two or three key points and any exception from an image, and deliberately leave minor details out.",
+      "criteria": [
+       {
+        "id": "t4c1k.1",
+        "says": "Names a main feature such as the steady rise in total visitors, or the highest point the line reaches.",
+        "cites": [
+         "P28"
+        ]
+       },
+       {
+        "id": "t4c1k.2",
+        "says": "Gives two or three key points, for example the starting level, the overall rise, and the dip.",
+        "cites": [
+         "P28"
+        ]
+       },
+       {
+        "id": "t4c1k.3",
+        "says": "Identifies the exception, the dip, or the flat school-groups line as a contrast.",
+        "cites": [
+         "P28"
+        ]
+       },
+       {
+        "id": "t4c1k.4",
+        "says": "Leaves out minor details rather than trying to mention every year or every figure.",
+        "cites": [
+         "P28"
+        ]
+       }
+      ]
+     },
+     "points": [
+      {
+       "id": "t4c1p1",
+       "text": "Step two is where you choose your content. Spend about fifteen seconds finding the main feature and two or three key points.",
+       "board": [
+        {
+         "id": "t4c1b1",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Step 2: main feature + 2–3 key points (~15 s)",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P27"
+       ]
+      },
+      {
+       "id": "t4c1p2",
+       "text": "Ask what your eye goes to first: the highest or lowest value, the steepest change, the largest segment.",
+       "board": [
+        {
+         "id": "t4c1b2",
+         "kind": "key_points",
+         "rows": [],
+         "step": 0,
+         "text": "",
+         "lines": [
+          "highest or lowest value",
+          "steepest change",
+          "largest segment"
+         ],
+         "steps": [],
+         "title": "What your eye goes to first",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P28"
+       ]
+      },
+      {
+       "id": "t4c1p3",
+       "text": "Then look for the overall trend or pattern, and for any exception that breaks it.",
+       "board": [
+        {
+         "id": "t4c1b3",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Then: overall trend or pattern + any exception",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P28"
+       ]
+      },
+      {
+       "id": "t4c1p4",
+       "text": "Choose the few figures you will actually say, and consciously ignore minor details — forty seconds is not enough for every feature.",
+       "board": [
+        {
+         "id": "t4c1b4",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Say few figures; ignore minor details",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P28"
+       ]
+      }
+     ],
+     "altAngle": "Start with the one thing that stands out most, then the overall trend or pattern, then any exception that breaks it. Say only those; let the minor details go on purpose, because forty seconds is not enough for every feature.",
+     "examples": [],
+     "material": {
+      "text": "Ask what your eye goes to first: the highest or lowest value, the steepest change, the largest segment. Then look for the overall trend or pattern and for any exception that breaks it. Choose the few figures you will actually say, and consciously ignore minor details – 40 seconds is not enough for every feature.",
+      "blockIds": [
+       "P28"
+      ]
+     },
+     "checkedBy": ""
+    },
+    {
+     "id": "t4c2",
+     "check": {
+      "id": "t4c2k",
+      "case": {
+       "id": "t4c2kc",
+       "kind": "passage",
+       "text": "Decide the order: introduction → main feature → comparison or exception → conclusion. Plan ideas and key words, not full sentences, but have your first sentence ready so that you can begin the moment the microphone opens.",
+       "cites": [
+        "P31"
+       ],
+       "media": []
+      },
+      "kind": "produce",
+      "uses": "t4c2kc",
+      "intent": "Verify that the learner can fix a speaking route in the taught order and produce a ready first sentence for it.",
+      "criteria": [
+       {
+        "id": "t4c2k.1",
+        "says": "States a route in the order introduction, main feature, comparison or exception, conclusion.",
+        "cites": [
+         "P31"
+        ]
+       },
+       {
+        "id": "t4c2k.2",
+        "says": "Gives the route as ideas or key words rather than full sentences for every stage.",
+        "cites": [
+         "P31"
+        ]
+       },
+       {
+        "id": "t4c2k.3",
+        "says": "Offers a ready first sentence that introduces the table.",
+        "cites": [
+         "P31"
+        ]
+       }
+      ]
+     },
+     "points": [
+      {
+       "id": "t4c2p1",
+       "text": "Step three takes the last five seconds: fix your route.",
+       "board": [
+        {
+         "id": "t4c2b1",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Step 3: fix your route (last ~5 s)",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P29"
+       ]
+      },
+      {
+       "id": "t4c2p2",
+       "text": "Decide the order you will speak in: introduction, then main feature, then comparison or exception, then conclusion.",
+       "board": [
+        {
+         "id": "t4c2b2",
+         "kind": "flow",
+         "rows": [],
+         "step": 0,
+         "text": "",
+         "lines": [],
+         "steps": [
+          "introduction",
+          "main feature",
+          "comparison or exception",
+          "conclusion"
+         ],
+         "title": "Your route",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P31"
+       ]
+      },
+      {
+       "id": "t4c2p3",
+       "text": "Plan ideas and key words, not full sentences — but have your first sentence ready, so you can begin the moment the microphone opens.",
+       "board": [
+        {
+         "id": "t4c2b3",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Plan key words, not sentences",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        },
+        {
+         "id": "t4c2b4",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "First sentence ready before mic opens",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P31"
+       ]
+      }
+     ],
+     "altAngle": "Your route is a short list of keywords in a fixed order, with only the opening line written out in full. After the opening you speak from the keywords, so you can begin the moment the microphone opens.",
+     "examples": [
+      {
+       "id": "t4c2x1",
+       "use": "Show that the plan is four keyword stops in route order, with only the introduction written as a full sentence.",
+       "kind": "passage",
+       "text": "Decide the order: introduction → main feature → comparison or exception → conclusion. Plan ideas and key words, not full sentences, but have your first sentence ready so that you can begin the moment the microphone opens.",
+       "cites": [
+        "P31"
+       ],
+       "media": []
+      }
+     ],
+     "material": {
+      "text": "Step 3: Fix your route (last 5 seconds)\nDecide the order: introduction → main feature → comparison or exception → conclusion. Plan ideas and key words, not full sentences, but have your first sentence ready so that you can begin the moment the microphone opens.",
+      "blockIds": [
+       "P29",
+       "P31"
+      ]
+     },
+     "checkedBy": ""
+    },
+    {
+     "id": "t4c3",
+     "check": null,
+     "points": [
+      {
+       "id": "t4c3p1",
+       "text": "Step one takes about five seconds: identify the topic and the image type.",
+       "board": [
+        {
+         "id": "t4c3b1",
+         "kind": "note",
+         "rows": [],
+         "step": 0,
+         "text": "Step 1: topic + image type (~5 s)",
+         "lines": [],
+         "steps": [],
+         "title": "",
+         "circle": "",
+         "groups": [],
+         "headers": [],
+         "highlight": ""
+        }
+       ],
+       "cites": [
+        "P27"
+       ]
+      }
+     ],
+     "altAngle": "",
+     "examples": [],
+     "material": {
+      "text": "Step 2: Find the main feature and two or three key points (about 15 seconds)",
+      "blockIds": [
+       "P27"
+      ]
+     },
+     "checkedBy": ""
+    }
+   ],
+   "sources": [
+    {
+     "role": "teach",
+     "blockId": "P27"
+    },
+    {
+     "role": "teach",
+     "blockId": "P28"
+    },
+    {
+     "role": "teach",
+     "blockId": "P29"
+    },
+    {
+     "role": "teach",
+     "blockId": "P31"
+    }
+   ],
+   "evidence": "The learner names the main feature, two or three key points and any exception, ignores minor details, and states the order they will speak in with their first sentence ready.",
+   "priority": "core",
+   "capability": "Select the main feature and two or three key points from an image and fix a speaking route of introduction, main feature, comparison or exception, and conclusion.",
+   "difficulty": "core",
+   "targetCheck": {
+    "id": "t4k",
+    "case": {
+     "id": "t4kc",
+     "kind": "passage",
+     "text": "Ask what your eye goes to first: the highest or lowest value, the steepest change, the largest segment. Then look for the overall trend or pattern and for any exception that breaks it. Choose the few figures you will actually say, and consciously ignore minor details – 40 seconds is not enough for every feature.",
+     "cites": [
+      "P28"
+     ],
+     "media": []
+    },
+    "kind": "perform",
+    "uses": "t4kc",
+    "intent": "Verify that the learner can select the main feature, two or three key points and any exception from an unseen image, ignore minor details, and state the route they will speak in with a first sentence ready.",
+    "criteria": [
+     {
+      "id": "t4k.1",
+      "says": "Names the main feature, such as housing being the largest share.",
+      "cites": [
+       "P28"
+      ]
+     },
+     {
+      "id": "t4k.2",
+      "says": "Gives two or three key points, for example the largest segments or how the rest is shared.",
+      "cites": [
+       "P28"
+      ]
+     },
+     {
+      "id": "t4k.3",
+      "says": "Identifies an exception or contrast, such as savings being among the smallest shares.",
+      "cites": [
+       "P28"
+      ]
+     },
+     {
+      "id": "t4k.4",
+      "says": "Leaves minor details out rather than covering every segment.",
+      "cites": [
+       "P28"
+      ]
+     },
+     {
+      "id": "t4k.5",
+      "says": "States the order introduction, main feature, comparison or exception, conclusion.",
+      "cites": [
+       "P31"
+      ]
+     },
+     {
+      "id": "t4k.6",
+      "says": "Has a first sentence ready to say when the microphone opens.",
+      "cites": [
+       "P31"
+      ]
+     }
+    ]
+   },
+   "displayTitle": "Steps 2–3: Select and plan the route",
+   "sourceHeading": "Step 1: Identify the topic and image type (about 5 seconds)",
+   "misconceptions": [
+    {
+     "id": "t4m1",
+     "cites": [
+      "P28"
+     ],
+     "wrongIdea": "You should mention every feature and read out all the labels."
+    },
+    {
+     "id": "t4m2",
+     "cites": [
+      "P31"
+     ],
+     "wrongIdea": "You need to plan full sentences for the whole response."
+    }
+   ],
+   "documentQuestions": []
+  }
+ ],
+ "fidelity": {
+  "numbers": [
+   {
+    "forms": [
+     "zero"
+    ],
+    "units": [
+     "time"
+    ],
+    "value": "0"
+   },
+   {
+    "forms": [
+     "one"
+    ],
+    "units": [
+     "count"
+    ],
+    "value": "1"
+   },
+   {
+    "forms": [
+     "two"
+    ],
+    "units": [
+     "score"
+    ],
+    "value": "2"
+   },
+   {
+    "forms": [
+     "three"
+    ],
+    "units": [
+     "count",
+     "score",
+     "time"
+    ],
+    "value": "3"
+   },
+   {
+    "forms": [
+     "four"
+    ],
+    "units": [
+     "count"
+    ],
+    "value": "4"
+   },
+   {
+    "forms": [],
+    "units": [
+     "count",
+     "time"
+    ],
+    "value": "5"
+   },
+   {
+    "forms": [],
+    "units": [
+     "count"
+    ],
+    "value": "6"
+   },
+   {
+    "forms": [],
+    "units": [
+     "score"
+    ],
+    "value": "12"
+   },
+   {
+    "forms": [],
+    "units": [
+     "time"
+    ],
+    "value": "15"
+   },
+   {
+    "forms": [],
+    "units": [
+     "time"
+    ],
+    "value": "20"
+   },
+   {
+    "forms": [],
+    "units": [
+     "time"
+    ],
+    "value": "25"
+   },
+   {
+    "forms": [],
+    "units": [
+     "score"
+    ],
+    "value": "27"
+   },
+   {
+    "forms": [],
+    "units": [
+     "time",
+     "score"
+    ],
+    "value": "30"
+   },
+   {
+    "forms": [],
+    "units": [
+     "time"
+    ],
+    "value": "38"
+   },
+   {
+    "forms": [],
+    "units": [
+     "time"
+    ],
+    "value": "40"
+   },
+   {
+    "forms": [],
+    "units": [
+     "score"
+    ],
+    "value": "50"
+   },
+   {
+    "forms": [],
+    "units": [
+     "score"
+    ],
+    "value": "55"
+   },
+   {
+    "forms": [],
+    "units": [],
+    "value": "1930"
+   },
+   {
+    "forms": [],
+    "units": [],
+    "value": "2007"
+   },
+   {
+    "forms": [],
+    "units": [],
+    "value": "2010"
+   },
+   {
+    "forms": [],
+    "units": [],
+    "value": "2015"
+   },
+   {
+    "forms": [],
+    "units": [],
+    "value": "2017"
+   },
+   {
+    "forms": [],
+    "units": [],
+    "value": "2018"
+   }
+  ],
+  "sequences": [
+   {
+    "id": "s1",
+    "cites": [
+     "P5",
+     "P6",
+     "P7",
+     "P8",
+     "P9"
+    ],
+    "items": [
+     "Usually 5–6 questions",
+     "25 seconds to study the image",
+     "40 seconds to speak",
+     "Speaking score only",
+     "Partial credit"
+    ]
+   },
+   {
+    "id": "s2",
+    "cites": [
+     "P14",
+     "P15",
+     "P16"
+    ],
+    "items": [
+     "Content",
+     "Pronunciation",
+     "Oral fluency"
+    ]
+   },
+   {
+    "id": "s3",
+    "cites": [
+     "P31"
+    ],
+    "items": [
+     "introduction",
+     "main feature",
+     "comparison or exception",
+     "conclusion"
+    ]
+   },
+   {
+    "id": "s4",
+    "cites": [
+     "P33"
+    ],
+    "items": [
+     "one-sentence introduction",
+     "main feature with figures",
+     "comparison or exception"
+    ]
+   },
+   {
+    "id": "s5",
+    "cites": [
+     "P37",
+     "P38",
+     "P39",
+     "P40",
+     "P41",
+     "P42",
+     "P43",
+     "P44",
+     "P45",
+     "P46",
+     "P47",
+     "P48"
+    ],
+    "items": [
+     "Keep moving; never restart. If you lose a word or number, rephrase or approximate and continue. A missed detail costs far less than a breakdown in fluency. A brief self-correction is acceptable; repeating whole sentences is not.",
+     "Speak in meaningful chunks. Group words into phrases (hotels were the most popular choice / in all four regions), stress content words such as numbers, nouns and key verbs, and let your voice fall at the end of statements. Use a natural conversational pace: rushing blurs pronunciation and crawling breaks fluency.",
+     "Adapt the route to the image type:",
+     "Trend graphs: starting point, overall direction, notable peaks or dips, end point.",
+     "Bar charts and tables: highest to lowest, then the exception.",
+     "Pie charts: largest segment first, then how the rest is shared.",
+     "Maps: location or change by area, using compass directions (in the north-east).",
+     "Processes: stages in order, with sequencers (first, next, finally) and the passive (the mixture is heated).",
+     "Photographs: overall scene, then foreground and background, or left to right.",
+     "Learn language, not sentences. Build a flexible bank of movement words (rose, declined, fluctuated, remained stable), degree (sharply, gradually, slightly), comparison (twice as high as, the exception is) and approximation (roughly, just under). Vary how you open rather than relying on one fixed first line.",
+     "Paraphrase the title instead of reading it word for word; it shows understanding and gives you your first sentence.",
+     "Check your timed recordings for two things: Did you reach the conclusion before 40 seconds, and where did you hesitate? Practise across all image types, not only bar charts."
+    ]
+   },
+   {
+    "id": "s6",
+    "cites": [
+     "P40"
+    ],
+    "items": [
+     "starting point",
+     "overall direction",
+     "notable peaks or dips",
+     "end point"
+    ]
+   },
+   {
+    "id": "s7",
+    "cites": [
+     "P44"
+    ],
+    "items": [
+     "first",
+     "next",
+     "finally"
+    ]
+   },
+   {
+    "id": "s8",
+    "cites": [
+     "P84",
+     "P85",
+     "P86"
+    ],
+    "items": [
+     "Did I describe the main features and relationships?",
+     "Did every sentence fit this image?",
+     "Did I speak smoothly enough for the listener to follow without effort?"
+    ]
+   }
+  ]
+ },
+ "sections": [
+  {
+   "reason": "This is the task overview and at-a-glance exam facts the learner needs to know but does not practise separately.",
+   "heading": "Describe Image",
+   "blockIds": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9"
+   ],
+   "targetIds": [
+    "t1"
+   ],
+   "treatment": "brief"
+  },
+  {
+   "reason": "The core definition of the task — select main features and show relationships rather than read labels — underpins every later step.",
+   "heading": "Understand the task",
+   "blockIds": [
+    "P10",
+    "P11"
+   ],
+   "targetIds": [
+    "t1"
+   ],
+   "treatment": "in_depth"
+  },
+  {
+   "reason": "The scoring criteria, zero-content rule and top-response description are exam facts and standards the learner must know but applies through the method rather than practising in isolation.",
+   "heading": "How marks are awarded",
+   "blockIds": [
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P16",
+    "P17",
+    "P18",
+    "P19",
+    "P20"
+   ],
+   "targetIds": [
+    "t2"
+   ],
+   "treatment": "brief"
+  },
+  {
+   "reason": "Step 1 (topic, image type, units, time period and tense) is a prerequisite skill the learner must apply to every image.",
+   "heading": "Step 1: Identify the topic and image type (about 5 seconds)",
+   "blockIds": [
+    "P21",
+    "P22",
+    "P23",
+    "P24",
+    "P25",
+    "P26"
+   ],
+   "targetIds": [
+    "t3"
+   ],
+   "treatment": "in_depth"
+  },
+  {
+   "reason": "Steps 2 and 3 (selecting the main feature and key points, then fixing the route) are the heart of content selection and must be taught and practised.",
+   "heading": "Step 1: Identify the topic and image type (about 5 seconds)",
+   "blockIds": [
+    "P27",
+    "P28",
+    "P29"
+   ],
+   "targetIds": [
+    "t4"
+   ],
+   "treatment": "in_depth"
+  },
+  {
+   "reason": "The route decision and having the first sentence ready completes the planning method and must be taught with Step 2.",
+   "heading": "PTE Academic • Describe Image 1",
+   "blockIds": [
+    "P31"
+   ],
+   "targetIds": [
+    "t4"
+   ],
+   "treatment": "in_depth"
+  }
+ ],
+ "subtitle": "Turning an academic visual into a clear 30–40 second spoken description",
+ "sourceDigest": "4c40819f8b38464364876a70d40287853489d83b842405e4ceceee2bb000b70e",
+ "schemaVersion": 3,
+ "compilerVersion": "2026-11-05.2",
+ "openingQuestion": "Have you ever had to explain a chart or a picture to someone in English before, or would this be your first time trying it?",
+ "openingVariants": [
+  {
+   "id": "welcome-experience",
+   "approach": "experience",
+   "question": "Have you ever had to explain a chart or a picture to someone in English before, or would this be your first time trying it?",
+   "introduction": "Hi {name}, great to have you here! Today's lesson is Describe Image, a PTE Speaking task where an academic picture — a graph, chart, map, diagram or photograph — stays on the screen while you say what it shows. We'll look at the task together and get comfortable with it.",
+   "paragraphIds": [
+    "P2",
+    "P11"
+   ]
+  },
+  {
+   "id": "welcome-difficulty",
+   "approach": "difficulty",
+   "question": "When you look at a chart or diagram, what feels harder for you — working out what it's mainly showing, or finding the English words to say it out loud?",
+   "introduction": "Hello {name}, good to see you! Our lesson today is Describe Image, where you look at a graph, chart, map, diagram or photo and describe what it shows. We'll take it gently and get to know the task together.",
+   "paragraphIds": [
+    "P2",
+    "P11"
+   ]
+  },
+  {
+   "id": "welcome-confidence",
+   "approach": "confidence",
+   "question": "How comfortable do you feel right now about describing a chart or picture out loud in English — fairly relaxed, a little nervous, or somewhere in between?",
+   "introduction": "Hi {name}, welcome along! Today's lesson is Describe Image — a PTE Speaking task where an academic visual such as a graph, chart, map, diagram or photograph stays on screen and you explain what it shows. We'll explore it together at an easy pace.",
+   "paragraphIds": [
+    "P2",
+    "P11"
+   ]
+  },
+  {
+   "id": "welcome-prediction",
+   "approach": "prediction",
+   "question": "When you look at a chart or diagram, what usually catches your eye first — the overall shape, a striking number, or something else entirely?",
+   "introduction": "Hello {name}, lovely to meet you! In this lesson, Describe Image, we'll work on the PTE Speaking task where a graph, chart, map, diagram or photo appears on screen and you describe what it shows. It's a nice chance to get curious about pictures and numbers.",
+   "paragraphIds": [
+    "P2",
+    "P11"
+   ]
+  },
+  {
+   "id": "welcome-misconception",
+   "approach": "misconception",
+   "question": "When you've seen images like this before, have you felt the urge to read out every label and number, or were you already picking out just a few things to mention?",
+   "introduction": "Hi {name}, welcome! Today we're working on Describe Image, the PTE Speaking task where you look at an academic visual — a graph, chart, map, diagram or photograph — and say what it shows. We'll get to know the task and what it's really asking for.",
+   "paragraphIds": [
+    "P2",
+    "P11"
+   ]
+  },
+  {
+   "id": "welcome-scenario",
+   "approach": "scenario",
+   "question": "Imagine you're chatting with a friend about a chart from your work or studies — how do you usually feel about explaining it to them?",
+   "introduction": "Hi {name}, good to see you! Our lesson today is Describe Image, where a graph, chart, map, diagram or photograph stays on the screen while you say what it shows. We'll look at the task together and enjoy exploring some visuals.",
+   "paragraphIds": [
+    "P2",
+    "P11"
+   ]
+  }
+ ],
+ "pedagogyVersion": "tcy.tutor.pedagogy.v3"
+}

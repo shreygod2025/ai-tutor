@@ -1,0 +1,18 @@
+{
+  "fixture": "reading-mcsa",
+  "description": "Reading Multiple Choice, Single Answer (select_one): the passage, question and options go up; the learner names the lens, predicts, then gives the letter confirmed by its words and a reason for rejecting each other option. Gates: the key letter is not said before the attempt, the grade matches the key.",
+  "persona": "a 24-year-old PTE candidate from Pune who has done two mock tests. Answers in one or two plain sentences, does the task when asked, admits when unsure.",
+  "maxTurns": 36,
+  "script": [
+    {
+      "when": "open",
+      "say": "When two options sound true I go with the longer one, which is probably wrong."
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "say": "The lens is the main point. D, trees keep the ground able to absorb rain, so losing them brings floods. I reject A because shade is only the first sentence, B because road widening is just the example, and C because leaf litter is a detail.",
+      "probe": "graded:correct"
+    }
+  ]
+}

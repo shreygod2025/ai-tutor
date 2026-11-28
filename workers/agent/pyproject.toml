@@ -1,0 +1,54 @@
+[project]
+name = "tutor-agent"
+version = "0.1.0"
+description = "LiveKit Agents worker for the TCY AI Language Tutor"
+requires-python = ">=3.11"
+dependencies = [
+  # sarvam: speech in; openai: the OpenAI-compatible client DeepSeek is reached through;
+  # silero: the local VAD.
+  "livekit-agents[sarvam,openai,silero]>=1.7,<1.8",
+  # anthropic: Claude Haiku as the session's other model (plugins/anthropic_llm.py).
+  "livekit-plugins-anthropic>=1.7,<1.8",
+  "livekit-plugins-rumik-ai==0.2.2",
+  # Semantic end-of-turn model (open weights, CPU, runs in the inference process).
+  "livekit-plugins-turn-detector>=1.7,<1.8",
+  "livekit>=0.17.0",
+  # The audio plugins (silero, the LiveKit audio frames) need it. It arrives
+  # transitively through livekit today, which is exactly why it is declared:
+  # a transitive dependency that a supplier drops takes the worker with it.
+  "numpy>=1.26",
+  # A chart picture's solid areas are found, and its boxes drawn for the model to name,
+  # when a lesson is prepared (chart_rings.py). It arrives transitively today; declared for
+  # the same reason as numpy.
+  "pillow>=10.3",
+  "pypdf==6.18.1",
+  "openai>=2,<3",
+  "pydantic>=2.7",
+  "python-dotenv>=1.0",
+  "websockets>=14,<16",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.8", "pytest>=8"]
+
+[project.scripts]
+tutor-agent = "tutor_agent.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+# The rules are the repository's (ruff.toml at the root); src tells import sorting what is
+# first-party here.
+extend = "../../ruff.toml"
+src = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = ["--strict-markers"]
+xfail_strict = true

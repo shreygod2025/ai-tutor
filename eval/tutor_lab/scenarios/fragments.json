@@ -1,0 +1,12 @@
+{
+  "description": "A learner whose words reach the tutor the way speech-to-text cuts them: every answer in three fragments, each its own learner turn, a 'Hello?' while a question is open and a 'Sorry, what?'. Measures that a fragment is waited on rather than answered as if it were the whole answer, and that 'Hello?', 'Sorry, what?' and every other learner turn is met: none is left with nothing said and no deliberate wait (silentTurns).",
+  "persona": "an average PTE learner who answers in short bursts, pausing to think between them. Usually gets the main idea.",
+  "maxTurns": 60,
+  "fragments": 3,
+  "script": [
+    { "when": "open", "say": ["I tried it once", "but I was nervous", "and I read too fast."] },
+    { "when": "check", "say": "Hello?" },
+    { "when": "check", "say": "Sorry, what?" },
+    { "when": "check", "say": ["Because if you", "stop and restart", "the listener loses the meaning."] }
+  ]
+}

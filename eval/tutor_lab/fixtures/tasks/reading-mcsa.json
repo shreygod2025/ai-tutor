@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 3,
+  "compilerVersion": "2026-11-04.1",
+  "pedagogyVersion": "tcy.tutor.pedagogy.v3",
+  "sourceDigest": "fixture-tasks-reading-mcsa",
+  "title": "Reading: Multiple Choice, Single Answer",
+  "subtitle": "",
+  "goal": "Choose the one option the question's lens supports and reject the rest for a reason",
+  "gist": "The question is a lens: it names what the passage is being read for, and only the option that answers through that lens is right, however true the others are.",
+  "opening": "",
+  "openingQuestion": "When two options both sound true, how do you choose between them?",
+  "openingVariants": [],
+  "closing": "",
+  "locale": "en",
+  "sections": [
+    {
+      "blockIds": [
+        "P1"
+      ],
+      "heading": "What the Task Is Really Testing: The Question's Lens",
+      "treatment": "in_depth",
+      "reason": "What the lesson teaches.",
+      "targetIds": [
+        "s1"
+      ]
+    },
+    {
+      "blockIds": [
+        "P2"
+      ],
+      "heading": "Practice Task 1",
+      "treatment": "through_practice",
+      "reason": "The document's practice tasks.",
+      "targetIds": [
+        "s2"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "s1",
+      "kind": "know",
+      "capability": "Name the lens a question puts on a passage",
+      "evidence": "The question is a lens: it names what the passage is being read for, and only the option that answers through that lens is right, however true the others are.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "What the Task Is Really Testing: The Question's Lens",
+      "sourceHeading": "What the Task Is Really Testing: The Question's Lens",
+      "bridge": "True is not the same as asked.",
+      "sources": [
+        {
+          "blockId": "P1",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s1c1",
+          "points": [
+            {
+              "id": "s1c1p1",
+              "text": "Read the question before the options and name its lens: the main point, the writer's purpose, an inference; an option can be true and still fail because it answers a different question.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s1c1b1",
+                  "kind": "key_points",
+                  "title": "The lens",
+                  "lines": [
+                    "Read the question first",
+                    "Name what it asks for",
+                    "True but off-lens is wrong"
+                  ]
+                }
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "Read the question before the options and name its lens: the main point, the writer's purpose, an inference; an option can be true and still fail because it answers a different question."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": {
+        "id": "s1k",
+        "intent": "They explain why a true option can still be wrong.",
+        "kind": "explain",
+        "uses": "",
+        "criteria": [
+          {
+            "id": "s1k.1",
+            "says": "Says the option answers a different question",
+            "cites": [
+              "P1"
+            ]
+          }
+        ]
+      },
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": []
+    },
+    {
+      "id": "s2",
+      "kind": "perform",
+      "capability": "Choose the one right option and reject the others for a reason",
+      "evidence": "One passage, one question, four options, one reason for rejecting each other option.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Practice Task 1",
+      "sourceHeading": "Practice Task 1",
+      "bridge": "Your turn.",
+      "sources": [
+        {
+          "blockId": "P2",
+          "role": "practice"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s2c1",
+          "points": [
+            {
+              "id": "s2c1p1",
+              "text": "The passage, the question and the options go up; name the lens, predict in a few words, then choose.",
+              "cites": [
+                "P2"
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P2"
+            ],
+            "text": "The passage, the question and the options go up; name the lens, predict in a few words, then choose."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": null,
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": [
+        {
+          "id": "s2k1",
+          "kind": "select_one",
+          "role": "practice",
+          "heading": "8. Practice Task 1",
+          "instruction": "Read the text and answer the multiple-choice question by selecting the correct response. Only one response is correct.",
+          "procedure": "Tutor: Present the text, question and options. Ask the student to name the lens, give a prediction in a few words before looking at the options, then choose and give one reason for rejecting each other option.",
+          "stimulus": {
+            "kind": "passage",
+            "text": "Street trees are usually praised for shade, but their quieter service is to the ground beneath them. Their roots open channels that let heavy rain sink instead of running to the drains, and the leaf litter they drop feeds the soil that holds it. A street that loses its trees to road widening floods more often in the following years, not because the climate changed but because the ground forgot how to drink."
+          },
+          "items": [
+            {
+              "id": "s2k1i1",
+              "prompt": "What is the writer's main point?",
+              "options": [
+                "A. Street trees are valued mostly for their shade.",
+                "B. Road widening is the main cause of urban flooding.",
+                "C. Leaf litter should be collected to keep drains clear.",
+                "D. Trees keep the ground able to absorb rain, so losing them brings floods."
+              ],
+              "key": "D"
+            }
+          ],
+          "timing": {
+            "respondSeconds": 90
+          },
+          "responseMode": "selection",
+          "reveal": "after_attempt",
+          "key": "D",
+          "focus": [
+            "Name the lens before the options",
+            "Reject each wrong option with a label: reversed, overreach, too narrow"
+          ],
+          "feedbackHint": "Feedback move: if the student chose A, ask whether shade is what the passage spends its sentences on.",
+          "paragraphIds": [
+            "P2"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": []
+}

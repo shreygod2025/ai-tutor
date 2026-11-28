@@ -1,0 +1,44 @@
+{
+  "name": "ai-language-tutor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TCY-embedded AI Language Tutor â€” LiveKit Agents + Next.js",
+  "engines": {
+    "node": ">=22.12.0 <23",
+    "npm": ">=10.8.0"
+  },
+  "workspaces": [
+    "apps/web",
+    "packages/contracts"
+  ],
+  "scripts": {
+    "bootstrap": "npm install && python -m pip install -e \"./workers/agent[dev]\"",
+    "typecheck": "npm run typecheck -w @tutor/contracts && npm run typecheck -w web && python scripts/checks.py ruff",
+    "test": "npm run test -w @tutor/contracts && npm run test -w web && python scripts/checks.py pytest && npm run verify",
+    "web": "npm run dev -w web",
+    "start": "npm run db:migrate && npm run start -w web",
+    "agent": "node scripts/run-agent.mjs start",
+    "verify": "python scripts/checks.py verify",
+    "verify:docs": "python scripts/checks.py verify-docs",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md}\" --ignore-unknown",
+    "format:check": "prettier --check \"**/*.{ts,tsx,json,md}\" --ignore-unknown",
+    "db:migrate": "node scripts/migrate.mjs",
+    "lessons:prewarm": "node scripts/prewarm-lessons.mjs",
+    "lessons:rollback-plans": "node scripts/rollback-plans.mjs",
+    "lessons:prepare-demos": "node scripts/prepare-demo-lessons.mjs",
+    "verify:delivery": "python scripts/verify-delivery.py",
+    "verify:tcy-handoff": "node scripts/verify-tcy-handoff.cjs",
+    "verify:openapi": "python scripts/verify-openapi.py",
+    "verify:tutor-core": "python scripts/verify-tutor-core.py",
+    "verify:lesson-plan-lane": "python scripts/verify-lesson-plan-lane.py",
+    "verify:lesson-journey": "python scripts/verify-lesson-journey.py"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "prettier": "^3.4.2"
+  },
+  "overrides": {
+    "postcss": "8.5.28",
+    "sharp": "0.35.4"
+  }
+}

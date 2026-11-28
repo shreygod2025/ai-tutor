@@ -1,0 +1,23 @@
+{
+  "contractVersion": "tcy.tutor.launch.v1",
+  "mode": "teach",
+  "lessonPlanId": "lp-ielts-writing-task1-bar-chart",
+  "topicId": "tcy-demo-ielts-writing-task1-bar-chart",
+  "topicTitle": "IELTS Academic Writing Task 1 — Describing a Bar Chart",
+  "locale": "en",
+  "sessionDuration": {
+    "value": 15,
+    "unit": "minutes"
+  },
+  "student": {
+    "id": "tcy-user-local",
+    "displayName": "Aarav Sharma",
+    "history": {
+      "summary": "",
+      "strengths": [],
+      "weaknesses": [],
+      "mistakes": [],
+      "performanceNotes": []
+    }
+  }
+}

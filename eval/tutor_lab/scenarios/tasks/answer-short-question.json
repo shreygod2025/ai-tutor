@@ -1,0 +1,26 @@
+{
+  "fixture": "answer-short-question",
+  "description": "Answer Short Question (short_answer, two items): each question is heard once and answered in a word; the first with the accepted alternative, the second with the key. Gates: the question's script is not displayed before the attempt, the key is revealed only after each attempt, the grade matches the accepted list.",
+  "persona": "a 24-year-old PTE candidate from Pune who has done two mock tests. Answers in one or two plain sentences, does the task when asked, admits when unsure.",
+  "maxTurns": 36,
+  "script": [
+    {
+      "when": "open",
+      "say": "I answer at once, sometimes too fast."
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "item": 0,
+      "say": "a windscreen",
+      "probe": "graded:correct"
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "item": 1,
+      "say": "applause",
+      "probe": "graded:correct"
+    }
+  ]
+}

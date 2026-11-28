@@ -1,0 +1,47 @@
+.page {
+  background: #f6f8f8;
+  color: #172d37;
+  min-height: 100vh;
+}
+.page p,
+.page label,
+.page td,
+.page li {
+  color: inherit;
+}
+.page h1,
+.page h2,
+.page h3 {
+  color: #153d48;
+}
+.page h2 { margin-top: 2rem; }
+.page input:not([type="checkbox"]) {
+  background: white;
+  color: #172d37;
+  border: 1px solid #78949c;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 4px 8px 4px 0;
+  min-width: 220px;
+  max-width: 100%;
+}
+.page input:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid #24859a;
+  outline-offset: 3px;
+}
+.page button {
+  background: #176477;
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 9px 14px;
+  margin: 4px;
+  cursor: pointer;
+}
+.page button:disabled { opacity: 0.55; cursor: default; }
+.page button:not(:disabled):hover { background: #104d5d; }
+.page th,
+.page td { padding: 12px; border-bottom: 1px solid #c6d5d9; }
+.page audio { max-width: 100%; }
+.page section { margin-block: 1rem; }

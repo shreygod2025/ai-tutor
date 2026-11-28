@@ -1,0 +1,9 @@
+{
+  "description": "A learner of a subject lesson (Shiftora's general tutor): gets the idea roughly in their own words, once confuses two of the lesson's terms, asks why a law or a step holds, asks to see the working of a problem, and gets one step of a calculation wrong. Read the transcript for: an expert's explanation of the why (the intuition, not the rule said again), a problem worked step by step with its working on the board and its formula said in words, a check that has them apply the idea rather than say it back, and the wrong step named and taken on from there.",
+  "persona": "a 17-year-old school student revising this topic for an exam. Curious, answers in a sentence or two of plain words, usually gets the main idea but sometimes mixes up two of the lesson's terms, and sometimes slips in the arithmetic of a calculation.",
+  "maxTurns": 150,
+  "script": [
+    {"when": "teach", "segment": 1, "say": "Wait, why is that true though? I can remember it but I don't get why."},
+    {"when": "teach", "segment": 2, "say": "Can you show me the working for one, step by step?"}
+  ]
+}

@@ -1,0 +1,874 @@
+openapi: 3.1.0
+info:
+  title: TCY AI Language Tutor Phase 1 API
+  version: 0.5.0
+  description: >-
+    The lesson contract: publish one PDF per lesson, launch each student by lessonId.
+    The Zod schemas in packages/contracts remain authoritative for semantic validation.
+    A lesson PDF needs selectable text; its recordings and images are https links inside
+    it. TCY credentials, hosts and joint deployment acceptance remain external gates.
+    Server host below is illustrative. All thresholds, enum lists and route templates
+    are defined in packages/contracts/limits.json. Every route the web app serves is
+    listed here, including the worker-only internal routes and the development upload
+    lane; scripts/verify-openapi.py fails when the two drift. The prose reference is
+    docs/integration/api-reference.md and the error vocabulary docs/integration/errors.md.
+tags:
+  - { name: launch, description: How a student enters a lesson (TCY's planner and the browser) }
+  - { name: session, description: What the browser calls during a lesson }
+  - { name: lessons, description: TCY's publishing surface }
+  - { name: admin, description: Cost and privacy, with an administrator's token }
+  - { name: internal, description: Worker-only routes behind the shared secret; never public }
+  - { name: development, description: Development and team-demo deployments only }
+servers:
+  - url: https://{tutorHost}
+    variables:
+      tutorHost:
+        default: tutor.tcyonline.com
+paths:
+  /api/session/launch:
+    post:
+      tags: [launch]
+      summary: Launch a student into a published topic
+      description: Top-level HTTPS form from the TCY study planner. The launch field is a serialized lesson launch (tcy.tutor.lesson.v1); no tokens in URLs. The launch is taught from the newest stored version of its topicId that has not failed, and its categoryId must be the category the topic was published under. Routes use packages/contracts/limits.json templates.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [platformToken, launch]
+              properties:
+                platformToken: { type: string }
+                launch:
+                  type: string
+                  contentMediaType: application/json
+                  contentSchema: { $ref: '#/components/schemas/LessonLaunch' }
+      responses:
+        '303':
+          description: Session access cookie set; redirects to the tutor session page. Response is not cacheable.
+          headers:
+            Location: { schema: { type: string } }
+            Set-Cookie: { schema: { type: string }, description: HttpOnly session access cookie }
+        '400': { $ref: '#/components/responses/CodeError' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/CodeError' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/session/initialize:
+    post:
+      tags: [launch]
+      summary: Admit a signed lesson launch
+      description: The body is `{platformToken, launch}` with a LessonLaunch; the platformToken is the signed student JWT whose launchSha256 digests the launch. It answers with the initialization response and the session cookie. In production only a signed lesson launch is admitted; the bench upload route builds its launch in-process.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/InitializeRequest' }
+      responses:
+        '200':
+          description: Initialized session
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InitializeResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/session/{sessionId}/bootstrap:
+    get:
+      tags: [session]
+      summary: Resolve the persisted session after the form redirect
+      description: Requires the HttpOnly session access cookie matching session, student and tenant. Does not authorize lesson publication. A session that ended with a reason in LIMITS.enums.resumableEndReason is reopened first while its deadline has not passed, so a reload or Rejoin carries the lesson on where it stopped.
+      parameters: [ { $ref: '#/components/parameters/SessionId' } ]
+      responses:
+        '200': { description: Scoped room credentials and safe session presentation metadata; no full answer bank. lessonStatus says whether the pinned lesson is preparing, ready or failed, content: { application/json: { schema: { $ref: '#/components/schemas/InitializeResponse' } } } }
+        '401': { description: "No session cookie, or one for another session or an expired one: `unauthorized`", content: { application/json: { schema: { $ref: '#/components/schemas/CodeError' } } } }
+        '404': { description: "`session_not_found`: the session does not belong to the cookie's learner, or it ended and cannot be reopened", content: { application/json: { schema: { $ref: '#/components/schemas/CodeError' } } } }
+        '503': { description: "`persistence_unavailable`", content: { application/json: { schema: { $ref: '#/components/schemas/CodeError' } } } }
+  /api/session/{sessionId}/notes:
+    get:
+      tags: [session]
+      summary: The learner's notes for this session as a PDF
+      description: Requires the session cookie for this session. One study sheet built on the server from the pinned lesson's plan and the session's checkpoint: the big idea, then one part to each learning objective taught or briefed, headed by its goal: its rules and board notes, its examples (the worked example with its model answer and why it works), the quick checks with their answers and the feedback each answer got, and the practice tasks with the feedback each attempt got and the answers their reveal showed; then what the learner said well, what to practise and what is left for next time. Works during the lesson, with what has been taught so far, and after it. Never a transcript.
+      parameters: [ { $ref: '#/components/parameters/SessionId' } ]
+      responses:
+        '200': { description: The sheet, as an attachment, content: { application/pdf: { schema: { type: string, format: binary } } } }
+        '401': { description: "No session cookie, or one for another session: `unauthorized`", content: { application/json: { schema: { $ref: '#/components/schemas/CodeError' } } } }
+        '404': { description: "`session_not_found`: not this learner's session; `notes_not_available`: the session is pinned to no prepared lesson", content: { application/json: { schema: { $ref: '#/components/schemas/CodeError' } } } }
+        '503': { description: "`persistence_unavailable`", content: { application/json: { schema: { $ref: '#/components/schemas/CodeError' } } } }
+  /api/session/redispatch:
+    post:
+      tags: [session]
+      summary: Ask for the tutor again when none has joined the room
+      description: Called by the session page when no tutor joined within the join timeout. A session pinned to a stored lesson is identified by its session cookie and its dispatch intent is retried from the database. Otherwise the caller's LiveKit room token is verified against the API secret and must name the session's room; the retry is bounded by LIMITS.session.tutorRedispatchMaxAttempts and spaced by LIMITS.session.tutorRedispatchMinIntervalSeconds. A resumable session is reopened first, as the bootstrap does.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sessionId, livekitToken]
+              additionalProperties: false
+              properties:
+                sessionId: { type: string, format: uuid }
+                livekitToken: { type: string, description: The room token the browser received at bootstrap }
+      responses:
+        '200': { description: "The tutor was dispatched again: verdict ok", content: { application/json: { schema: { $ref: '#/components/schemas/RedispatchVerdict' } } } }
+        '400': { description: The body does not match, content: { application/json: { schema: { type: object, properties: { error: { type: string } } } } } }
+        '401': { description: "`unauthorized`: the room token does not verify or names another room", content: { application/json: { schema: { $ref: '#/components/schemas/RedispatchVerdict' } } } }
+        '404': { description: "`unknown_session`", content: { application/json: { schema: { $ref: '#/components/schemas/RedispatchVerdict' } } } }
+        '410': { description: "`expired`: the session's join window has closed", content: { application/json: { schema: { $ref: '#/components/schemas/RedispatchVerdict' } } } }
+        '429': { description: "`too_soon` or `exhausted`", content: { application/json: { schema: { $ref: '#/components/schemas/RedispatchVerdict' } } } }
+        '503': { description: "`unavailable`: the session context could not be read", content: { application/json: { schema: { $ref: '#/components/schemas/RedispatchVerdict' } } } }
+  /api/session/{sessionId}/assets:
+    post:
+      tags: [session]
+      summary: Upload one bounded image, PDF, or text asset
+      parameters: [ { $ref: '#/components/parameters/SessionId' } ]
+      requestBody:
+        required: true
+        content:
+          application/octet-stream: { schema: { type: string, contentEncoding: binary } }
+      description: Requires the session cookie. The bytes are read to a cap, the type is sniffed from the bytes, a PDF is refused when encrypted or over the page limit, and the file is stored under the tenant and session. The response names an assetId the board and the worker read it back by; no public URL exists. Refusals are `{ error, code, reason }` with the reasons in docs/integration/errors.md.
+      responses:
+        '201': { description: Stored, content: { application/json: { schema: { $ref: '#/components/schemas/Asset' } } } }
+        '400': { $ref: '#/components/responses/UploadError' }
+        '401': { $ref: '#/components/responses/UploadError' }
+        '403': { $ref: '#/components/responses/UploadError' }
+        '413': { $ref: '#/components/responses/UploadError' }
+        '415': { $ref: '#/components/responses/UploadError' }
+        '422': { $ref: '#/components/responses/UploadError' }
+        '503': { $ref: '#/components/responses/UploadError' }
+  /api/assets/{assetId}:
+    get:
+      tags: [session]
+      summary: Read a session-scoped asset through the authenticated application proxy
+      description: Requires the session cookie. Serves a recording or image of the lesson this session is pinned to, or the session's own upload; never another session's. Error responses carry no body.
+      parameters:
+        - name: assetId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Asset bytes, with Content-Type and Content-Length }
+        '401': { description: No valid session cookie }
+        '404': { description: Not this session's asset, or no such asset }
+        '503': { description: Storage unavailable }
+  /api/lessons:
+    post:
+      tags: [lessons]
+      summary: Publish a topic's lesson PDF
+      security: [{ PublisherService: [] }]
+      description: One PDF per TCY topic, under its TCY category. Requires prepare scope; the credential decides the tenant. The PDF is fetched from an allowed host, read and kept; the recordings and images it links are fetched and stored; the reading is recorded as a document (approved at once, or a draft for a tenant in LIMITS.lesson.publication.signOffTenants); and a tutor worker is asked to prepare the lesson. The answer carries the document's state and its publication report. The version is the SHA-256 of the PDF bytes; publishing the same bytes again changes nothing. With validate=true nothing is stored or prepared and the answer is the report publishing would give.
+      parameters: [{ name: validate, in: query, required: false, schema: { type: string, enum: ['true'] }, description: Dry run. The PDF and every file it links are fetched and read exactly as publishing does; nothing is stored }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/LessonPublish' } } }
+      responses:
+        '200': { description: This version is already stored and is ready or failed; or, with validate=true, the report, content: { application/json: { schema: { oneOf: [{ $ref: '#/components/schemas/LessonStatus' }, { $ref: '#/components/schemas/LessonValidation' }] } } } }
+        '202': { description: Registered and preparing, content: { application/json: { schema: { $ref: '#/components/schemas/LessonStatus' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '422': { description: The PDF or a file it links cannot be used; the message says which, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/lessons/{topicId}:
+    get:
+      tags: [lessons]
+      summary: Where the newest published version of a topic stands
+      security: [{ PublisherService: [] }]
+      description: Whether the newest version can be taught (preparing; ready when it has a plan of the shape the worker teaches, also after a later re-plan of it failed; or failed with the reason), its document's state and its publication report. A lost prepare job is asked for again, and a topic whose current plan an older reader or compiler made, or whose plan has an earlier shape than LIMITS.lesson.blueprintSchemaVersion, is read or planned again in the shadow of the plan taught. A failed re-plan is tried again after LIMITS.lesson.prepare.replanRetrySeconds, up to LIMITS.lesson.prepare.replanAttempts attempts.
+      parameters: [{ name: topicId, in: path, required: true, schema: { type: string }, description: TCY's topic id, as text }]
+      responses:
+        '200': { description: preparing, ready, or failed with the reason, content: { application/json: { schema: { $ref: '#/components/schemas/LessonStatus' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/lessons/{topicId}/approve:
+    post:
+      tags: [lessons]
+      summary: Approve a topic's document so learners are taught it
+      security: [{ PublisherService: [] }]
+      description: Requires review scope. Body {} approves the newest published version, {"version":"<sha256>"} the one named. Once its plan is ready it is the topic's current plan. A tenant not in LIMITS.lesson.publication.signOffTenants has its documents approved when they are published, so approving again changes nothing.
+      parameters: [{ name: topicId, in: path, required: true, schema: { type: string }, description: TCY's topic id, as text }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/LessonApprove' } } }
+      responses:
+        '200': { description: The approved version, content: { application/json: { schema: { $ref: '#/components/schemas/LessonStatus' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '415': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/lessons/{topicId}/withdraw:
+    post:
+      tags: [lessons]
+      summary: Withdraw a topic from new learners
+      security: [{ PublisherService: [] }]
+      description: Requires prepare scope. No body. Every document of the topic is withdrawn and a launch is refused with lesson_plan_not_available; learners already in it finish on the plan they started. Publishing the topic again brings it back.
+      parameters: [{ name: topicId, in: path, required: true, schema: { type: string }, description: TCY's topic id, as text }]
+      responses:
+        '200': { description: The newest version, with state withdrawn, content: { application/json: { schema: { $ref: '#/components/schemas/LessonStatus' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/internal/lessons/claim:
+    post:
+      tags: [internal]
+      summary: Load a prepared lesson, or take the lease to prepare it
+      security: [{ WorkerService: [] }]
+      description: Body `{tenantId, lessonId, version, owner}`. A session (its id as owner) is answered `ready` with the plan it is pinned to, or pinned now to its version's newest plan. Otherwise `ready` with the newest plan, `claimed` with the lesson to prepare, `held` while another worker prepares it, or `failed` with the reason. Only a plan whose schemaVersion is LIMITS.lesson.blueprintSchemaVersion is handed out; a pin to a plan of an earlier shape counts as none, and a version whose plans all have an earlier shape is planned again and goes to the lease. The lesson carries `ir`, the DocumentIR its pages were read into (null for a version read before documents were kept). A repeated claim by the lease holder renews the lease.
+      responses:
+        '200': { description: The lesson's state for this worker }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/internal/lessons/complete:
+    post:
+      tags: [internal]
+      summary: Store the result of preparing a lesson
+      security: [{ WorkerService: [] }]
+      description: Body `{tenantId, lessonId, version, owner, status, blueprint?, sources?, error?}`. Only the lease holder's result is stored; a ready lesson is never changed. A ready blueprint's schemaVersion is LIMITS.lesson.blueprintSchemaVersion.
+      responses:
+        '200': { description: Stored }
+        '400': { description: "`malformed_request`: the body failed validation, or a ready blueprint has another shape; nothing is stored, and for the latter the lease is let go" }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { description: The lease is held by another worker or the lesson is no longer preparing }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/internal/lessons/replan:
+    get:
+      tags: [internal]
+      summary: List the topics the pre-warm plans again
+      security: [{ WorkerService: [] }]
+      description: Every topic whose current plan's schemaVersion is not LIMITS.lesson.blueprintSchemaVersion, or whose plan is degraded (its usage.degraded; it is taught), and with compiler=true every topic whose current plan a compiler other than LIMITS.lesson.compilerVersion made, withdrawn and unapproved topics apart, with its version's preparation, of one tenant or all. With compiler=true each topic also says why it is listed (reason, one of LIMITS.enums.replanReason; a plan of an earlier shape is shape and a degraded one degraded, whatever made it) and which compiler made its plan (compilerVersion). A topic leaves the list once its new plan is current, not degraded and, asked with compiler=true, of the compiler in force. A listed topic that is preparing with nobody preparing it is dispatched again, as the publisher's status poll does. Called by scripts/prewarm-lessons.mjs.
+      parameters:
+        - { name: tenantId, in: query, required: false, schema: { type: string } }
+        - { name: compiler, in: query, required: false, schema: { type: boolean, default: false } }
+      responses:
+        '200': { description: "`{ topics: [{ tenantId, topicId, version, status, error, failures, degraded }] }`; with compiler=true each topic also has `reason` and `compilerVersion`" }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [internal]
+      summary: Plan one topic again that the pre-warm lists
+      security: [{ WorkerService: [] }]
+      description: Body `{tenantId, topicId, compiler?}`. Starts a re-plan of the topic's current version and asks a worker to prepare it, a compile the worker pays for, only when the topic's current plan has an earlier shape or is degraded (a degraded one on every call that finds it not being made), or, with `compiler` true, was made by a compiler other than LIMITS.lesson.compilerVersion; `started` is false when it is already being made, an earlier-shape or other-compiler plan's last failure is more recent than LIMITS.lesson.prepare.replanRetrySeconds or its LIMITS.lesson.prepare.replanAttempts attempts are spent, its re-plan for the compiler in force is already made, or its plan is one the worker teaches whole (and, with `compiler` true, of the compiler in force).
+      responses:
+        '200': { description: "`{ tenantId, topicId, version, status, started }`" }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/internal/lessons/demo:
+    get:
+      tags: [internal]
+      summary: List the demo lessons with their preparation
+      security: [{ WorkerService: [] }]
+      description: Each lesson of the demo catalogue (LIMITS.paths.demoCatalogue), with its PDF's SHA-256 (version), the bench lesson those bytes are (lessonId) and that version's preparation; status is null for a PDF never registered. A lesson that is preparing with nobody preparing it is dispatched again, as the publisher's status poll does. Called by scripts/prepare-demo-lessons.mjs.
+      responses:
+        '200': { description: "`{ lessons: [{ id, title, lessonId, version, status, error }] }`" }
+        '401': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [internal]
+      summary: Prepare one demo lesson ahead
+      security: [{ WorkerService: [] }]
+      description: Body `{id}`. Registers the demo lesson's PDF exactly as the home page's Start does and asks a worker to prepare it when that leaves it preparing (a PDF never prepared, or one whose preparation failed), a compile the worker pays for. `started` is false for a lesson already ready.
+      responses:
+        '200': { description: "`{ id, lessonId, version, status, started }`" }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/internal/lessons/asset:
+    get:
+      tags: [internal]
+      summary: Read one recording or image of a lesson
+      security: [{ WorkerService: [] }]
+      parameters:
+        - { name: tenantId, in: query, required: true, schema: { type: string } }
+        - { name: lessonId, in: query, required: true, schema: { type: string } }
+        - { name: version, in: query, required: true, schema: { type: string } }
+        - { name: assetId, in: query, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Asset bytes }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/internal/session/{sessionId}/checkpoint:
+    get:
+      tags: [internal]
+      summary: Read the durable worker checkpoint and server-owned deadline
+      security: [{ WorkerService: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/SessionId' }
+        - { name: tenantId, in: query, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Current checkpoint or empty initial revision, content: { application/json: { schema: { $ref: '#/components/schemas/CheckpointState' } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+    post:
+      tags: [internal]
+      summary: Claim worker ownership, join once or save a fenced checkpoint
+      security: [{ WorkerService: [] }]
+      parameters: [{ $ref: '#/components/parameters/SessionId' }]
+      description: Current tenant/session authorization, expected revision, idempotent operation ID and lease generation are enforced. Enum and byte/lease/receipt limits are central. Preparation is excluded from the timer; pause and reconnect do not extend it.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/CheckpointOperation' } } }
+      responses:
+        '200': { description: Durable checkpoint receipt, content: { application/json: { schema: { $ref: '#/components/schemas/CheckpointState' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '410': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/internal/session/{sessionId}/turns:
+    post:
+      tags: [internal]
+      summary: Append a batch of the session's turns to its journal, as the worker
+      security: [{ WorkerService: [] }]
+      description: >-
+        The turn journal (session_turns) holds every learner and tutor turn of a session in
+        full, the record the lesson's memory and an operator read. The worker posts batches
+        of at most LIMITS.session.journal.maxBatchTurns rows, each keyed by (turnId, seq). A
+        batch may be sent again: a key already stored is kept as it is and counted as a
+        duplicate when its role, kind and text match, or reported as a conflict when they do
+        not. The tenant must own the session; an erased session is not found.
+      parameters: [{ $ref: '#/components/parameters/SessionId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tenantId, turns]
+              additionalProperties: false
+              properties:
+                tenantId: { type: string }
+                turns:
+                  type: array
+                  minItems: 1
+                  description: At most LIMITS.session.journal.maxBatchTurns rows; no (turnId, seq) twice
+                  items:
+                    type: object
+                    required: [turnId, seq, at, role, kind, text]
+                    additionalProperties: false
+                    properties:
+                      turnId: { type: integer, minimum: 0 }
+                      seq: { type: integer, minimum: 0, description: The row's place within its turn }
+                      at: { type: string, format: date-time }
+                      role: { type: string, description: A value of LIMITS.enums.turnRole }
+                      kind: { type: string, description: LIMITS.enums.learnerTurnKind for a learner, LIMITS.enums.tutorTurnKind for the tutor }
+                      text: { type: string, description: The whole text, never clipped }
+                      heard: { type: [string, 'null'], description: A tutor turn, the words the learner heard }
+                      spoken: { type: [boolean, 'null'] }
+                      interrupted: { type: [boolean, 'null'] }
+                      beat: { type: [string, 'null'] }
+                      targetId: { type: [string, 'null'] }
+                      stage: { type: [string, 'null'] }
+                      verdict: { type: [string, 'null'] }
+                      action: { type: [string, 'null'] }
+                      latencyMs: { type: [object, 'null'], additionalProperties: { type: number, minimum: 0 } }
+      responses:
+        '200':
+          description: What the batch did
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [accepted, duplicates, conflicts]
+                properties:
+                  accepted: { type: integer }
+                  duplicates: { type: integer }
+                  conflicts: { type: array, items: { type: object, required: [turnId, seq], properties: { turnId: { type: integer }, seq: { type: integer } } } }
+        '400': { description: "`malformed_request`", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '401': { description: "`worker_unauthorized`", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '404': { description: "`session_not_found`", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '413': { description: "`request_too_large`: over LIMITS.materials.maxJsonBytes", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '415': { description: "`json_required`", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '503': { description: "`persistence_unavailable`", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /api/admin/sessions/{sessionId}/notes:
+    get:
+      tags: [admin]
+      summary: A session's notes as a PDF, for an administrator
+      security: [{ AdministratorJwt: [] }]
+      description: Requires a currently valid TCY JWT with admin role; no launch nonce is consumed. The same sheet the learner downloads, for a session in the administrator's own tenant.
+      parameters: [ { $ref: '#/components/parameters/SessionId' } ]
+      responses:
+        '200': { description: The sheet, as an attachment, content: { application/pdf: { schema: { type: string, format: binary } } } }
+        '401': { description: "`unauthorized`", content: { application/json: { schema: { $ref: '#/components/schemas/CodeError' } } } }
+        '403': { description: "`unauthorized`: the token's role is not admin", content: { application/json: { schema: { $ref: '#/components/schemas/CodeError' } } } }
+        '404': { description: "`session_not_found` or `notes_not_available`", content: { application/json: { schema: { $ref: '#/components/schemas/CodeError' } } } }
+        '503': { description: "`persistence_unavailable` or `auth_unavailable`", content: { application/json: { schema: { $ref: '#/components/schemas/CodeError' } } } }
+  /api/admin/session-costs:
+    get:
+      tags: [admin]
+      summary: List or export session costs within the signed administrator tenant
+      security: [{ AdministratorJwt: [] }]
+      description: Requires a currently valid TCY JWT with admin role. No learner launch nonce is consumed. Bounded list/export sizes come from LIMITS.billing. Unknown pricing is labelled rather than treated as zero; invoice reconciliation remains required.
+      parameters:
+        - { name: format, in: query, schema: { type: string }, description: Use csv for a formula-safe CSV; default JSON }
+        - { name: cursor, in: query, schema: { type: string }, description: Opaque nextCursor from the preceding page; preserves exact database timestamp and session ID ordering }
+      responses:
+        '200':
+          description: Tenant-scoped session rows or CSV export
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [sessions, nextCursor]
+                properties:
+                  sessions: { type: array, items: { type: object }, description: 'Session and student ids, categoryId, categoryName, topicId, topicName, dates, duration; endReason from LIMITS.enums.endReason, null while the lesson runs; inputTokens, cachedInputTokens, outputTokens, sttSeconds and ttsCharacters summed from the per-meter breakdown; meteredUsd with meteredInr at the stated inrPerUsd; pricedUsd and unpricedMeters when a meter has no confirmed rate; pricingStatus and capHit; voiceLoopTurns, voiceLoopP50Ms and voiceLoopP95Ms, the time the learner waited for the tutor to start answering, null when no reply was measured' }
+                  nextCursor: { type: [string, 'null'] }
+            text/csv: { schema: { type: string } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/privacy/session/{sessionId}:
+    delete:
+      tags: [admin]
+      summary: Erase one session's learner data
+      security: [{ AdministratorJwt: [] }]
+      description: The administrator's token is claimed for this one session and cannot be used again. Removes the learner id, the written summary, the launch context, the checkpoint and the uploads; keeps the session's timing, cost and latency. Repeating the call with a new token changes nothing.
+      parameters: [{ $ref: '#/components/parameters/SessionId' }]
+      responses:
+        '200': { description: Erased, content: { application/json: { schema: { type: object, required: [erased], properties: { erased: { type: integer } } } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { description: The session's lesson is still running, or the token was already used for another action }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/privacy/student/{studentId}:
+    delete:
+      tags: [admin]
+      summary: Erase every session of one learner in the administrator's tenant
+      security: [{ AdministratorJwt: [] }]
+      description: The administrator's token is claimed for this one learner. A session whose lesson is still running is left and counted in `inProgress`; call again once it has ended.
+      parameters:
+        - { name: studentId, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Counts, content: { application/json: { schema: { type: object, required: [erased, inProgress], properties: { erased: { type: integer }, inProgress: { type: integer } } } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { description: The token was already used for another action }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/internal/retention/sweep:
+    post:
+      tags: [internal]
+      summary: Erase one batch of sessions older than the retention period, and expired checkpoint receipts
+      security: [{ WorkerService: [] }]
+      description: Called from inside the deployment once every LIMITS.privacy.sweepIntervalSeconds. Erases at most LIMITS.privacy.sweepBatch sessions that started more than LIMITS.privacy.retentionDays ago and as many learner records not written for that long, and deletes at most LIMITS.materials.checkpoint.receiptSweepBatch checkpoint receipts older than LIMITS.materials.checkpoint.idempotencyRetentionSeconds; the caller repeats while `remaining` is true.
+      responses:
+        '200': { description: Counts, content: { application/json: { schema: { type: object, required: [erased, receipts, remaining], properties: { erased: { type: integer }, receipts: { type: integer }, remaining: { type: boolean } } } } } }
+        '401': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /api/session/{sessionId}/assets/{assetId}:
+    get:
+      tags: [internal]
+      summary: Read a lesson file or a learner upload for a live session, as the worker
+      security: [{ WorkerService: [] }]
+      description: The worker's way to the bytes an assetId names. A file of the lesson the session is pinned to, else an upload under the session's own namespace. Error responses carry no body.
+      parameters:
+        - { $ref: '#/components/parameters/SessionId' }
+        - { name: assetId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: tenantId, in: query, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Asset bytes }
+        '400': { description: A malformed id or a missing tenantId }
+        '401': { description: The shared secret is missing or wrong }
+        '404': { description: No such session or asset }
+        '503': { description: Storage or the database is unavailable }
+  /api/session/{sessionId}/context:
+    get:
+      tags: [internal]
+      summary: Read the launch a session was started with, as the worker
+      security: [{ WorkerService: [] }]
+      description: A session pinned to a stored lesson is dispatched by reference; the worker reads the full handoff (tenant, learner, launch, pinned lesson) here before it joins the room. While LIMITS.lesson.pedagogy.learnerRecord is true (false by default) the handoff also carries the learner record for this lesson.
+      parameters:
+        - { $ref: '#/components/parameters/SessionId' }
+        - { name: tenantId, in: query, required: true, schema: { type: string } }
+      responses:
+        '200': { description: The dispatch handoff; AgentDispatchHandoffSchema in packages/contracts/src/session.ts is authoritative, plus learnerRecord while the flag is on, content: { application/json: { schema: { $ref: '#/components/schemas/DispatchHandoff' } } } }
+        '400': { description: "`malformed_request`", content: { application/json: { schema: { $ref: '#/components/schemas/CodeError' } } } }
+        '401': { description: "`worker_unauthorized`", content: { application/json: { schema: { $ref: '#/components/schemas/CodeError' } } } }
+        '404': { description: "`session_not_found`", content: { application/json: { schema: { $ref: '#/components/schemas/CodeError' } } } }
+        '503': { description: "`persistence_unavailable`", content: { application/json: { schema: { $ref: '#/components/schemas/CodeError' } } } }
+  /api/session/{sessionId}/end:
+    post:
+      tags: [internal]
+      summary: Record how a session ended, as the worker
+      security: [{ WorkerService: [] }]
+      description: Posted once at close with the final cursor, the metered cost rows, the lesson's written summary and the tutor's reply latency. The record is what the admin cost view and export read. A cost row with no confirmed rate is unpriced with a null cost, never zero. While LIMITS.lesson.pedagogy.learnerRecord is true (false by default) the learnerRecord field is merged into the session's learner's record; otherwise it is accepted and not stored.
+      parameters: [{ $ref: '#/components/parameters/SessionId' }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/EndRecord' } } }
+      responses:
+        '204': { description: Recorded }
+        '400': { description: "`malformed_request`: the record failed validation; the refused fields are logged server-side", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '401': { description: "`worker_unauthorized`", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '403': { description: "`session_mismatch`: the body names another session than the path", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '503': { description: "`persistence_unavailable`", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /api/internal/session/{sessionId}/lesson:
+    post:
+      tags: [internal]
+      summary: Report the pinned lesson's preparation state for one session, as the worker
+      security: [{ WorkerService: [] }]
+      description: The session page shows Start lesson only once the worker has reported ready; failed carries the worker's reason; the learner sees a fixed sentence the web chooses, or none.
+      parameters: [{ $ref: '#/components/parameters/SessionId' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tenantId, status]
+              additionalProperties: false
+              properties:
+                tenantId: { type: string }
+                status: { type: string, description: A value of LIMITS.enums.lessonStatus }
+                error: { type: string, description: Why it failed; at most LIMITS.session.lessonStatus.maxErrorChars }
+      responses:
+        '200': { description: Saved, content: { application/json: { schema: { type: object, required: [ok], properties: { ok: { type: boolean } } } } } }
+        '400': { description: "`malformed_request`", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '401': { description: "`worker_unauthorized`", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '404': { description: "`session_not_found`", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '415': { description: "`json_required`", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '503': { description: "`persistence_unavailable`", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  /api/healthz:
+    get:
+      tags: [session]
+      summary: Liveness of the web app
+      description: Answers without touching the database or LiveKit. The production Compose file's health check for the web service. A healthy answer does not prove speech; only a lesson on a phone does.
+      responses:
+        '200': { description: Up, content: { application/json: { schema: { type: object, required: [ok, service], properties: { ok: { type: boolean }, service: { type: string, enum: [web] } } } } } }
+  /api/dev/lesson-plan:
+    post:
+      tags: [development]
+      summary: Teach an uploaded lesson-plan PDF, or a demo lesson, at once (development and team demo only)
+      description: The bench lane (ADR-038). The upload is registered as a lesson in its own bench tenant and prepared exactly as a published one, then a session is started for the uploader. In place of a file, demoLesson names a lesson of the demo catalogue (LIMITS.paths.demoCatalogue) by its id, and its PDF takes the same path, so a demo lesson prepared on the server ahead starts at once. Behind the team-demo credential whenever TCY_DEMO_PASSWORD_SHA256 is set, and answers 404 in production when it is not. Never a student surface, and never deployed for TCY's learners.
+      security: [{ TeamDemo: [] }, {}]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              description: Either file or demoLesson, never both.
+              properties:
+                file: { type: string, format: binary, description: The lesson PDF, at most LIMITS.upload.maxBytes }
+                demoLesson: { type: string, description: "The id of a lesson of the demo catalogue, such as newtons-second-law: lower-case words joined by dashes. Looked up in the catalogue; never a file name or a path" }
+                media: { type: array, items: { type: string, format: binary }, description: Recordings and images standing in for the PDF's links, matched by file name }
+                options: { type: string, contentMediaType: application/json, description: Learner name, duration in minutes and the model and voice preferences }
+      responses:
+        '200': { description: The session, as /api/session/initialize answers it, with the session cookie, content: { application/json: { schema: { $ref: '#/components/schemas/InitializeResponse' } } } }
+        '400': { description: "`invalid_request`", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '401': { description: Team demo authentication required (HTTP Basic) }
+        '404': { description: "Production without the team-demo credential (no body), or `demo_lesson_not_found`: demoLesson names no lesson of the catalogue", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '413': { description: "`upload_too_large`", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '422': { description: "The PDF could not be turned into a lesson: a PDF or link code from docs/integration/errors.md, or `lesson_plan_not_teachable`", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '503': { description: "`auth_not_configured`, `storage_unavailable`, or `demo_lesson_unavailable`: the catalogue names the demo lesson but its PDF cannot be read here", content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+components:
+  securitySchemes:
+    PublisherService: { type: http, scheme: bearer, description: Server-only publisher credential; it names the tenant a lesson is published into }
+    WorkerService: { type: http, scheme: bearer, description: Trusted worker shared secret; tenant/session authorization is also checked }
+    AdministratorJwt: { type: http, scheme: bearer, bearerFormat: JWT, description: Verified TCY JWT with admin role; org is the only tenant authority }
+    SessionCookie: { type: apiKey, in: cookie, name: tutor_session_access, description: The HttpOnly cookie set at launch; names the session, tenant and learner, and lives LIMITS.livekit.tokenTtlSeconds }
+    TeamDemo: { type: http, scheme: basic, description: The team-demo password (user team), only where TCY_DEMO_PASSWORD_SHA256 is configured }
+  parameters:
+    SessionId:
+      name: sessionId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  responses:
+    CodeError:
+      description: UI-safe code; these existing form/bootstrap branches do not always include a message
+      content: { application/json: { schema: { $ref: '#/components/schemas/CodeError' } } }
+    Error:
+      description: Typed, UI-safe error
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    UploadError:
+      description: An upload refusal; reason is what a client switches on and code repeats it
+      content: { application/json: { schema: { $ref: '#/components/schemas/UploadError' } } }
+  schemas:
+    LessonPublish:
+      type: object
+      description: Structural projection of LessonPublishRequestSchema (packages/contracts/src/lessons.ts), which is authoritative. Ids are TCY's primary keys, as text.
+      required: [categoryId, categoryName, topicId, topicName, pdfUrl]
+      additionalProperties: false
+      properties:
+        categoryId: { type: string, description: TCY's category primary key, as text }
+        categoryName: { type: string, description: The category's name, such as pte or ielts }
+        topicId: { type: string, description: TCY's topic primary key, as text. Letters, digits, dot, dash and underscore }
+        topicName: { type: string, description: Shown to the student as the lesson title }
+        pdfUrl: { type: string, format: uri, description: https, on an allowed host, no credentials }
+        language: { type: string, description: A value of LIMITS.enums.locale }
+    LessonStatus:
+      type: object
+      description: Structural projection of LessonStatusResponseSchema.
+      required: [categoryId, categoryName, topicId, topicName, version, status]
+      additionalProperties: false
+      properties:
+        categoryId: { type: string }
+        categoryName: { type: string }
+        topicId: { type: string }
+        topicName: { type: string }
+        version: { type: string, description: SHA-256 of the PDF bytes }
+        status: { type: string, description: A value of LIMITS.enums.lessonStatus }
+        error: { type: string, description: Present only when the lesson failed to prepare }
+        state: { type: string, description: "The document's state, a value of LIMITS.enums.documentState. Absent for a version published before documents were kept" }
+        report: { $ref: '#/components/schemas/PublicationReport' }
+    LessonValidation:
+      type: object
+      description: Structural projection of LessonValidationResponseSchema. What publishing would report; nothing is stored.
+      required: [categoryId, categoryName, topicId, topicName, version, state, report]
+      additionalProperties: false
+      properties:
+        categoryId: { type: string }
+        categoryName: { type: string }
+        topicId: { type: string }
+        topicName: { type: string }
+        version: { type: string, description: SHA-256 of the PDF bytes }
+        state: { type: string, description: The state publishing would give the document }
+        report: { $ref: '#/components/schemas/PublicationReport' }
+    LessonApprove:
+      type: object
+      description: Structural projection of LessonApproveRequestSchema.
+      additionalProperties: false
+      properties:
+        version: { type: string, description: SHA-256 of the PDF bytes; the newest published version when absent }
+    PublicationReport:
+      type: object
+      description: Structural projection of PublicationReportSchema (packages/contracts/src/lessons.ts).
+      required: [blocks, headings, tables, lists, pictures, recordings, tasks, problems]
+      additionalProperties: false
+      properties:
+        blocks: { type: integer }
+        headings: { type: integer }
+        tables: { type: integer }
+        lists: { type: integer }
+        pictures: { type: integer }
+        recordings:
+          type: object
+          properties:
+            linked: { type: integer, description: Links fetched and stored as recordings }
+            unlinked: { type: array, description: Play buttons with no link behind them, items: { type: object, properties: { page: { type: integer }, label: { type: string } } } }
+        tasks: { type: array, description: "The document's tasks as the lesson's task reader found them, once prepared", items: { type: object } }
+        problems:
+          type: array
+          items:
+            type: object
+            properties:
+              page: { type: integer }
+              quote: { type: string, description: "The document's own words where the problem is" }
+              problem: { type: string }
+              severity: { type: string, description: blocking or warning (LIMITS.enums.publicationProblemSeverity) }
+    LessonLaunch:
+      type: object
+      description: Structural projection of LessonLaunchSchema. The signed token's launchSha256 is the SHA-256 of this object's canonical JSON.
+      required: [contractVersion, categoryId, topicId, durationMinutes, student]
+      additionalProperties: false
+      properties:
+        contractVersion: { type: string, description: LIMITS.lesson.launchContractVersion }
+        categoryId: { type: string, description: Must be the category the topic was published under }
+        categoryName: { type: string }
+        topicId: { type: string }
+        topicName: { type: string }
+        pdfUrl: { type: string, format: uri, description: Read only when no version of the topic is stored }
+        plannerSessionId: { type: string }
+        durationMinutes:
+          type: integer
+          minimum: 1
+          description: The study planner's planned length, recorded with the session. A lesson takes the time it needs, up to a safety stop of LIMITS.session.safetyStopMinutes after the student first joins.
+        language: { type: string, description: A value of LIMITS.enums.locale }
+        student:
+          type: object
+          required: [id]
+          additionalProperties: false
+          properties:
+            id: { type: string }
+            name: { type: string }
+    CheckpointOperation:
+      type: object
+      additionalProperties: false
+      required: [tenantId, workerId, operationId, expectedRevision, operation]
+      properties:
+        tenantId: { type: string }
+        workerId: { type: string }
+        operationId: { type: string, format: uuid }
+        expectedRevision: { type: integer }
+        leaseGeneration: { type: integer }
+        operation: { type: string, description: Defined by limits.enums.checkpointOperation }
+        checkpoint: { type: object, description: Worker checkpoint v1 payload; bounded by limits.materials.checkpoint.maxPayloadBytes }
+        sessionEnded: { type: boolean, description: Terminal accounting save only; claim and join cannot target a closed session }
+    CheckpointState:
+      type: object
+      required: [revision, workerId, leaseGeneration, firstJoinedAt, deadlineAt, checkpoint]
+      properties:
+        revision: { type: integer }
+        workerId: { type: [string, 'null'] }
+        leaseGeneration: { type: integer }
+        firstJoinedAt: { type: [string, 'null'], format: date-time }
+        deadlineAt: { type: [string, 'null'], format: date-time }
+        checkpoint: { type: [object, 'null'] }
+    CodeError:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string }
+        message: { type: string }
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        sessionId: { type: string, format: uuid }
+    InitializeRequest:
+      type: object
+      additionalProperties: false
+      required: [platformToken, launch]
+      properties:
+        platformToken: { type: string }
+        launch: { $ref: '#/components/schemas/LessonLaunch' }
+        clientCapabilities:
+          type: object
+          description: Optional capability report; full bounds and defaults are in ClientCapabilitiesSchema, packages/contracts/src/session.ts.
+          required: [supportsAudioWorklet, supportsWebWorker]
+          properties:
+            supportsAudioWorklet: { type: boolean }
+            supportsWebWorker: { type: boolean }
+            devicePixelRatio: { type: number }
+            userAgent: { type: string }
+            screenWidth: { type: integer }
+            screenHeight: { type: integer }
+    InitializeResponse:
+      type: object
+      description: Full bounds are in InitializeSessionResponseSchema, packages/contracts/src/session.ts.
+      required: [sessionId, roomName, livekitUrl, livekitToken, identity, expiresAt, syncEpochOriginUs, tenantId, lessonPlanId, mode, characterProfileId, features]
+      properties:
+        sessionId: { type: string, format: uuid }
+        roomName: { type: string }
+        livekitUrl: { type: string }
+        livekitToken: { type: string }
+        identity: { type: string }
+        expiresAt: { type: integer }
+        syncEpochOriginUs: { type: string }
+        tenantId: { type: string }
+        lessonPlanId: { type: [string, 'null'] }
+        characterProfileId: { type: [string, 'null'] }
+        mode: { type: string, enum: [teach, doubt] }
+        features: { type: object }
+        preferences: { type: object }
+        lessonTitle: { type: string }
+        studentFirstName: { type: string }
+        lessonStatus: { type: object, description: "The pinned lesson's preparation state (preparing, ready, failed with a learner-safe error); Start lesson waits for ready. Initialize answers preparing for a session pinned to a lesson and ready otherwise" }
+    UploadError:
+      type: object
+      required: [error, code, reason]
+      properties:
+        error: { type: string, description: Fixed human-readable text; never echoes caller input }
+        code: { type: string }
+        reason: { type: string, description: One of the upload reasons in docs/integration/errors.md }
+    RedispatchVerdict:
+      type: object
+      required: [verdict]
+      properties:
+        verdict: { type: string, enum: [ok, unknown_session, expired, too_soon, exhausted, unauthorized, unavailable] }
+    DispatchHandoff:
+      type: object
+      description: Structural projection of AgentDispatchHandoffSchema. The launch carries the lesson reference the session is pinned to and the learner's preferences; it never carries lesson content or an answer key.
+      required: [contractVersion, sessionId, tenantId, studentId, launch]
+      properties:
+        contractVersion: { type: string, description: LIMITS.session.launchContractVersion }
+        sessionId: { type: string, format: uuid }
+        tenantId: { type: string }
+        studentId: { type: string }
+        launch: { type: object, description: LaunchPayloadSchema in packages/contracts/src/session.ts }
+        learnerRecord:
+          type: object
+          description: Present only while LIMITS.lesson.pedagogy.learnerRecord is true. What the learner record holds for this lesson (keyed by launch.lessonPlanId, else launch.lesson.lessonId)
+          required: [targets, preferences]
+          properties:
+            targets: { type: [object, 'null'], description: "The lesson's saved target states as the worker's TargetStates writes them ({policyVersion, targets}); null when the learner has none for this lesson" }
+            preferences: { type: object, description: The learner's saved preferences }
+    EndRecord:
+      type: object
+      description: The worker's session-end record; the Zod schema in apps/web/app/api/session/[sessionId]/end/route.ts is authoritative.
+      required: [sessionId, tenantId, endReason, durationSeconds, cursorUnitId, cursorStepId, cursorCheckpoint, unitsCompleted, capUsd, capHit, breakdown]
+      properties:
+        sessionId: { type: string, format: uuid }
+        tenantId: { type: string }
+        endReason: { type: string, description: 'Why the lesson ended, from LIMITS.enums.endReason (finished, deadline, cost cap, an error, no reply, the voice failed, the learner pressed Exit, the learner''s browser was gone when the room closed)' }
+        durationSeconds: { type: integer }
+        cursorUnitId: { type: string }
+        cursorStepId: { type: string }
+        cursorCheckpoint: { type: string, description: A value of LIMITS.enums.checkpoint }
+        unitsCompleted: { type: integer }
+        capUsd: { type: [number, 'null'] }
+        capHit: { type: boolean }
+        breakdown:
+          type: array
+          description: One row per meter (stt seconds, llm tokens, tts characters); a row with no confirmed rate is pricingStatus unpriced with meteredUsd null
+          items:
+            type: object
+            required: [meter, units, unitType, meteredUsd]
+            properties:
+              meter: { type: string }
+              provider: { type: [string, 'null'] }
+              model: { type: [string, 'null'] }
+              units: { type: number }
+              unitType: { type: string }
+              meteredUsd: { type: [number, 'null'] }
+              inputTokens: { type: integer }
+              cachedInputTokens: { type: integer }
+              outputTokens: { type: integer }
+              rateVersion: { type: [string, 'null'] }
+              pricingStatus: { type: string, description: A value of LIMITS.enums.pricingStatus }
+        workerId: { type: string }
+        leaseGeneration: { type: integer }
+        summary: { type: string, description: The lesson as it went, at most LIMITS.lesson.memory.maxRecordChars }
+        learnerRecord:
+          type: object
+          additionalProperties: false
+          description: This lesson's entry in the learner record, stored only while LIMITS.lesson.pedagogy.learnerRecord is true. At most LIMITS.materials.checkpoint.maxPayloadBytes as JSON
+          required: [lessonPlanId, targets, preferences]
+          properties:
+            lessonPlanId: { type: string, description: At most LIMITS.session.blueprint.maxIdChars }
+            targets: { type: object, description: "The lesson's target states as the worker's TargetStates writes them ({policyVersion, targets})" }
+            preferences: { type: object, description: "The learner's preferences (teachFirst, locale)" }
+        latency:
+          type: object
+          description: The voice loop and its stages in milliseconds, as the worker measured them. The voice loop (turns, voiceLoopP50Ms and voiceLoopP95Ms, all three together) is there when the learner spoke and was answered; a session typed throughout carries the other stages alone. At least one time is carried.
+          minProperties: 1
+          properties:
+            turns: { type: integer }
+            voiceLoopP50Ms: { type: integer }
+            voiceLoopP95Ms: { type: integer }
+            llmFirstTokenP95Ms: { type: integer }
+            speechFirstByteP95Ms: { type: integer }
+            endOfTurnP95Ms: { type: integer }
+    Asset:
+      type: object
+      required: [assetId, mimeType, bytes, sha256]
+      properties:
+        assetId: { type: string, format: uuid }
+        mimeType: { type: string }
+        bytes: { type: integer }
+        sha256: { type: string }

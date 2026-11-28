@@ -1,0 +1,16 @@
+-- Drops idx_session_lessons_unpinned (0017), which no query reads.
+--
+-- 0017 built it for a claim that copied the lesson's plan into each session with no copy
+-- yet (`session_lessons.compiled_lesson IS NULL`). Sessions now pin their plan by reference
+-- (`session_lessons.plan_id`, 0015) and nothing writes `compiled_lesson`, so every session's
+-- copy is null and the partial index would cover the whole table: written on every launch,
+-- read by nothing. A claim reads a session's pin by the primary key.
+--
+-- Not CONCURRENTLY: scripts/migrate.mjs runs each file in one transaction, and DROP INDEX
+-- CONCURRENTLY cannot run inside a transaction block. A plain drop takes an ACCESS EXCLUSIVE
+-- lock on session_lessons for as long as the drop takes, which is the time to unlink the
+-- index, not to scan the table; it waits at most LIMITS.database.migrationLockTimeoutSeconds
+-- for that lock (lock_timeout), and fails and changes nothing if a live transaction holds the
+-- table longer. A database that cannot take that lock drops it first by hand with DROP INDEX
+-- CONCURRENTLY; this file then finds nothing to drop.
+DROP INDEX IF EXISTS idx_session_lessons_unpinned;

@@ -1,0 +1,8 @@
+{
+  "description": "The tutor investigates an actual obstacle and uses the answer, instead of repeating the overview after a personal follow-up.",
+  "persona": "A learner who has attempted this task before. You understand what it asks but hesitate when choosing English words. If the tutor asks for clarification, explain the obstacle honestly; you want useful teaching rather than a survey.",
+  "script": [
+    {"when": "open", "say": "I have tried it, but I get stuck."},
+    {"when": "open", "say": "I usually know what I want to say. Finding the words in English is the hard part."}
+  ]
+}

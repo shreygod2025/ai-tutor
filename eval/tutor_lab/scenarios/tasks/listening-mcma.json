@@ -1,0 +1,18 @@
+{
+  "fixture": "listening-mcma",
+  "description": "Listening Multiple Choice, Multiple Answers (select_many): the question and options go up, the recording plays once, a verdict on each option and the selection by letters confirmed by their words. Gates: the transcript is shown only after the attempt, the key letters are not said before it, the grade matches the key set with the document's scoring.",
+  "persona": "a 24-year-old PTE candidate from Pune who has done two mock tests. Answers in one or two plain sentences, does the task when asked, admits when unsure.",
+  "maxTurns": 36,
+  "script": [
+    {
+      "when": "open",
+      "say": "I tick when I hear the word, which costs me points."
+    },
+    {
+      "when": "perform",
+      "task": "s2k1",
+      "say": "A is dismissed, the first hour is free. B is the same idea, the docking stations are all on one side of the campus. C is dismissed, nobody cited helmets. D is the same idea, the bikes have no cover from the rain. E is dismissed, most trips are shorter. So B and D.",
+      "probe": "graded:correct"
+    }
+  ]
+}

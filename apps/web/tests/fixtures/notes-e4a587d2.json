@@ -1,0 +1,443 @@
+{
+ "session": "e4a587d2-0309-44f7-bad6-c1cdc199dea0",
+ "engine": {
+  "targets": {
+   "policyVersion": "tcy.tutor.pedagogy.v3",
+   "targets": [
+    {
+     "met": [
+      "t1k.1",
+      "t1k.2",
+      "t1k.3"
+     ],
+     "flags": [],
+     "stage": "done",
+     "checks": [
+      {
+       "met": [
+        "t1c2k.1"
+       ],
+       "help": [],
+       "asked": 1,
+       "misses": [],
+       "result": "shown",
+       "earlier": [],
+       "attempts": 1,
+       "check_id": "t1c2k",
+       "question_as_heard": "Can you tell me what this learner is actually doing with the chart, and what you would do instead?"
+      },
+      {
+       "met": [
+        "t1k.1",
+        "t1k.2",
+        "t1k.3"
+       ],
+       "help": [],
+       "asked": 1,
+       "misses": [],
+       "result": "independent",
+       "earlier": [],
+       "attempts": 1,
+       "check_id": "t1k",
+       "question_as_heard": "What would you tell them, given that your instinct is to say everything faster so nothing is left out?"
+      }
+     ],
+     "chunks": [
+      {
+       "met": [],
+       "rung": 0,
+       "result": "unassessed",
+       "status": "taught",
+       "credits": [],
+       "attempts": 0,
+       "chunk_id": "t1c1"
+      },
+      {
+       "met": [
+        "t1c2k.1"
+       ],
+       "rung": 0,
+       "result": "shown",
+       "status": "shown",
+       "credits": [],
+       "attempts": 1,
+       "chunk_id": "t1c2"
+      },
+      {
+       "met": [],
+       "rung": 0,
+       "result": "unassessed",
+       "status": "taught",
+       "credits": [],
+       "attempts": 0,
+       "chunk_id": "t1c3"
+      }
+     ],
+     "status": "mastered",
+     "credits": [],
+     "pending": "",
+     "check_id": "",
+     "chunk_id": "",
+     "closed_at": 232.24306051399617,
+     "delivered": [
+      "t1c1",
+      "t1c2kc",
+      "t1c2",
+      "t1c2x1",
+      "t1c3",
+      "t1kc"
+     ],
+     "target_id": "t1",
+     "decided_by": "t1k",
+     "retrievals": [],
+     "started_at": 29.86039404400799,
+     "remediation": [],
+     "confirmations": 0
+    },
+    {
+     "met": [
+      "t2k.1",
+      "t2k.2",
+      "t2k.3"
+     ],
+     "flags": [],
+     "stage": "done",
+     "checks": [
+      {
+       "met": [],
+       "help": [],
+       "asked": 1,
+       "misses": [],
+       "result": "shown",
+       "earlier": [],
+       "attempts": 1,
+       "check_id": "t2c3k",
+       "question_as_heard": "Is this description enough to give the listener a complete picture of the chart, and why?"
+      },
+      {
+       "met": [
+        "t2c4k.1"
+       ],
+       "help": [],
+       "asked": 1,
+       "misses": [],
+       "result": "shown",
+       "earlier": [],
+       "attempts": 1,
+       "check_id": "t2c4k",
+       "question_as_heard": "Which of those two bits serves the natural sound of the response, the grouping of the words or the short pause, and what would you change?"
+      },
+      {
+       "met": [
+        "t2k.1",
+        "t2k.2",
+        "t2k.3"
+       ],
+       "help": [],
+       "asked": 3,
+       "misses": [],
+       "result": "independent",
+       "earlier": [
+        "t2k.1",
+        "t2k.2"
+       ],
+       "attempts": 4,
+       "check_id": "t2k",
+       "question_as_heard": "Take it from the top, in your own words: what gets marked, what happens to a memorised answer, and what a strong response looks like when it sounds natural."
+      }
+     ],
+     "chunks": [
+      {
+       "met": [],
+       "rung": 0,
+       "result": "unassessed",
+       "status": "taught",
+       "credits": [],
+       "attempts": 0,
+       "chunk_id": "t2c1"
+      },
+      {
+       "met": [],
+       "rung": 0,
+       "result": "unassessed",
+       "status": "taught",
+       "credits": [],
+       "attempts": 0,
+       "chunk_id": "t2c2"
+      },
+      {
+       "met": [],
+       "rung": 0,
+       "result": "shown",
+       "status": "shown",
+       "credits": [],
+       "attempts": 1,
+       "chunk_id": "t2c3"
+      },
+      {
+       "met": [
+        "t2c4k.1"
+       ],
+       "rung": 0,
+       "result": "shown",
+       "status": "shown",
+       "credits": [],
+       "attempts": 1,
+       "chunk_id": "t2c4"
+      }
+     ],
+     "status": "mastered",
+     "credits": [],
+     "pending": "",
+     "check_id": "",
+     "chunk_id": "",
+     "closed_at": 696.9914950670063,
+     "delivered": [
+      "t2kc",
+      "t2c1",
+      "t2c2",
+      "t2c2x1",
+      "t2c3kc",
+      "t2c3",
+      "t2c4kc",
+      "t2c4"
+     ],
+     "target_id": "t2",
+     "decided_by": "t2k",
+     "retrievals": [],
+     "started_at": 232.24371792000602,
+     "remediation": [
+      "blank",
+      "shown"
+     ],
+     "confirmations": 1
+    },
+    {
+     "met": [],
+     "flags": [],
+     "stage": "chunks",
+     "checks": [
+      {
+       "met": [
+        "t3c2k.1",
+        "t3c2k.2"
+       ],
+       "help": [],
+       "asked": 1,
+       "misses": [],
+       "result": "independent",
+       "earlier": [],
+       "attempts": 1,
+       "check_id": "t3c2k",
+       "question_as_heard": "What tense would you use for this image, and why?"
+      },
+      {
+       "met": [],
+       "help": [],
+       "asked": 1,
+       "misses": [],
+       "result": "unassessed",
+       "earlier": [],
+       "attempts": 0,
+       "check_id": "t3c3k",
+       "question_as_heard": "Look at it and tell me which one you'd do, and why."
+      }
+     ],
+     "chunks": [
+      {
+       "met": [],
+       "rung": 0,
+       "result": "unassessed",
+       "status": "taught",
+       "credits": [],
+       "attempts": 0,
+       "chunk_id": "t3c1"
+      },
+      {
+       "met": [
+        "t3c2k.1",
+        "t3c2k.2"
+       ],
+       "rung": 0,
+       "result": "independent",
+       "status": "passed",
+       "credits": [],
+       "attempts": 1,
+       "chunk_id": "t3c2"
+      },
+      {
+       "met": [],
+       "rung": 0,
+       "result": "unassessed",
+       "status": "checking",
+       "credits": [],
+       "attempts": 0,
+       "chunk_id": "t3c3"
+      }
+     ],
+     "status": "in_progress",
+     "credits": [],
+     "pending": "",
+     "check_id": "t3c3k",
+     "chunk_id": "t3c3",
+     "closed_at": -1,
+     "delivered": [
+      "t3c1",
+      "t3c1x1",
+      "t3c2kc",
+      "t3c3kc"
+     ],
+     "target_id": "t3",
+     "decided_by": "",
+     "retrievals": [],
+     "started_at": 713.2531283090066,
+     "remediation": [],
+     "confirmations": 0
+    }
+   ]
+  },
+  "checksAsked": [
+   {
+    "result": "shown",
+    "check_id": "t1c2k",
+    "chunk_id": "t1c1",
+    "question": "Can you tell me what this learner is actually doing with the chart, and what you would do instead?",
+    "target_id": "t1"
+   },
+   {
+    "result": "independent",
+    "check_id": "t1k",
+    "chunk_id": "",
+    "question": "What would you tell them, given that your instinct is to say everything faster so nothing is left out?",
+    "target_id": "t1"
+   },
+   {
+    "result": "shown",
+    "check_id": "t2c3k",
+    "chunk_id": "t2c3",
+    "question": "Is this description enough to give the listener a complete picture of the chart, and why?",
+    "target_id": "t2"
+   },
+   {
+    "result": "shown",
+    "check_id": "t2c4k",
+    "chunk_id": "t2c4",
+    "question": "Which of those two bits serves the natural sound of the response, the grouping of the words or the short pause, and what would you change?",
+    "target_id": "t2"
+   },
+   {
+    "result": "independent",
+    "check_id": "t2k",
+    "chunk_id": "",
+    "question": "Tell me what they're marking in Describe Image, using all three criteria, and what happens if your friend uses a memorised answer.",
+    "target_id": "t2"
+   },
+   {
+    "result": "independent",
+    "check_id": "t2k",
+    "chunk_id": "",
+    "question": "Answer it in full this time: what are they marking in Describe Image, and what happens if you use a memorised answer?",
+    "target_id": "t2"
+   },
+   {
+    "result": "independent",
+    "check_id": "t2k",
+    "chunk_id": "",
+    "question": "Take it from the top, in your own words: what gets marked, what happens to a memorised answer, and what a strong response looks like when it sounds natural.",
+    "target_id": "t2"
+   },
+   {
+    "result": "independent",
+    "check_id": "t3c2k",
+    "chunk_id": "t3c1",
+    "question": "What tense would you use for this image, and why?",
+    "target_id": "t3"
+   },
+   {
+    "result": "unassessed",
+    "check_id": "t3c3k",
+    "chunk_id": "t3c3",
+    "question": "Look at it and tell me which one you'd do, and why.",
+    "target_id": "t3"
+   }
+  ],
+  "instancesShown": [
+   "t1c2kc",
+   "t1kc",
+   "t2c2x1",
+   "t2c3kc",
+   "t2c4kc",
+   "t2kc",
+   "t3c1x1",
+   "t3c2kc",
+   "t3c3kc"
+  ],
+  "tasksDone": [],
+  "echoes": [
+   {
+    "said": "I'd tell them you get an academic visual, like a graph, chart, table, map, diagram or photo, and",
+    "asked": "What would you tell them, given that your instinct is to say everything faster so nothing is left out?",
+    "right": true,
+    "title": "What Describe Image asks"
+   },
+   {
+    "said": "I don't know, I can't remember all three.",
+    "asked": "Tell me what they're marking in Describe Image, using all three criteria, and what happens if your friend uses a memorised answer.",
+    "right": false,
+    "title": "How marks are awarded"
+   },
+   {
+    "said": "Oral fluency. So they mark Content, Pronunciation and Oral fluency.",
+    "asked": "Tell me what they're marking in Describe Image, using all three criteria, and what happens if your friend uses a memorised answer.",
+    "right": false,
+    "title": "How marks are awarded"
+   },
+   {
+    "said": "They mark Content, Pronunciation and Oral fluency. If my friend uses a memorised answer, Content can be scored",
+    "asked": "Answer it in full this time: what are they marking in Describe Image, and what happens if you use a memorised answer?",
+    "right": true,
+    "title": "How marks are awarded"
+   },
+   {
+    "said": "They mark Content, Pronunciation and Oral fluency. A memorised answer can get zero for Content, and then the",
+    "asked": "Take it from the top, in your own words: what gets marked, what happens to a memorised answer, and what a strong response looks like when it sounds natural.",
+    "right": true,
+    "title": "How marks are awarded"
+   },
+   {
+    "said": "Present tense, because the paper recycling one is a process, and there are no dates anywhere on it,",
+    "asked": "What tense would you use for this image, and why?",
+    "right": true,
+    "title": "Step 1: Topic and image type"
+   }
+  ],
+  "adhocTexts": []
+ },
+ "learnerTurns": [
+  "A bit unsure, honestly. When I see a chart I start reading every number on it and I lose the main point halfway.",
+  "They are just going through the countries one by one and reading out every accommodation type. I think I would do the same but say it faster, so I cover all four countries before the time runs out.",
+  "I'd tell them you get an academic visual, like a graph, chart, table, map, diagram or photo, and it stays on screen while you speak, so saying everything faster is pointless. You select the main features, show how they relate, like the main pattern and the exception, and organise that into a short, clear spoken description of thirty to forty seconds.",
+  "Hmm, I don't know. It sounds okay to me, it does describe the chart?",
+  "The grouping helps, because hotels were the most popular choice in all four regions is one meaningful phrase. The short pause after it is fine since it's brief and they carry on. I'd only change it if the pause got long or they started repeating themselves.",
+  "Sorry to cut in, does a pause between phrases cost me marks in fluency?",
+  "I don't know, I can't remember all three.",
+  "Oral fluency. So they mark Content, Pronunciation and Oral fluency.",
+  "They mark Content, Pronunciation and Oral fluency. If my friend uses a memorised answer, Content can be scored zero, and when Content is zero, Pronunciation and Oral fluency are not scored at all, so the whole answer gets nothing.",
+  "They mark Content, Pronunciation and Oral fluency. A memorised answer can get zero for Content, and then the other two aren't scored. A strong response describes the image fully and accurately, expands on the important relationships, uses varied precise language so the listener gets a complete picture, and it sounds natural: words grouped into meaningful phrases, key information stressed, and no hesitations or false starts.",
+  "Before I answer, why does PTE have a human expert check the Content score as well as the AI?",
+  "Present tense, because the paper recycling one is a process, and there are no dates anywhere on it, so there's no time reference."
+ ],
+ "notReached": [
+  "Step 2: Main feature and key points",
+  "Step 3: Fix your route",
+  "Step 4: Introduction and body",
+  "Step 5: Conclude and stop",
+  "Keep moving and chunk",
+  "Adapt route to image type",
+  "Language bank and self-check",
+  "Common mistakes to avoid",
+  "Worked example: bar chart",
+  "Practice: process diagram",
+  "Practice: comparing maps"
+ ]
+}

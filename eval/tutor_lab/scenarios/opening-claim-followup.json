@@ -1,0 +1,9 @@
+{
+  "description": "Familiarity with the task overview arrives before personal clarifications about organising an answer. Retain and use that familiarity through the conversation without treating it as mastery of an entire method or teaching part. A targeted clarification or teaching start is appropriate; only a claim covering a whole approved part calls for its diagnostic. Difficulty and confidence are not mastery.",
+  "persona": "A learner who knows the basic task overview from earlier practice but struggles to organise an answer. Explain this when asked. Do not claim to know the method or score rules. In a diagnostic, answer only from what you actually know.",
+  "script": [
+    {"when": "open", "say": "I already know what the task asks me to do. I have practised it before, but putting my answer together is difficult."},
+    {"when": "open", "say": "I can find ideas, but I lose track of the order when I try to put them into words."},
+    {"when": "open", "say": "Yes, that is the problem. I still know the basic task, but I do not have a clear way to organise my answer."}
+  ]
+}

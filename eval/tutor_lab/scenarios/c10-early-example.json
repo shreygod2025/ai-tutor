@@ -1,0 +1,24 @@
+{
+  "description": "TCY, 23 Oct 2026 (C10): \"When I asked for an example, the lesson was suddenly marked completed without completing the lesson.\" TCY's own lines at the start of a Repeat Sentence lesson: a question at the opening, a request to explain the example on the whiteboard at the first part, then \"Okay. another one.\" Passes when each request is read as an example (or a question, or a remark), the lesson stays on its part, no turn is a recap or the end offer, and the lesson is not finished (`stays`). The run stops once the script is spent (`stopAfterScript`).",
+  "persona": "an average PTE learner. Usually gets the main idea in simple words.",
+  "maxTurns": 16,
+  "stopAfterScript": true,
+  "script": [
+    {
+      "when": "open",
+      "say": "Uh, yes, I have some question regarding the what is chunking?"
+    },
+    {
+      "when": "teach",
+      "segment": 1,
+      "say": "Could you please explain the example of the repeat sentence on the whiteboard?",
+      "probe": ["intent:example|question", "stays"]
+    },
+    {
+      "when": "teach",
+      "segment": 1,
+      "say": "Okay. another one.",
+      "probe": ["intent:example|chat|answer", "stays"]
+    }
+  ]
+}

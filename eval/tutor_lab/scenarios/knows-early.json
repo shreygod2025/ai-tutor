@@ -1,0 +1,11 @@
+{
+  "description": "The owner's own opening from session 30b8ffda on Describe Image, word for word: he already looks for the highs and the lows and the main features of an image. Then a learner who can pick the main features and order a description. Measures that the opening is credited (creditsFromOpening), that a credited chunk is checked first rather than taught (checkFirstMissed), that nothing they showed is taught again (redundantTeachMoves, gated) and how soon the first check on new content comes after the gist (turnsToFirstNewCheck). On Read Aloud the A/B runs knows-early-read-aloud instead.",
+  "persona": "a PTE learner who has described graphs and charts before. Already picks out the main features of an image (the highest and lowest values, the overall pattern) and can put a short description in a sensible order. Answers in one or two plain sentences, in their own words, and says honestly when something is new to them.",
+  "maxTurns": 150,
+  "script": [
+    {
+      "when": "open",
+      "say": "Um, so basically it felt like it was normal like I had to, um, I normally see the highs and the lows of a graph or maybe like, you know, I see the main features of an image."
+    }
+  ]
+}

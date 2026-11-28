@@ -1,0 +1,22 @@
+{
+  "description": "Executable inventory of TCY handoff support: the lesson contract is the only way in. Candidate validation is not endpoint implementation or deployment acceptance.",
+  "contracts": [
+    {
+      "id": "lesson-v1",
+      "contractVersion": "tcy.tutor.lesson.v1",
+      "implemented": true,
+      "productionAccepted": true,
+      "jointProductionAccepted": false,
+      "deployed": false,
+      "contractSource": "packages/contracts/src/lessons.ts",
+      "guide": "docs/integration/production-pipeline.md",
+      "entryPointLimitRefs": [
+        "paths.lessonPublish",
+        "paths.lessonStatus",
+        "paths.sessionLaunch",
+        "paths.sessionInitialize"
+      ],
+      "scope": "One PDF per lesson, published once and prepared once: linked recordings transcribed, linked images described, the blueprint compiled and stored by tenant, topicId and PDF hash. A student launch names the categoryId and topicId and is taught from the stored lesson by LessonEngine. Production deployment and joint TCY acceptance remain pending."
+    }
+  ]
+}

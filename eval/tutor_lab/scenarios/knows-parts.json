@@ -1,0 +1,11 @@
+{
+  "description": "TCY, 'Determine Starting Point': a learner who says at the opening which parts they already know. Measures that each claimed part gets one quick question, a right answer skips it with a line about it, the first miss is taught, and the lesson begins where they really are.",
+  "persona": "an average PTE learner who has practised Read Aloud before. Usually gets the main idea in simple words.",
+  "maxTurns": 14,
+  "script": [
+    {
+      "when": "open",
+      "say": "Yes, I have done it before. I already know what happens in the task, the preparation time and that you record only once, and I know why it matters for the score. What I struggle with is fluency."
+    }
+  ]
+}

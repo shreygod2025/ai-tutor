@@ -1,0 +1,92 @@
+flowchart TD
+
+subgraph PLAN["1 · PLAN  —  compiled once per PDF version, same for every learner (BlueprintV3)"]
+  direction TB
+  P0["PDF blocks + linked recordings / images\n(understood once, for the tutor only)"] --> P1["Plan call: sections in the document's order\ntreatment + reason · learning targets\nsource roles set by code"]
+  P1 --> P1b["Welcome call: greeting · opening question · goodbye\nreviewed by a second call"]
+  P1 --> P2["Author, per target in parallel: CHUNKS\npoints + board notes · second angle\nreal instances as examples"]
+  P2 --> P3["CHECK INTENTS, never questions\none per chunk taught in depth + one per target\nobservable criteria citing their blocks"]
+  P2 --> P4["Document's own questions, word for word\nwith the document's key or none"]
+  P2 --> P5["Code: material slice per chunk · media placed once\nnumbers + ordered lists for the fidelity guard · every id"]
+  P3 & P4 & P5 --> P6["Independent review per target\ninstance or restatement? answerable? echo? supported?"]
+  P6 -->|wanting| P7["repair that field only"] --> P6
+  P6 --> P8{"validate_v3()\nfidelity + structure only"}
+  P8 -->|problems after repair| P9["FAILED with the reasons"]
+  P8 -->|ok| BP(["Plan (lesson_plans)"])
+end
+
+subgraph OPEN["2 · OPENING  —  find where the learner is"]
+  direction TB
+  O1["Prepared greeting + one opening question\n(chosen at join, checkpointed)"] --> O2["their answer, READ PRIVATELY first:\nwhole parts they claim · credits over every target's criteria"]
+  O2 --> O3["PLACE turn: meet their words, the gist,\na personal follow-up or the first move"]
+  O3 --> J1(("→ TEACH"))
+end
+BP --> O1
+
+subgraph LOOP["3 · CHUNKS  —  the learner tries first; one idea taught per turn at most"]
+  direction TB
+  T0{"this chunk's\ncriteria?"}
+  T0 -->|all credited shown| T0a["credited: nothing said, next chunk"]
+  T0 -->|no check, no in-depth block| B0["BRIEF: said in passing, a sentence or two\nwith the turn that follows it"]
+  T0 -->|its check works on a case| CF["CASE FIRST: a line to the case, the case up raw,\nits check asked on it before any teaching"]
+  T0 -->|some shown, or claimed| CF2["CHECK FIRST: the same, the card says why\n(claimed, shown, quiz-me...)"]
+  T0 -->|no case| T1["TEACH: points in the tutor's own words\nnotes revealed as they are spoken\nits examples up and talked through"]
+  T1 --> T5["CHECK written live from intent + criteria\nbuilt on the case or their last words\nnot answerable by repeating · asked last"]
+  CF & CF2 --> F
+  T5 --> F(["FLOOR is the learner's\nthe check opens AS HEARD"])
+end
+J1 -.-> T0
+
+subgraph TARGET["4 · TARGET STAGES"]
+  direction TB
+  S0["entry: target check first when shown, claimed\nor its needs mastered (entryCheck)"] --> S1["chunks"] --> S2["practice: document's questions, then tasks"] --> S3["mastery: the deciding check\nunaided right → mastered"]
+  S3 --> S4["retrieval later: the target check again,\nfresh, on a different case"]
+end
+
+subgraph HEAR["5 · LEARNER SPEAKS"]
+  direction TB
+  L0["every word to the open check, joined\nuntil a turn that answered them is heard"] --> L2{"INTENT\n(the model's reading)"}
+  L2 -->|stop · restart · next · quiz · goto| NAV["code moves the lesson now\none sentence of agreement"]
+  L2 -->|their own question| AN["answered first: plan, then THE DOCUMENT SAYS,\nelse own knowledge said to go beyond today\nthe check stays open, no attempt spent"]
+  L2 -->|an answer| AS["PRIVATE ASSESSMENT\nlive check: against criteria + MATERIAL\ndocument's question: against its key\n+ credits over open criteria"]
+  L2 -->|aside · remark · reply| EV["EVIDENCE READER beside the expression\ncredits applied before the next move"]
+  RP["REPLY (spoke over the tutor mid-idea)\nanswer · finish the idea · ask its check\ncursor never rewinds"]
+end
+F --> L0
+F -.->|interrupts| RP
+
+subgraph LADDER["6 · RESPONSE  —  code selects, the model expresses"]
+  direction TB
+  V1{"verdict"}
+  V1 -->|first try, missed| TF["TAUGHT FROM THEIR ANSWER: what they found confirmed,\nthe points it did not reach taught, notes + examples\nchunk shown, never on the ladder"]
+  V1 -->|correct, unaided| ADV["advance: name what they got, in their words\npraiseAllowed by praise.py"]
+  V1 -->|miss: rung 1 by class| R1["partial → elicit the missing piece\nwrong idea → hint against the MATERIAL line\nblank → scaffold (the only frame)\nform → recast · elsewhere → rephrase"]
+  R1 --> R2["the next miss (ladder.missesBeforeShow):\nthe answer from MATERIAL, one sentence why,\na fresh check on another case"]
+  R2 --> R3["a miss on the fresh check: the answer, kindly;\nchunk shown; on"]
+  ADV & R3 & TF --> NX(("→ next question in this turn\n(next case + its check · doc question · target check)\na chunk to teach: the next turn"))
+end
+AS --> V1
+
+subgraph GUARD["7 · EVERY SENTENCE, BEFORE IT IS HEARD"]
+  direction TB
+  G0["fidelity guard (lesson/fidelity.py)\ncut: a number with a unit the document never states that way\n· a listed item at the wrong position\n· in a check or hint, a quote that is no one's\nonly logged: any other number"] --> G1["praise gate · task secrets withheld\nDevanagari → Latin"]
+  G0 -->|hand-over cut| G2["the check is asked again on its own"]
+end
+
+subgraph CLOSE["8 · RECAP"]
+  direction TB
+  RC["RECAP: what they got right, the one thing to practise,\ntakeaways from the parts actually taught · asks nothing"] --> END["scripted goodbye\nsession record: summary · cost · reply time\nnotes: chunks taught, checks as heard"]
+end
+
+subgraph RAILS["Code-owned rails on every turn"]
+  direction LR
+  RA1["no tools · can't be talked\nout of the lesson"] ~~~ RA2["no lesson content beyond the plan\nnot_in_pack on a miss"] ~~~ RA3["no quota, word list or regex\nover the learner's or the tutor's words for taste"]
+  RA4["every change checkpointed\nresume keeps cursor + open check + credits + memory"] ~~~ RA5["mastery only on an unaided\nright answer to the deciding check"]
+end
+
+classDef warn fill:#fde8e8,stroke:#c0392b,color:#7b1d1d;
+classDef jump fill:#eef3ff,stroke:#4a6fd6,color:#1d3a8a,font-size:12px;
+classDef floor fill:#fff4d6,stroke:#c98a00,color:#5a3d00;
+class P9 warn;
+class J1,NX jump;
+class F,BP floor;

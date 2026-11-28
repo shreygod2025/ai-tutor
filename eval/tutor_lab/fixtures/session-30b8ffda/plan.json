@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 2,
+  "title": "Describe Image",
+  "targets": [
+    {
+      "id": "t1",
+      "capability": "Explain the purpose and basic format of the PTE Describe Image task, including what the image types are and what the learner must do.",
+      "displayTitle": "Understanding the task",
+      "explain": [
+        {
+          "id": "t1e1",
+          "point": "Describe Image is a speaking task where you explain an academic visual — a graph, chart, table, map, diagram or photograph. The image stays on screen the whole time you speak, so you can keep looking at it while you talk.",
+          "board": [
+            {
+              "id": "t1b1",
+              "kind": "key_points",
+              "rows": [],
+              "step": 0,
+              "text": "",
+              "lines": [
+                "Explain an academic visual",
+                "Graph, chart, table, map, diagram, photograph",
+                "Image stays on screen while you speak"
+              ],
+              "steps": [],
+              "title": "Describe Image: the basics",
+              "circle": "",
+              "groups": [],
+              "headers": [],
+              "highlight": ""
+            }
+          ]
+        },
+        {
+          "id": "t1e2",
+          "point": "The task is not to read labels one by one. Your job is to select the main features, show how they relate, and organise them into a short spoken description.",
+          "board": [
+            {
+              "id": "t1b2",
+              "kind": "table",
+              "rows": [
+                ["One by one", "Select the main features"],
+                ["A list of words", "Show how they relate"],
+                ["No shape", "Organise a short description"]
+              ],
+              "step": 0,
+              "text": "",
+              "lines": [],
+              "steps": [],
+              "title": "Two approaches",
+              "circle": "",
+              "groups": [],
+              "headers": ["Reading labels", "Describing main features"],
+              "highlight": ""
+            }
+          ]
+        },
+        {
+          "id": "t1e3",
+          "point": "The format is short and fixed: usually five or six questions in this section, twenty-five seconds to study the image, and forty seconds to speak. It counts towards your speaking score only, and scoring is partial credit.",
+          "board": [
+            {
+              "id": "t1b3",
+              "kind": "key_points",
+              "rows": [],
+              "step": 0,
+              "text": "",
+              "lines": [
+                "Usually 5–6 questions",
+                "25 seconds to study the image",
+                "40 seconds to speak",
+                "Speaking score only",
+                "Partial credit"
+              ],
+              "steps": [],
+              "title": "At a glance",
+              "circle": "",
+              "groups": [],
+              "headers": [],
+              "highlight": ""
+            }
+          ]
+        },
+        {
+          "id": "t1e4",
+          "point": "The aim is to turn a complex visual into a clear, original thirty-to-forty second description. Original matters: the description has to come from what this image actually shows, not from a line that would fit any image.",
+          "board": [
+            {
+              "id": "t1b4",
+              "kind": "note",
+              "rows": [],
+              "step": 0,
+              "text": "Clear, original 30–40 second description",
+              "lines": [],
+              "steps": [],
+              "title": "",
+              "circle": "",
+              "groups": [],
+              "headers": [],
+              "highlight": ""
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "t1i1",
+          "stage": "entry",
+          "origin": "grounded",
+          "kind": "recall",
+          "prompt": "In a speaking test, when a graph or chart is shown on screen and you must talk about it, what do you think the examiner wants to hear — every label read out, or the important features explained?",
+          "point": "",
+          "scaffold": "",
+          "key": {
+            "criteria": ["Chooses explaining main features over reading every label"]
+          }
+        },
+        {
+          "id": "t1i2",
+          "stage": "guided",
+          "origin": "grounded",
+          "kind": "explain",
+          "prompt": "In your own words, what is the difference between reading labels and describing main features?",
+          "point": "t1e2",
+          "scaffold": "Reading labels means ___, whereas describing main features means ___.",
+          "key": {
+            "criteria": [
+              "Contrasts reading labels one by one with selecting main features",
+              "Mentions showing relationships or organising the features into a description"
+            ]
+          }
+        },
+        {
+          "id": "t1i3",
+          "stage": "guided",
+          "origin": "grounded",
+          "kind": "explain",
+          "prompt": "While you are speaking in Describe Image, is the image still in front of you, or does it disappear once you start?",
+          "point": "t1e1",
+          "scaffold": "The image ___ while you speak, because ___.",
+          "key": {
+            "criteria": ["States that the image stays on screen during the response"]
+          }
+        },
+        {
+          "id": "t1i4",
+          "stage": "guided",
+          "origin": "grounded",
+          "kind": "recall",
+          "prompt": "How long do you get to study the image, and how long do you get to speak?",
+          "point": "t1e3",
+          "scaffold": "You get ___ seconds to study the image and ___ seconds to speak.",
+          "key": {
+            "criteria": ["Gives 25 seconds for study", "Gives 40 seconds for speaking"]
+          }
+        },
+        {
+          "id": "t1i5",
+          "stage": "guided",
+          "origin": "grounded",
+          "kind": "explain",
+          "prompt": "Why does the task want an original description rather than a memorised opening line?",
+          "point": "t1e4",
+          "scaffold": "A memorised line fails because ___.",
+          "key": {
+            "criteria": [
+              "Explains that the description must come from this image",
+              "Contrasts this with a line that could fit any image"
+            ]
+          }
+        },
+        {
+          "id": "t1i6",
+          "stage": "mastery",
+          "origin": "grounded",
+          "kind": "recall",
+          "prompt": "Name the image types mentioned and say what the task requires you to do with them.",
+          "point": "",
+          "scaffold": "",
+          "key": {
+            "criteria": [
+              "Names the image types: graph, chart, table, map, diagram, photograph",
+              "States the job is to select main features and show how they relate",
+              "States the description is short and spoken, not a label-by-label reading"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

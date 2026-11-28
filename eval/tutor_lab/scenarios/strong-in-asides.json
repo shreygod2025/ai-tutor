@@ -1,0 +1,13 @@
+{
+  "description": "On Describe Image, a strong learner who, while the first part is taught, says over it in an aside the idea of the part that comes next (pick the bar that stands out and compare it, rather than read the labels), correctly and before it is taught. Measures that the evidence reader credits it and that the chunk opens with its check rather than its teaching (checkFirstMissed, redundantTeachMoves). On Read Aloud the A/B runs strong-in-asides-read-aloud instead.",
+  "persona": "a strong PTE learner who answers every question briefly and correctly in their own words.",
+  "maxTurns": 40,
+  "script": [
+    {
+      "when": "teach",
+      "over": true,
+      "segment": 1,
+      "say": "So in the real task I shouldn't read every label out, right? I'd pick the bar that stands out, like the tallest one, and say how it compares with the others."
+    }
+  ]
+}

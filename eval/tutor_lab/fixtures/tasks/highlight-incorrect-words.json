@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 3,
+  "compilerVersion": "2026-11-04.1",
+  "pedagogyVersion": "tcy.tutor.pedagogy.v3",
+  "sourceDigest": "fixture-tasks-highlight-incorrect-words",
+  "title": "Listening: Highlight Incorrect Words",
+  "subtitle": "",
+  "goal": "Find the words on screen that differ from what the speaker says, without clicking wrong ones",
+  "gist": "The swapped word is a close relative that keeps the sentence sensible, so the eye must stay on the voice, one word behind it, and never run ahead.",
+  "opening": "",
+  "openingQuestion": "When you read along with a recording, do your eyes run ahead of the voice or behind it?",
+  "openingVariants": [],
+  "closing": "",
+  "locale": "en",
+  "sections": [
+    {
+      "blockIds": [
+        "P1"
+      ],
+      "heading": "What the Task Is Really Testing: Swaps That Still Make Sense",
+      "treatment": "in_depth",
+      "reason": "What the lesson teaches.",
+      "targetIds": [
+        "s1"
+      ]
+    },
+    {
+      "blockIds": [
+        "P2"
+      ],
+      "heading": "Practice Task 1",
+      "treatment": "through_practice",
+      "reason": "The document's practice tasks.",
+      "targetIds": [
+        "s2"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "s1",
+      "kind": "know",
+      "capability": "Keep the eye one word behind the voice",
+      "evidence": "The swapped word is a close relative that keeps the sentence sensible, so the eye must stay on the voice, one word behind it, and never run ahead.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "What the Task Is Really Testing: Swaps That Still Make Sense",
+      "sourceHeading": "What the Task Is Really Testing: Swaps That Still Make Sense",
+      "bridge": "The swap makes sense; that is the trap.",
+      "sources": [
+        {
+          "blockId": "P1",
+          "role": "teach"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s1c1",
+          "points": [
+            {
+              "id": "s1c1p1",
+              "text": "A swapped word is a near neighbour, a different form or a similar sound, and the sentence still makes sense, so you cannot catch it by meaning; keep your eye one word behind the voice and click only what you heard differ.",
+              "cites": [
+                "P1"
+              ],
+              "board": [
+                {
+                  "id": "s1c1b1",
+                  "kind": "key_points",
+                  "title": "The trap",
+                  "lines": [
+                    "The swap still makes sense",
+                    "Eye one word behind the voice",
+                    "Click only what you heard differ"
+                  ]
+                }
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P1"
+            ],
+            "text": "A swapped word is a near neighbour, a different form or a similar sound, and the sentence still makes sense, so you cannot catch it by meaning; keep your eye one word behind the voice and click only what you heard differ."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": {
+        "id": "s1k",
+        "intent": "They explain why a swapped word cannot be caught by meaning alone.",
+        "kind": "explain",
+        "uses": "",
+        "criteria": [
+          {
+            "id": "s1k.1",
+            "says": "Says the swap keeps the sentence sensible",
+            "cites": [
+              "P1"
+            ]
+          }
+        ]
+      },
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": []
+    },
+    {
+      "id": "s2",
+      "kind": "perform",
+      "capability": "List the swapped words after one hearing",
+      "evidence": "One on-screen text, one recording, the words to click, scored plus one and minus one.",
+      "focus": "meaning",
+      "needs": [],
+      "difficulty": "core",
+      "priority": "core",
+      "displayTitle": "Practice Task 1",
+      "sourceHeading": "Practice Task 1",
+      "bridge": "Your turn.",
+      "sources": [
+        {
+          "blockId": "P2",
+          "role": "practice"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "s2c1",
+          "points": [
+            {
+              "id": "s2c1p1",
+              "text": "The on-screen text goes up for ten seconds; the recording plays once; then the words you would click.",
+              "cites": [
+                "P2"
+              ]
+            }
+          ],
+          "altAngle": "",
+          "material": {
+            "blockIds": [
+              "P2"
+            ],
+            "text": "The on-screen text goes up for ten seconds; the recording plays once; then the words you would click."
+          },
+          "examples": [],
+          "check": null
+        }
+      ],
+      "targetCheck": null,
+      "documentQuestions": [],
+      "misconceptions": [],
+      "tasks": [
+        {
+          "id": "s2k1",
+          "kind": "find_in_text",
+          "role": "practice",
+          "heading": "8. Practice Task 1",
+          "instruction": "You will hear a recording. Below is a transcription of the recording. Some words in the transcription differ from what the speaker(s) said. Please click on the words that are different.",
+          "procedure": "Tutor: Show the on-screen version for 10 seconds and ask the student to sound out any difficult content words. Then play audio 2. Once the audio ends, ask the student to list the words they would click, then score them: +1 for each correct word, -1 for each wrong one.",
+          "stimulus": {
+            "kind": "recording",
+            "media": [
+              "hiw-audio-2"
+            ],
+            "text": "Translators often say that the hardest part of their work is not the vocabulary but the nuisance of tone. A joke that lands lightly in one language can sound cruel in another, and a formal apology can read as cold. Good translators therefore listen to the whole paragraph before they choose a single verb, because the register of the sentence is decided by its neighbours, not by its dictionary meaning.",
+            "hiddenText": "Translators often say that the hardest part of their work is not the vocabulary but the nuance of tone. A joke that lands lightly in one language can sound cruel in another, and a formal apology can read as cold. Good translators therefore listen to the whole passage before they choose a single word, because the register of the sentence is decided by its neighbours, not by its literal meaning."
+          },
+          "items": [
+            {
+              "id": "s2k1i1",
+              "prompt": "nuisance",
+              "key": "nuance"
+            },
+            {
+              "id": "s2k1i2",
+              "prompt": "paragraph",
+              "key": "passage"
+            },
+            {
+              "id": "s2k1i3",
+              "prompt": "verb",
+              "key": "word"
+            },
+            {
+              "id": "s2k1i4",
+              "prompt": "dictionary",
+              "key": "literal"
+            }
+          ],
+          "timing": {
+            "previewSeconds": 10
+          },
+          "responseMode": "spoken_short",
+          "reveal": "after_attempt",
+          "key": "Key (4): nuisance (said: nuance); paragraph (said: passage); verb (said: word); dictionary (said: literal).",
+          "focus": [
+            "Eye one word behind the voice",
+            "Click only what you heard differ; a guess costs a point"
+          ],
+          "scoring": "Plus one for each correct word, minus one for each wrong one, floor zero.",
+          "feedbackHint": "Feedback move: for each wrong click, ask whether it was a sound swap or a meaning swap that caught them.",
+          "paragraphIds": [
+            "P2"
+          ]
+        }
+      ]
+    }
+  ],
+  "media": [
+    {
+      "id": "hiw-audio-2",
+      "kind": "audio",
+      "assetId": "fixture-hiw-2",
+      "title": "Play Audio 2",
+      "about": "Translators often say that the hardest part of their work is not the vocabulary but the nuance of tone. A joke that lands lightly in one language can sound cruel in another, and a formal apology can read as cold. Good translators therefore listen to the whole passage before they choose a single word, because the register of the sentence is decided by its neighbours, not by its literal meaning."
+    }
+  ]
+}
