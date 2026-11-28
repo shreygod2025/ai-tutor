@@ -237,15 +237,14 @@ class Settings:
 
         Each pre-warmed job process costs real memory before any student joins.
         A laptop running the SFU, Next.js and this worker has one student at a
-        time, so a loopback SFU keeps one warm process; a real deployment keeps
-        the library default unless the operator sets LIVEKIT_IDLE_PROCESSES
-        explicitly.
+        time, so a loopback SFU keeps one warm process; on cloud instances (e.g. Render 512MB free tier),
+        default to 0 to avoid out-of-memory crashes on startup.
         """
         if self.idle_processes is not None:
             return self.idle_processes
         if _is_loopback(self.livekit_url):
             return 1
-        return None
+        return 0
 
     def validate_runtime(self) -> None:
         """Reject a runtime selection that is not the tutor's, before a room is opened.

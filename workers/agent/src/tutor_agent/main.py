@@ -195,6 +195,7 @@ def worker_options(settings: Settings) -> dict[str, Any]:
     }
     if settings.livekit_worker_port is not None:
         opts["port"] = settings.livekit_worker_port
+        opts["host"] = "0.0.0.0"
     opts["request_fnc"] = make_request_fnc(prepare_admission())
     opts.update(worker_capacity_options(settings))
     return opts
