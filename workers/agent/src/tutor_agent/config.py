@@ -45,6 +45,9 @@ KEY_VARS = {"stt": "SARVAM_API_KEY", "llm": "DEEPSEEK_API_KEY", "tts": "RUMIK_AP
 #: preparation (``LIMITS.session.providers.prepare``).
 ANTHROPIC_KEY_VAR = "ANTHROPIC_API_KEY"
 
+#: The environment variable that authenticates Google Gemini (optional drop-in for DeepSeek/Anthropic).
+GEMINI_KEY_VAR = "GEMINI_API_KEY"
+
 #: ``LIMITS.session.providers.llm.alternatives``: the other models a session may pick.
 LLM_ALTERNATIVES = PROVIDERS["llm"]["alternatives"]
 
@@ -157,6 +160,10 @@ class Settings:
     anthropic_api_key: str = ""
     anthropic_workspace_id: str = ""
     anthropic_model: str = LLM_ALTERNATIVES["anthropic"]["model"]
+    #: Google Gemini: can replace DeepSeek for tutoring and Anthropic for preparation.
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.0-flash"
+    gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
     #: The provider and model that prepare a lesson: the compile, the document's picture
     #: descriptions and chart naming, and a picture a learner shares
     #: (`plugins/compiler_llm.py`, `plugins/media_understanding.py`). From
@@ -268,6 +275,8 @@ class Settings:
     @property
     def prepare_model_name(self) -> str:
         """The model that prepares lessons: DEEPSEEK_MODEL when DeepSeek prepares them."""
+        if self.gemini_api_key and not self.anthropic_api_key:
+            return self.gemini_model
         if self.prepare_provider == "deepseek":
             return self.deepseek_model
         return self.prepare_model
@@ -275,6 +284,8 @@ class Settings:
     @property
     def prepare_api_key(self) -> str:
         """The credential of the provider that prepares lessons ("" when unset)."""
+        if self.gemini_api_key and not self.anthropic_api_key:
+            return self.gemini_api_key
         if self.prepare_provider == "anthropic":
             return self.anthropic_api_key
         return self.deepseek_api_key
@@ -292,7 +303,7 @@ class Settings:
         return {
             "stt": self.sarvam_api_key,
             "tts": self.rumik_api_key,
-            "llm": self.deepseek_api_key,
+            "llm": self.gemini_api_key or self.deepseek_api_key,
         }[port]
 
     # -- Startup validation -------------------------------------------------
@@ -307,7 +318,7 @@ class Settings:
         missing = [
             KEY_VARS[port] for port in ("stt", "tts", "llm") if not self.api_key_for(port)
         ]
-        if self.prepare_provider == "anthropic" and not self.anthropic_api_key:
+        if self.prepare_provider == "anthropic" and not (self.anthropic_api_key or self.gemini_api_key):
             missing.append(ANTHROPIC_KEY_VAR)
         return missing
 
@@ -406,6 +417,9 @@ def get_settings() -> Settings:
         anthropic_api_key=_get(ANTHROPIC_KEY_VAR),
         anthropic_workspace_id=_get("ANTHROPIC_WORKSPACE_ID"),
         anthropic_model=_get("ANTHROPIC_MODEL", LLM_ALTERNATIVES["anthropic"]["model"]),
+        gemini_api_key=_get(GEMINI_KEY_VAR),
+        gemini_model=_get("GEMINI_MODEL", "gemini-2.0-flash"),
+        gemini_base_url=_get("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/"),
         prepare_provider=_get("PREPARE_LLM_PROVIDER", PREPARE["provider"]).lower(),
         prepare_model=_get("PREPARE_LLM_MODEL", PREPARE["model"]),
         idle_processes=_optional_int(_get("LIVEKIT_IDLE_PROCESSES")),
@@ -423,6 +437,7 @@ __all__ = [
     "ADAPTERS",
     "ANTHROPIC_KEY_VAR",
     "DEEPSEEK_THINKING_MODES",
+    "GEMINI_KEY_VAR",
     "KEY_VARS",
     "PREPARE",
     "PROVIDERS",

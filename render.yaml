@@ -1,0 +1,30 @@
+services:
+  # Python LiveKit Agents Worker
+  # Runs the conversational voice loop, Sarvam STT, Rumik TTS, and Google Gemini
+  - type: worker
+    name: shiftora-tutor-agent
+    runtime: docker
+    dockerfilePath: workers/agent/Dockerfile
+    dockerContext: .
+    region: oregon
+    plan: starter
+    autoDeploy: true
+    envVars:
+      - key: LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.0-flash
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: RUMIK_API_KEY
+        sync: false
+      - key: TUTOR_WEB_INTERNAL_URL
+        sync: false
+      - key: WORKER_SHARED_SECRET
+        sync: false

@@ -199,14 +199,10 @@ class MediaUnderstanding:
         confirm). On Claude thinking is adaptive, the call streams and a declined request
         runs again on the API's fallback model. Its tokens are counted with the
         descriptions (``describe_row``)."""
-        if self.provider == "anthropic":
+        if self.provider == "anthropic" and getattr(self._settings, "anthropic_api_key", ""):
             import anthropic
 
             key = getattr(self._settings, "anthropic_api_key", "")
-            if not key:
-                raise ValueError(
-                    "ANTHROPIC_API_KEY is required to describe a lesson image with Claude"
-                )
             workspace = getattr(self._settings, "anthropic_workspace_id", "")
             headers = {"anthropic-workspace-id": workspace} if workspace else None
             claude = anthropic.AsyncAnthropic(
@@ -255,15 +251,29 @@ class MediaUnderstanding:
             )
         from openai import AsyncOpenAI
 
-        key = getattr(self._settings, "deepseek_api_key", "")
+        gemini_key = getattr(self._settings, "gemini_api_key", "")
+        deepseek_key = getattr(self._settings, "deepseek_api_key", "")
+        key = gemini_key or deepseek_key
         if not key:
-            raise ValueError("DEEPSEEK_API_KEY is required to describe a lesson image")
-        deepseek = PROVIDERS["llm"]
-        client = AsyncOpenAI(api_key=key, base_url=deepseek["baseUrl"], max_retries=1)
+            raise ValueError("GEMINI_API_KEY, DEEPSEEK_API_KEY, or ANTHROPIC_API_KEY is required to describe a lesson image")
+
+        is_gemini = bool(gemini_key and (not deepseek_key or self.provider == "gemini"))
+        base_url = (
+            getattr(self._settings, "gemini_base_url", "https://generativelanguage.googleapis.com/v1beta/openai/")
+            if is_gemini
+            else PROVIDERS["llm"]["baseUrl"]
+        )
+        model = (
+            getattr(self._settings, "gemini_model", "gemini-2.0-flash")
+            if is_gemini
+            else self._describe_model()
+        )
+        client = AsyncOpenAI(api_key=key, base_url=base_url, max_retries=1)
         image = f"data:{mime_type};base64," + base64.b64encode(data).decode()
+        extra_body = None if is_gemini else {"thinking": {"type": PROVIDERS["llm"]["thinking"]}}
         response = await asyncio.wait_for(
             client.chat.completions.create(
-                model=self._describe_model(),
+                model=model,
                 messages=[
                     {
                         "role": "user",
@@ -273,8 +283,8 @@ class MediaUnderstanding:
                         ],
                     }
                 ],
-                max_tokens=min(max_tokens, int(deepseek["maxOutputTokens"])),
-                extra_body={"thinking": {"type": deepseek["thinking"]}},
+                max_tokens=min(max_tokens, int(PROVIDERS["llm"]["maxOutputTokens"])),
+                extra_body=extra_body,
             ),
             timeout=float(LOOK["describeTimeoutSeconds"]),
         )

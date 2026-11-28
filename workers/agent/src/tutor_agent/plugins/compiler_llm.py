@@ -77,6 +77,9 @@ class CompilerModel:
         record = CallRecord(stage, 0.0)
         report.calls.append(record)
         try:
+            extra_body = None
+            if self.thinking and "generativelanguage.googleapis.com" not in str(self._client.base_url):
+                extra_body = {"thinking": {"type": self.thinking}}
             response = await asyncio.wait_for(
                 self._client.chat.completions.create(
                     model=self.model,
@@ -84,7 +87,7 @@ class CompilerModel:
                     response_format={"type": "json_object"},
                     temperature=_stage("temperature", stage),
                     max_tokens=_deepseek_tokens(stage),
-                    extra_body={"thinking": {"type": self.thinking}},
+                    extra_body=extra_body,
                 ),
                 timeout=_stage("timeoutSeconds", stage),
             )
@@ -257,6 +260,20 @@ def build_compiler_model(settings: Any, provider: str | None = None) -> Any:
     preparation provider and model (``LIMITS.session.providers.prepare``, overridden by
     PREPARE_LLM_PROVIDER and PREPARE_LLM_MODEL), whatever model a session teaches on.
     ``provider`` overrides the configured one (a lab run). No key is a ``CompileError``."""
+    gemini_key = getattr(settings, "gemini_api_key", "")
+    anthropic_key = getattr(settings, "anthropic_api_key", "")
+    deepseek_key = getattr(settings, "deepseek_api_key", "")
+
+    # Drop-in Google Gemini support for lesson compilation
+    if gemini_key and (not anthropic_key or provider == "gemini"):
+        return CompilerModel(
+            api_key=gemini_key,
+            base_url=getattr(settings, "gemini_base_url", "https://generativelanguage.googleapis.com/v1beta/openai/"),
+            model=getattr(settings, "gemini_model", "gemini-2.0-flash"),
+            thinking="disabled",
+            provider="gemini",
+        )
+
     provider = provider or getattr(settings, "prepare_provider", "") or str(PREPARE["provider"])
     if provider == PROVIDER_ANTHROPIC:
         api_key = getattr(settings, "anthropic_api_key", "")

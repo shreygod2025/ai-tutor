@@ -47,6 +47,8 @@ def provider_models(settings: Settings, provider: str) -> list[str]:
     provider added to ``build_llm_chain`` without a branch here is caught by the
     rate check before the first paid call.
     """
+    if getattr(settings, "gemini_api_key", "") and not getattr(settings, "deepseek_api_key", ""):
+        return [getattr(settings, "gemini_model", "gemini-2.0-flash")]
     if provider == PROVIDER_DEEPSEEK:
         return [settings.deepseek_model]
     if provider == PROVIDER_ANTHROPIC:
@@ -64,6 +66,16 @@ def build_llm_chain(settings: Settings, provider: str) -> Any:
     retries come from ``LIMITS.session.llm`` and are applied by the session's connection
     options.
     """
+    # Drop-in Google Gemini support when GEMINI_API_KEY is present
+    if getattr(settings, "gemini_api_key", "") and (not getattr(settings, "deepseek_api_key", "") or provider == "gemini"):
+        from livekit.plugins import openai
+
+        return openai.LLM(
+            model=getattr(settings, "gemini_model", "gemini-2.0-flash"),
+            api_key=settings.gemini_api_key,
+            base_url=getattr(settings, "gemini_base_url", "https://generativelanguage.googleapis.com/v1beta/openai/"),
+            max_completion_tokens=SESSION["llm"]["maxOutputTokens"],
+        )
     if provider == PROVIDER_ANTHROPIC:
         from tutor_agent.plugins.anthropic_llm import TutorAnthropicLLM
 
