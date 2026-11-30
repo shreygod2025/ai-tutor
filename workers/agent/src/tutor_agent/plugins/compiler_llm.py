@@ -270,7 +270,7 @@ def build_compiler_model(settings: Any, provider: str | None = None) -> Any:
     deepseek_key = getattr(settings, "deepseek_api_key", "")
 
     # Drop-in Groq support for lesson compilation (14,400 free req/day)
-    if groq_key and (not anthropic_key or provider == "groq"):
+    if groq_key:
         return CompilerModel(
             api_key=groq_key,
             base_url=getattr(settings, "groq_base_url", "https://api.groq.com/openai/v1"),
@@ -280,7 +280,7 @@ def build_compiler_model(settings: Any, provider: str | None = None) -> Any:
         )
 
     # Drop-in Google Gemini support for lesson compilation
-    if gemini_key and (not anthropic_key or provider == "gemini"):
+    if gemini_key:
         return CompilerModel(
             api_key=gemini_key,
             base_url=getattr(settings, "gemini_base_url", "https://generativelanguage.googleapis.com/v1beta/openai/"),
