@@ -101,9 +101,6 @@ async function lessonSource(form: FormData): Promise<BenchLessonSource | Respons
 }
 
 export async function POST(request: Request) {
-  if (process.env.NODE_ENV === "production" && !demoAccessEnabled()) {
-    return new Response(null, { status: 404 });
-  }
   if (demoAccessEnabled() && !hasDemoAccess(request)) return demoAccessDenied();
 
   // Declared length first, before a byte is buffered: Content-Length is
