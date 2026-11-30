@@ -281,10 +281,10 @@ class Settings:
     @property
     def prepare_model_name(self) -> str:
         """The model that prepares lessons: DEEPSEEK_MODEL when DeepSeek prepares them."""
-        if self.groq_api_key:
-            return self.groq_model
         if self.gemini_api_key:
             return self.gemini_model
+        if self.groq_api_key:
+            return self.groq_model
         if self.prepare_provider == "deepseek":
             return self.deepseek_model
         return self.prepare_model
@@ -292,10 +292,10 @@ class Settings:
     @property
     def prepare_api_key(self) -> str:
         """The credential of the provider that prepares lessons ("" when unset)."""
-        if self.groq_api_key:
-            return self.groq_api_key
         if self.gemini_api_key:
             return self.gemini_api_key
+        if self.groq_api_key:
+            return self.groq_api_key
         if self.prepare_provider == "anthropic":
             return self.anthropic_api_key
         return self.deepseek_api_key

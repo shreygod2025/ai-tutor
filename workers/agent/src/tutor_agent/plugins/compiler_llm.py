@@ -289,7 +289,17 @@ def build_compiler_model(settings: Any, provider: str | None = None) -> Any:
         bool(groq_key), bool(gemini_key), bool(anthropic_key), bool(deepseek_key), provider
     )
 
-    # Drop-in Groq support for lesson compilation (14,400 free req/day)
+    # 1. Google Gemini: Preferred compiler (1M token context window, handles entire PDFs & plans without token size limits)
+    if gemini_key and (provider == "gemini" or not provider or provider == "anthropic"):
+        return CompilerModel(
+            api_key=gemini_key,
+            base_url=getattr(settings, "gemini_base_url", "https://generativelanguage.googleapis.com/v1beta/openai/"),
+            model=getattr(settings, "gemini_model", "gemini-2.5-flash"),
+            thinking="disabled",
+            provider="gemini",
+        )
+
+    # 2. Groq: Alternative compiler
     if groq_key:
         return CompilerModel(
             api_key=groq_key,
@@ -297,16 +307,6 @@ def build_compiler_model(settings: Any, provider: str | None = None) -> Any:
             model=getattr(settings, "groq_model", "openai/gpt-oss-120b"),
             thinking="disabled",
             provider="groq",
-        )
-
-    # Drop-in Google Gemini support for lesson compilation
-    if gemini_key:
-        return CompilerModel(
-            api_key=gemini_key,
-            base_url=getattr(settings, "gemini_base_url", "https://generativelanguage.googleapis.com/v1beta/openai/"),
-            model=getattr(settings, "gemini_model", "gemini-2.5-flash"),
-            thinking="disabled",
-            provider="gemini",
         )
 
     provider = provider or getattr(settings, "prepare_provider", "") or str(PREPARE["provider"])
