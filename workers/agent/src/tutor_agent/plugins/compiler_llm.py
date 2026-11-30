@@ -290,7 +290,7 @@ def build_compiler_model(settings: Any, provider: str | None = None) -> Any:
         return CompilerModel(
             api_key=groq_key,
             base_url=getattr(settings, "groq_base_url", "https://api.groq.com/openai/v1"),
-            model=getattr(settings, "groq_model", "llama-3.3-70b-versatile"),
+            model=getattr(settings, "groq_model", "openai/gpt-oss-120b"),
             thinking="disabled",
             provider="groq",
         )

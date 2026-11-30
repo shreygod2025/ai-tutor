@@ -169,7 +169,7 @@ class Settings:
     gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
     #: Groq: can replace DeepSeek for tutoring and Anthropic for preparation (14,400 free req/day).
     groq_api_key: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = "openai/gpt-oss-120b"
     groq_base_url: str = "https://api.groq.com/openai/v1"
     #: The provider and model that prepare a lesson: the compile, the document's picture
     #: descriptions and chart naming, and a picture a learner shares
@@ -431,7 +431,7 @@ def get_settings() -> Settings:
         gemini_model=_get("GEMINI_MODEL", "gemini-2.5-flash"),
         gemini_base_url=_get("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/"),
         groq_api_key=_get(GROQ_KEY_VAR),
-        groq_model=_get("GROQ_MODEL", "llama-3.3-70b-versatile"),
+        groq_model=_get("GROQ_MODEL", "openai/gpt-oss-120b"),
         groq_base_url=_get("GROQ_BASE_URL", "https://api.groq.com/openai/v1"),
         prepare_provider=_get("PREPARE_LLM_PROVIDER", PREPARE["provider"]).lower(),
         prepare_model=_get("PREPARE_LLM_MODEL", PREPARE["model"]),

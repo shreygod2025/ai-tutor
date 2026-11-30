@@ -48,7 +48,7 @@ def provider_models(settings: Settings, provider: str) -> list[str]:
     rate check before the first paid call.
     """
     if getattr(settings, "groq_api_key", ""):
-        return [getattr(settings, "groq_model", "llama-3.3-70b-versatile")]
+        return [getattr(settings, "groq_model", "openai/gpt-oss-120b")]
     if getattr(settings, "gemini_api_key", "") and not getattr(settings, "deepseek_api_key", ""):
         return [getattr(settings, "gemini_model", "gemini-2.5-flash")]
     if provider == PROVIDER_DEEPSEEK:
@@ -73,7 +73,7 @@ def build_llm_chain(settings: Settings, provider: str) -> Any:
         from livekit.plugins import openai
 
         return openai.LLM(
-            model=getattr(settings, "groq_model", "llama-3.3-70b-versatile"),
+            model=getattr(settings, "groq_model", "openai/gpt-oss-120b"),
             api_key=settings.groq_api_key,
             base_url=getattr(settings, "groq_base_url", "https://api.groq.com/openai/v1"),
             max_completion_tokens=min(SESSION["llm"]["maxOutputTokens"], 4096),
