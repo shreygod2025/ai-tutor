@@ -78,7 +78,11 @@ class CompilerModel:
         report.calls.append(record)
         try:
             extra_body = None
-            if self.thinking and "generativelanguage.googleapis.com" not in str(self._client.base_url):
+            is_non_deepseek_openai = any(
+                domain in str(self._client.base_url)
+                for domain in ("generativelanguage.googleapis.com", "api.groq.com")
+            )
+            if self.thinking and not is_non_deepseek_openai:
                 extra_body = {"thinking": {"type": self.thinking}}
             response = await asyncio.wait_for(
                 self._client.chat.completions.create(
@@ -260,9 +264,20 @@ def build_compiler_model(settings: Any, provider: str | None = None) -> Any:
     preparation provider and model (``LIMITS.session.providers.prepare``, overridden by
     PREPARE_LLM_PROVIDER and PREPARE_LLM_MODEL), whatever model a session teaches on.
     ``provider`` overrides the configured one (a lab run). No key is a ``CompileError``."""
+    groq_key = getattr(settings, "groq_api_key", "")
     gemini_key = getattr(settings, "gemini_api_key", "")
     anthropic_key = getattr(settings, "anthropic_api_key", "")
     deepseek_key = getattr(settings, "deepseek_api_key", "")
+
+    # Drop-in Groq support for lesson compilation (14,400 free req/day)
+    if groq_key and (not anthropic_key or provider == "groq"):
+        return CompilerModel(
+            api_key=groq_key,
+            base_url=getattr(settings, "groq_base_url", "https://api.groq.com/openai/v1"),
+            model=getattr(settings, "groq_model", "llama-3.3-70b-versatile"),
+            thinking="disabled",
+            provider="groq",
+        )
 
     # Drop-in Google Gemini support for lesson compilation
     if gemini_key and (not anthropic_key or provider == "gemini"):

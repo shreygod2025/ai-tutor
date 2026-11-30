@@ -48,6 +48,9 @@ ANTHROPIC_KEY_VAR = "ANTHROPIC_API_KEY"
 #: The environment variable that authenticates Google Gemini (optional drop-in for DeepSeek/Anthropic).
 GEMINI_KEY_VAR = "GEMINI_API_KEY"
 
+#: The environment variable that authenticates Groq (optional drop-in for DeepSeek/Anthropic).
+GROQ_KEY_VAR = "GROQ_API_KEY"
+
 #: ``LIMITS.session.providers.llm.alternatives``: the other models a session may pick.
 LLM_ALTERNATIVES = PROVIDERS["llm"]["alternatives"]
 
@@ -164,6 +167,10 @@ class Settings:
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
     gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
+    #: Groq: can replace DeepSeek for tutoring and Anthropic for preparation (14,400 free req/day).
+    groq_api_key: str = ""
+    groq_model: str = "llama-3.3-70b-versatile"
+    groq_base_url: str = "https://api.groq.com/openai/v1"
     #: The provider and model that prepare a lesson: the compile, the document's picture
     #: descriptions and chart naming, and a picture a learner shares
     #: (`plugins/compiler_llm.py`, `plugins/media_understanding.py`). From
@@ -274,6 +281,8 @@ class Settings:
     @property
     def prepare_model_name(self) -> str:
         """The model that prepares lessons: DEEPSEEK_MODEL when DeepSeek prepares them."""
+        if self.groq_api_key:
+            return self.groq_model
         if self.gemini_api_key and not self.anthropic_api_key:
             return self.gemini_model
         if self.prepare_provider == "deepseek":
@@ -283,6 +292,8 @@ class Settings:
     @property
     def prepare_api_key(self) -> str:
         """The credential of the provider that prepares lessons ("" when unset)."""
+        if self.groq_api_key:
+            return self.groq_api_key
         if self.gemini_api_key and not self.anthropic_api_key:
             return self.gemini_api_key
         if self.prepare_provider == "anthropic":
@@ -302,7 +313,7 @@ class Settings:
         return {
             "stt": self.sarvam_api_key,
             "tts": self.rumik_api_key,
-            "llm": self.gemini_api_key or self.deepseek_api_key,
+            "llm": self.groq_api_key or self.gemini_api_key or self.deepseek_api_key,
         }[port]
 
     # -- Startup validation -------------------------------------------------
@@ -317,7 +328,7 @@ class Settings:
         missing = [
             KEY_VARS[port] for port in ("stt", "tts", "llm") if not self.api_key_for(port)
         ]
-        if self.prepare_provider == "anthropic" and not (self.anthropic_api_key or self.gemini_api_key):
+        if self.prepare_provider == "anthropic" and not (self.anthropic_api_key or self.gemini_api_key or self.groq_api_key):
             missing.append(ANTHROPIC_KEY_VAR)
         return missing
 
@@ -419,6 +430,9 @@ def get_settings() -> Settings:
         gemini_api_key=_get(GEMINI_KEY_VAR),
         gemini_model=_get("GEMINI_MODEL", "gemini-2.5-flash"),
         gemini_base_url=_get("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/"),
+        groq_api_key=_get(GROQ_KEY_VAR),
+        groq_model=_get("GROQ_MODEL", "llama-3.3-70b-versatile"),
+        groq_base_url=_get("GROQ_BASE_URL", "https://api.groq.com/openai/v1"),
         prepare_provider=_get("PREPARE_LLM_PROVIDER", PREPARE["provider"]).lower(),
         prepare_model=_get("PREPARE_LLM_MODEL", PREPARE["model"]),
         idle_processes=_optional_int(_get("LIVEKIT_IDLE_PROCESSES")),

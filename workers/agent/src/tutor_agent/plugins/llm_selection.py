@@ -47,6 +47,8 @@ def provider_models(settings: Settings, provider: str) -> list[str]:
     provider added to ``build_llm_chain`` without a branch here is caught by the
     rate check before the first paid call.
     """
+    if getattr(settings, "groq_api_key", ""):
+        return [getattr(settings, "groq_model", "llama-3.3-70b-versatile")]
     if getattr(settings, "gemini_api_key", "") and not getattr(settings, "deepseek_api_key", ""):
         return [getattr(settings, "gemini_model", "gemini-2.5-flash")]
     if provider == PROVIDER_DEEPSEEK:
@@ -66,6 +68,16 @@ def build_llm_chain(settings: Settings, provider: str) -> Any:
     retries come from ``LIMITS.session.llm`` and are applied by the session's connection
     options.
     """
+    # Drop-in Groq support when GROQ_API_KEY is present
+    if getattr(settings, "groq_api_key", ""):
+        from livekit.plugins import openai
+
+        return openai.LLM(
+            model=getattr(settings, "groq_model", "llama-3.3-70b-versatile"),
+            api_key=settings.groq_api_key,
+            base_url=getattr(settings, "groq_base_url", "https://api.groq.com/openai/v1"),
+            max_completion_tokens=min(SESSION["llm"]["maxOutputTokens"], 4096),
+        )
     # Drop-in Google Gemini support when GEMINI_API_KEY is present
     if getattr(settings, "gemini_api_key", "") and (not getattr(settings, "deepseek_api_key", "") or provider == "gemini"):
         from livekit.plugins import openai

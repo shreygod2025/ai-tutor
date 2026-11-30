@@ -252,25 +252,27 @@ class MediaUnderstanding:
         from openai import AsyncOpenAI
 
         gemini_key = getattr(self._settings, "gemini_api_key", "")
+        groq_key = getattr(self._settings, "groq_api_key", "")
         deepseek_key = getattr(self._settings, "deepseek_api_key", "")
-        key = gemini_key or deepseek_key
+        key = gemini_key or groq_key or deepseek_key
         if not key:
-            raise ValueError("GEMINI_API_KEY, DEEPSEEK_API_KEY, or ANTHROPIC_API_KEY is required to describe a lesson image")
+            raise ValueError("GEMINI_API_KEY, GROQ_API_KEY, DEEPSEEK_API_KEY, or ANTHROPIC_API_KEY is required to describe a lesson image")
 
-        is_gemini = bool(gemini_key and (not deepseek_key or self.provider == "gemini"))
-        base_url = (
-            getattr(self._settings, "gemini_base_url", "https://generativelanguage.googleapis.com/v1beta/openai/")
-            if is_gemini
-            else PROVIDERS["llm"]["baseUrl"]
-        )
-        model = (
-            getattr(self._settings, "gemini_model", "gemini-2.5-flash")
-            if is_gemini
-            else self._describe_model()
-        )
-        client = AsyncOpenAI(api_key=key, base_url=base_url, max_retries=1)
-        image = f"data:{mime_type};base64," + base64.b64encode(data).decode()
-        extra_body = None if is_gemini else {"thinking": {"type": PROVIDERS["llm"]["thinking"]}}
+        if gemini_key:
+            is_gemini = True
+            base_url = getattr(self._settings, "gemini_base_url", "https://generativelanguage.googleapis.com/v1beta/openai/")
+            model = getattr(self._settings, "gemini_model", "gemini-2.5-flash")
+            extra_body = None
+        elif groq_key:
+            is_gemini = False
+            base_url = getattr(self._settings, "groq_base_url", "https://api.groq.com/openai/v1")
+            model = "llama-3.2-11b-vision-preview"
+            extra_body = None
+        else:
+            is_gemini = False
+            base_url = PROVIDERS["llm"]["baseUrl"]
+            model = self._describe_model()
+            extra_body = {"thinking": {"type": PROVIDERS["llm"]["thinking"]}}
         response = await asyncio.wait_for(
             client.chat.completions.create(
                 model=model,
