@@ -56,7 +56,8 @@ export async function GET(_request: Request, context: { params: Promise<{ sessio
       lessonStatus,
     });
     return NextResponse.json(response, { headers: { "Cache-Control": "no-store" } });
-  } catch {
+  } catch (error) {
+    console.error(`[bootstrap] session=${sessionId} failed:`, error);
     return NextResponse.json({ code: "persistence_unavailable" }, { status: 503 });
   }
 }
