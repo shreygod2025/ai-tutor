@@ -87,13 +87,17 @@ class CompilerModel:
             )
             if self.thinking and not is_non_deepseek_openai:
                 extra_body = {"thinking": {"type": self.thinking}}
+            max_tokens = _deepseek_tokens(stage)
+            if "api.groq.com" in str(self._client.base_url):
+                # Groq on-demand free tier limits Prompt + max_tokens to 8,000 TPM
+                max_tokens = min(max_tokens, 3800)
             response = await asyncio.wait_for(
                 self._client.chat.completions.create(
                     model=self.model,
                     messages=[{"role": "system", "content": system}, *messages],
                     response_format={"type": "json_object"},
                     temperature=_stage("temperature", stage),
-                    max_tokens=_deepseek_tokens(stage),
+                    max_tokens=max_tokens,
                     extra_body=extra_body,
                 ),
                 timeout=_stage("timeoutSeconds", stage),

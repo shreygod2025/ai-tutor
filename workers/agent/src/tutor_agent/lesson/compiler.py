@@ -1938,7 +1938,7 @@ def _transient(error: BaseException) -> bool:
         return True
     status = _status(error)
     if status is not None:
-        return status in (408, 429) or status >= 500
+        return status in (408, 413, 429) or status >= 500
     names = [cls.__name__ for cls in type(error).__mro__]
     return any("Timeout" in name or "Connect" in name or name == "TransportError"
                for name in names)
