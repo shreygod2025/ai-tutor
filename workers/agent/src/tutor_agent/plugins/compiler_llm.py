@@ -6,8 +6,11 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import time
 from typing import Any
+
+log = logging.getLogger("tutor-agent")
 
 from tutor_agent.config import PREPARE
 from tutor_agent.lesson.compiler import (
@@ -95,9 +98,13 @@ class CompilerModel:
                 ),
                 timeout=_stage("timeoutSeconds", stage),
             )
-        except BaseException:
+        except BaseException as exc:
             record.ok = False
             record.seconds = time.monotonic() - started
+            log.warning(
+                "CompilerModel failed: stage=%s model=%s base_url=%s error=%r",
+                stage, self.model, str(self._client.base_url), exc
+            )
             raise
         record.seconds = time.monotonic() - started
         usage = response.usage
@@ -166,9 +173,13 @@ class AnthropicCompilerModel:
             response = await asyncio.wait_for(
                 self._reply(system, turns, stage), timeout=_stage("timeoutSeconds", stage)
             )
-        except BaseException:
+        except BaseException as exc:
             record.ok = False
             record.seconds = time.monotonic() - started
+            log.warning(
+                "CompilerModel failed: stage=%s model=%s base_url=%s error=%r",
+                stage, self.model, str(self._client.base_url), exc
+            )
             raise
         record.seconds = time.monotonic() - started
         usage = response.usage
@@ -268,6 +279,11 @@ def build_compiler_model(settings: Any, provider: str | None = None) -> Any:
     gemini_key = getattr(settings, "gemini_api_key", "")
     anthropic_key = getattr(settings, "anthropic_api_key", "")
     deepseek_key = getattr(settings, "deepseek_api_key", "")
+
+    log.info(
+        "build_compiler_model: groq=%s gemini=%s anthropic=%s deepseek=%s provider_override=%s",
+        bool(groq_key), bool(gemini_key), bool(anthropic_key), bool(deepseek_key), provider
+    )
 
     # Drop-in Groq support for lesson compilation (14,400 free req/day)
     if groq_key:
