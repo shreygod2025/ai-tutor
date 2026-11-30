@@ -175,7 +175,16 @@ async def resolve_job_handoff(ctx: object, settings: object) -> AgentDispatchHan
             raw = response.read(limit + 1)
             if len(raw) > limit:
                 raise ValueError("session context exceeds worker transport budget")
-        handoff = parse_dispatch_handoff(raw.decode("utf-8"))
+        decoded = raw.decode("utf-8").strip()
+        if not decoded.startswith("{"):
+            log.error(
+                "session context fetch returned non-JSON (len=%d) from %s: %s",
+                len(decoded),
+                url,
+                decoded[:300],
+            )
+            raise ValueError(f"Expected JSON from {url}, received: {decoded[:200]}")
+        handoff = parse_dispatch_handoff(decoded)
         if handoff.session_id != session_id or handoff.tenant_id != tenant_id:
             raise ValueError("session context identity mismatch")
         return handoff
