@@ -264,7 +264,7 @@ class MediaUnderstanding:
             else PROVIDERS["llm"]["baseUrl"]
         )
         model = (
-            getattr(self._settings, "gemini_model", "gemini-2.0-flash")
+            getattr(self._settings, "gemini_model", "gemini-2.5-flash")
             if is_gemini
             else self._describe_model()
         )

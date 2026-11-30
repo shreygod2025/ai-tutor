@@ -269,7 +269,7 @@ def build_compiler_model(settings: Any, provider: str | None = None) -> Any:
         return CompilerModel(
             api_key=gemini_key,
             base_url=getattr(settings, "gemini_base_url", "https://generativelanguage.googleapis.com/v1beta/openai/"),
-            model=getattr(settings, "gemini_model", "gemini-2.0-flash"),
+            model=getattr(settings, "gemini_model", "gemini-2.5-flash"),
             thinking="disabled",
             provider="gemini",
         )

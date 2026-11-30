@@ -162,7 +162,7 @@ class Settings:
     anthropic_model: str = LLM_ALTERNATIVES["anthropic"]["model"]
     #: Google Gemini: can replace DeepSeek for tutoring and Anthropic for preparation.
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.0-flash"
+    gemini_model: str = "gemini-2.5-flash"
     gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
     #: The provider and model that prepare a lesson: the compile, the document's picture
     #: descriptions and chart naming, and a picture a learner shares
@@ -417,7 +417,7 @@ def get_settings() -> Settings:
         anthropic_workspace_id=_get("ANTHROPIC_WORKSPACE_ID"),
         anthropic_model=_get("ANTHROPIC_MODEL", LLM_ALTERNATIVES["anthropic"]["model"]),
         gemini_api_key=_get(GEMINI_KEY_VAR),
-        gemini_model=_get("GEMINI_MODEL", "gemini-2.0-flash"),
+        gemini_model=_get("GEMINI_MODEL", "gemini-2.5-flash"),
         gemini_base_url=_get("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/"),
         prepare_provider=_get("PREPARE_LLM_PROVIDER", PREPARE["provider"]).lower(),
         prepare_model=_get("PREPARE_LLM_MODEL", PREPARE["model"]),

@@ -48,7 +48,7 @@ def provider_models(settings: Settings, provider: str) -> list[str]:
     rate check before the first paid call.
     """
     if getattr(settings, "gemini_api_key", "") and not getattr(settings, "deepseek_api_key", ""):
-        return [getattr(settings, "gemini_model", "gemini-2.0-flash")]
+        return [getattr(settings, "gemini_model", "gemini-2.5-flash")]
     if provider == PROVIDER_DEEPSEEK:
         return [settings.deepseek_model]
     if provider == PROVIDER_ANTHROPIC:
@@ -71,7 +71,7 @@ def build_llm_chain(settings: Settings, provider: str) -> Any:
         from livekit.plugins import openai
 
         return openai.LLM(
-            model=getattr(settings, "gemini_model", "gemini-2.0-flash"),
+            model=getattr(settings, "gemini_model", "gemini-2.5-flash"),
             api_key=settings.gemini_api_key,
             base_url=getattr(settings, "gemini_base_url", "https://generativelanguage.googleapis.com/v1beta/openai/"),
             max_completion_tokens=SESSION["llm"]["maxOutputTokens"],
